@@ -1,0 +1,171 @@
+/* Monumental Editorial Footer — Obsidian Base + Brushed-Metal TENARM Wordmark */
+.site-footer {
+  position: relative;
+  background: var(--dark);
+  color: var(--on-dark);
+  padding-top: clamp(4.5rem, 9vh, 7rem);
+  overflow: hidden;
+  border-top: 1px solid var(--line-dark);
+  --mx: 50%;
+  --my: 85%;
+  --glow-opacity: 0;
+}
+
+/* Subtle pointer-following crimson glow behind monumental wordmark */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    460px circle at var(--mx) var(--my),
+    rgba(166, 2, 18, 0.22),
+    transparent 70%
+  );
+  opacity: var(--glow-opacity);
+  transition: opacity 0.45s ease;
+}
+
+.footer-top {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.7fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2.75rem, 5vh, 4rem);
+}
+
+.footer-brand img {
+  height: 17px;
+  width: auto;
+  display: block;
+  margin-bottom: 1.15rem;
+}
+
+.footer-tagline {
+  margin: 0 0 1.4rem;
+  max-width: 38ch;
+  font-size: 0.96rem;
+  color: var(--on-dark-2);
+  line-height: 1.6;
+}
+
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-dark-2);
+}
+
+.footer-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson);
+  display: inline-block;
+}
+
+.footer-col-title {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.45);
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  color: var(--on-dark-2);
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.2s ease, transform 0.3s var(--ease-cinema);
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.footer-linkedin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--on-dark);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.3s var(--ease-cinema);
+}
+
+.footer-linkedin-badge:hover {
+  border-color: var(--crimson);
+  background: rgba(166, 2, 18, 0.22);
+  transform: translateY(-1px);
+}
+
+.footer-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.35rem;
+  border-top: 1px solid var(--line-dark);
+  font-size: 0.8rem;
+  color: rgba(245, 245, 247, 0.48);
+}
+
+.footer-back-top {
+  color: var(--on-dark-2);
+  transition: color 0.2s ease;
+}
+
+.footer-back-top:hover {
+  color: #ffffff;
+}
+
+/* Monumental Edge-to-Edge Wordmark */
+.footer-monument {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-inline: clamp(0.75rem, 2.5vw, 2.5rem);
+  padding-top: clamp(1.25rem, 3vh, 2.25rem);
+  line-height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer-monument-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: translateY(10%);
+}
+
+@media (max-width: 860px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
