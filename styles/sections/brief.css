@@ -99,6 +99,31 @@ textarea.field-control {
   resize: vertical;
 }
 
+.brief-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brief-error {
+  display: none;
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--crimson);
+}
+
+.brief-error.is-visible {
+  display: block;
+}
+
+.btn-pill:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 .brief-done {
   display: none;
 }

@@ -175,14 +175,23 @@
 
         <div class="brief-box" data-reveal>
           <form class="brief-form" id="brief-form">
+            <input
+              class="brief-honeypot"
+              id="brief-hp"
+              name="website_url"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
             <div class="field-row">
               <div>
                 <label class="field-label" for="brief-org">Name &amp; Company</label>
-                <input class="field-control" id="brief-org" type="text" placeholder="Your name · Company" required />
+                <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
               </div>
               <div>
                 <label class="field-label" for="brief-contact">Email or Phone</label>
-                <input class="field-control" id="brief-contact" type="text" placeholder="you@company.com" required />
+                <input class="field-control" id="brief-contact" name="contact" type="text" placeholder="you@company.com" required />
               </div>
             </div>
 
@@ -191,11 +200,14 @@
               <textarea
                 class="field-control"
                 id="brief-note"
+                name="note"
                 placeholder="Briefly describe the workflow you want to simplify..."
               ></textarea>
             </div>
 
-            <button class="btn-pill btn-crimson" type="submit">
+            <p class="brief-error" id="brief-error" role="alert"></p>
+
+            <button class="btn-pill btn-crimson" id="brief-submit" type="submit">
               Request a Tailored Preview
             </button>
           </form>
