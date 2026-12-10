@@ -83,62 +83,6 @@
   line-height: 1.65;
 }
 
-/* Calm Layered Glass Metaphor Strip */
-.platform-layers-bar {
-  margin-top: clamp(2.5rem, 5vh, 4rem);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.layer-card {
-  border-radius: 16px;
-  padding: 1.35rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
-  transition: border-color 0.3s ease, transform 0.4s var(--ease-cinema);
-}
-
-.layer-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
-.layer-card.is-accent {
-  border-color: rgba(255, 255, 255, 0.18);
-  border-top: 2px solid var(--crimson);
-  background: var(--dark-elevated);
-}
-
-.layer-card span {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--on-dark-2);
-  margin-bottom: 0.4rem;
-}
-
-.layer-card.is-accent span {
-  color: #ffffff;
-}
-
-.layer-card strong {
-  display: block;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--on-dark);
-  margin-bottom: 0.3rem;
-}
-
-.layer-card small {
-  font-size: 0.86rem;
-  color: var(--on-dark-2);
-  line-height: 1.5;
-  display: block;
-}
-
 .domains-whisper {
   margin-top: 2.5rem;
   font-size: 0.88rem;
@@ -152,8 +96,7 @@
 }
 
 @media (max-width: 900px) {
-  .pillars-grid,
-  .platform-layers-bar {
+  .pillars-grid {
     grid-template-columns: 1fr;
   }
 }
