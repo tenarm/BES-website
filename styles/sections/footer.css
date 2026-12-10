@@ -30,8 +30,8 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.4fr 0.7fr 0.7fr;
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: 1.25fr 0.65fr 0.85fr 0.7fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
   padding-bottom: clamp(2.75rem, 5vh, 4rem);
 }
 
