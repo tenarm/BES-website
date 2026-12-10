@@ -1,0 +1,98 @@
+/* Scene 1 — Executive Keynote Opening */
+.hero {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(6.5rem, 12vh, 9rem);
+  padding-bottom: clamp(4rem, 8vh, 6rem);
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse 70% 50% at 50% 15%, rgba(166, 2, 18, 0.055), transparent 70%),
+    var(--bg);
+}
+
+.hero-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.hero-kicker {
+  margin-bottom: 1.35rem;
+  opacity: 0;
+  animation: fadeOnly 0.85s var(--ease-cinema) forwards;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.028em;
+}
+
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title .line > span {
+  display: inline-block;
+  transform: translateY(104%);
+  animation: riseIn 1s var(--ease-cinema) forwards;
+}
+
+.hero-title .line:nth-child(2) > span {
+  animation-delay: 0.12s;
+}
+
+@keyframes riseIn {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--crimson);
+}
+
+.hero-sub {
+  max-width: 50ch;
+  margin: 1.85rem auto 2.5rem;
+  font-size: clamp(1.08rem, 1.55vw, 1.3rem);
+  color: var(--ink-2);
+  line-height: 1.55;
+  opacity: 0;
+  animation: fadeOnly 1s var(--ease-cinema) 0.24s forwards;
+}
+
+@keyframes fadeOnly {
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  opacity: 0;
+  animation: fadeOnly 1s var(--ease-cinema) 0.34s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kicker,
+  .hero-title .line > span,
+  .hero-sub,
+  .hero-cta-group {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

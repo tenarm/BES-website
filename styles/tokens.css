@@ -1,0 +1,39 @@
+/* TenArm Design Tokens — Restraint, Clarity, and Quiet Luxury */
+:root {
+  /* Surfaces */
+  --bg: #fbfbfd;
+  --bg-soft: #f5f5f7;
+  --surface: #ffffff;
+  --dark: #0a0a0c;
+  --dark-elevated: #141418;
+
+  /* Ink */
+  --ink: #1d1d1f;
+  --ink-2: #515154;
+  --ink-3: #86868b;
+  --on-dark: #f5f5f7;
+  --on-dark-2: #a1a1a6;
+
+  /* Brand Accent (Surgical Crimson) */
+  --crimson: #a60212;
+  --crimson-soft: rgba(166, 2, 18, 0.08);
+  --crimson-hover: #8d0210;
+
+  /* Hairlines */
+  --line: rgba(29, 29, 31, 0.09);
+  --line-strong: rgba(29, 29, 31, 0.18);
+  --line-dark: rgba(245, 245, 247, 0.12);
+
+  /* Typography */
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Cinematic Motion */
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Spacing */
+  --max-w: 1180px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --radius: 22px;
+}

@@ -1,0 +1,122 @@
+/* Scene 4 — Executive Onboarding & Quiet Invitation */
+.closing-section {
+  background: var(--bg-soft);
+  padding-block: clamp(5.5rem, 11vh, 9rem);
+}
+
+.closing-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.closing-title {
+  margin: 0.8rem 0 1.15rem;
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+}
+
+.closing-copy {
+  margin: 0 0 2.25rem;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  max-width: 44ch;
+  line-height: 1.6;
+}
+
+.start-steps {
+  display: grid;
+  gap: 1.15rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.start-step {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 0.75rem;
+  font-size: 0.96rem;
+}
+
+.start-step strong {
+  color: var(--crimson);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-top: 0.2rem;
+}
+
+.start-step span {
+  color: var(--ink-2);
+}
+
+.brief-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.75rem, 3.5vw, 2.65rem);
+  box-shadow: 0 24px 60px -38px rgba(29, 29, 31, 0.14);
+}
+
+.brief-form {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.field-control {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-size: 0.94rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field-control:focus {
+  outline: none;
+  border-color: var(--crimson);
+  background: var(--surface);
+}
+
+textarea.field-control {
+  min-height: 98px;
+  resize: vertical;
+}
+
+.brief-done {
+  display: none;
+}
+
+.brief-done.is-visible {
+  display: block;
+}
+
+.brief-done h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 2.2rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .closing-grid,
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
