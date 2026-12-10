@@ -44,11 +44,13 @@ export function initWorkflowBrief() {
     }
 
     try {
+      const host = window.location.hostname || "direct";
+      const path = `${window.location.pathname || "/"}${window.location.search || ""}`;
       const payload = new URLSearchParams({
         org,
         contact,
         note,
-        source: window.location.hostname || "direct",
+        source: `${host}${path}`,
       });
 
       // mode: "no-cors" avoids Apps Script preflight CORS failures on static hosts
