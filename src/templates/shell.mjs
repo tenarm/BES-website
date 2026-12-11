@@ -8,6 +8,18 @@ import {
   renderSubHero,
 } from "./sections.mjs";
 
+export const STYLESHEET_FILES = [
+  "tokens.css",
+  "base.css",
+  "nav-footer.css",
+  "sections/hero.css",
+  "sections/shift.css",
+  "sections/platform-layers.css",
+  "sections/brief.css",
+  "sections/footer.css",
+  "sections/subpage.css",
+];
+
 function escapeAttr(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -121,10 +133,6 @@ ${col.links.map((link) => `            <li><a href="${link.href}">${link.label}<
     )
     .join("\n\n");
 
-  const resourceLinksHtml = FOOTER_CONFIG.resourceLinks
-    .map((link) => `            <li><a href="${link.href}">${link.label}</a></li>`)
-    .join("\n");
-
   return `  <footer class="site-footer" id="site-footer">
     <div class="wrap">
       <div class="footer-top">
@@ -134,12 +142,9 @@ ${col.links.map((link) => `            <li><a href="${link.href}">${link.label}<
           <span class="footer-status"><i></i> ${FOOTER_CONFIG.statusText}</span>
         </div>
 
-${columnsHtml}
-
-        <div>
-          <span class="footer-col-title">Resources</span>
+        <div class="footer-socials">
+          <span class="footer-col-title">Socials</span>
           <ul class="footer-links">
-${resourceLinksHtml}
             <li>
               <a class="footer-linkedin-badge" href="${FOOTER_CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -150,6 +155,10 @@ ${resourceLinksHtml}
             </li>
           </ul>
         </div>
+      </div>
+
+      <div class="footer-nav-grid">
+${columnsHtml}
       </div>
 
       <div class="footer-meta">
@@ -164,14 +173,24 @@ ${resourceLinksHtml}
   </footer>`;
 }
 
-export function renderPage(page) {
+export function renderPage(page, { assetVersion = "" } = {}) {
   const isHome = !page.slug;
   const basePath = isHome ? "." : "..";
+  const versionSuffix = assetVersion ? `?v=${assetVersion}` : "";
   const canonical = isHome ? `${SITE_URL}/` : `${SITE_URL}/${page.slug}/`;
   const logoHref = isHome ? "#top" : "/";
   const logoLabel = isHome ? "TenArm" : "TenArm Home";
   const shiftHref = isHome ? "#shift" : "/#shift";
   const platformHref = isHome ? "#platform" : "/#platform";
+
+  const isModulesSection = page.slug === "modules" || page.parentCrumb?.[0] === "/modules/";
+  const isIndustriesSection = page.slug === "industries" || page.parentCrumb?.[0] === "/industries/";
+  const modulesLinkAttrs = isModulesSection
+    ? ` class="is-active"${page.slug === "modules" ? ' aria-current="page"' : ""}`
+    : "";
+  const industriesLinkAttrs = isIndustriesSection
+    ? ` class="is-active"${page.slug === "industries" ? ' aria-current="page"' : ""}`
+    : "";
 
   const ldJson = JSON.stringify(buildJsonLd(page, canonical), null, 2).replace(/</g, "\\u003c");
   const ogAltTag = page.ogImageAlt
@@ -227,11 +246,11 @@ ${renderClosingSection(page.closing)}`;
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="${basePath}/styles/main.css" />
+${STYLESHEET_FILES.map((sheet) => `  <link rel="stylesheet" href="${basePath}/styles/${sheet}${versionSuffix}" />`).join("\n")}
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
@@ -242,7 +261,8 @@ ${renderClosingSection(page.closing)}`;
     </a>
     <nav class="topbar-nav" aria-label="Primary">
       <a href="${shiftHref}">Why TenArm</a>
-      <a href="/modules/">Modules</a>
+      <a href="/modules/"${modulesLinkAttrs}>Modules</a>
+      <a href="/industries/"${industriesLinkAttrs}>Industries</a>
       <a href="${platformHref}">The Platform</a>
     </nav>
     <a href="#start" class="topbar-cta">Talk With Us</a>
@@ -254,7 +274,7 @@ ${mainHtml}
 
 ${renderFooter(basePath)}
 
-  <script type="module" src="${basePath}/src/main.js"></script>
+  <script type="module" src="${basePath}/src/main.js${versionSuffix}"></script>
 </body>
 </html>
 `;

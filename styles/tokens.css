@@ -25,7 +25,7 @@
   --line-dark: rgba(245, 245, 247, 0.12);
 
   /* Typography */
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 

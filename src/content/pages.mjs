@@ -1,3 +1,5 @@
+import { INDUSTRIES_HUB, INDUSTRY_PAGES } from "./industries.mjs";
+
 export const SITE_URL = "https://tenarm.com";
 export const LAST_MODIFIED = "2026-12-11";
 
@@ -14,22 +16,37 @@ export const FOOTER_CONFIG = {
         { href: "/crm/", label: "CRM" },
         { href: "/sales/", label: "Sales" },
         { href: "/procurement/", label: "Procurement" },
-      ],
-    },
-    {
-      title: "Platform",
-      links: [
         { href: "/inventory/", label: "Inventory" },
         { href: "/finance/", label: "Finance" },
         { href: "/hr-payroll/", label: "HR &amp; Payroll" },
         { href: "/india-pack/", label: "India Pack" },
       ],
     },
-  ],
-  resourceLinks: [
-    { href: "/how-we-build/", label: "How We Build" },
-    { href: "/replace-spreadsheets/", label: "Replace Spreadsheets" },
-    { href: "/custom-software-vs-erp/", label: "Custom Software vs. ERP" },
+    {
+      title: "Industries",
+      links: [
+        { href: "/industries/", label: "All Industries" },
+        { href: "/real-estate-software/", label: "Real Estate" },
+        { href: "/medical-healthcare-software/", label: "Medical &amp; Healthcare" },
+        { href: "/manufacturing-software/", label: "Manufacturing" },
+        { href: "/it-services-software/", label: "IT &amp; Services" },
+        { href: "/retail-wholesale-software/", label: "Retail &amp; Wholesale" },
+        { href: "/food-restaurant-software/", label: "Food &amp; Restaurants" },
+        { href: "/clothes-apparel-software/", label: "Clothes &amp; Apparel" },
+        { href: "/education-software/", label: "Education" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { href: "/#shift", label: "Why TenArm" },
+        { href: "/#platform", label: "The Platform" },
+        { href: "/how-we-build/", label: "How We Build" },
+        { href: "/replace-spreadsheets/", label: "Replace Spreadsheets" },
+        { href: "/custom-software-vs-erp/", label: "Custom Software vs. ERP" },
+        { href: "#start", label: "Talk With Us" },
+      ],
+    },
   ],
 };
 
@@ -58,7 +75,7 @@ export const HOME_PAGE = {
   shift: {
     kicker: "The Shift",
     heading: "Great companies outgrow rigid tools. Never their <em>platform</em>.",
-    sub: "Personal apps adapt to you. Work software should do the same.",
+    sub: "Even music apps personalize around every user. Your business deserves no less — personalized software for better work and experience.",
     columns: [
       {
         tag: "Conventional Software",
@@ -78,8 +95,8 @@ export const HOME_PAGE = {
     heading: "One unified core. Software shaped for <em>your</em> business.",
     lead: "Our Sales, Finance, and Inventory apps are only working examples. Your business gets software crafted around the way you operate.",
     domainsPrefix:
-      "Built for 20 to 1,000+ users across <strong>Commerce, Manufacturing, Education, Healthcare,</strong> and beyond ·",
-    domainsLink: { href: "/modules/", label: "Explore all modules →" },
+      "Adapted for your sector. Built to grow from your first team to every branch ·",
+    domainsLink: { href: "/industries/", label: "Explore industries →" },
   },
   closing: {
     kicker: "How We Begin",
@@ -648,62 +665,8 @@ export const SUBPAGES = [
       ["Why is TenArm faster than building custom software from scratch?", "Permissions, approvals, accounting integrity, and core infrastructure are already solved in the platform, so effort goes purely into your business workflows."],
     ],
   },
-  {
-    slug: "industries",
-    title: "Custom Business Software Across Industries | TenArm",
-    description:
-      "TenArm shapes simple custom applications for commerce, manufacturing, schools, healthcare, and unique businesses—easy for every staff level.",
-    breadcrumbLabel: "Across Industries",
-    changefreq: "monthly",
-    priority: "0.8",
-    hero: {
-      kind: "subpage",
-      h1: "Not limited to one sector. Built for <em>your</em> teams.",
-      lead: "Every organization has people at different levels who need calm, dependable software. TenArm shapes dedicated applications for your domain on one unified core.",
-      primaryCta: { href: "#start", label: "Discuss Your Domain" },
-      secondaryCta: { href: "/modules/", label: "Explore Modules" },
-    },
-    bands: [
-      {
-        type: "ruled",
-        dark: false,
-        columns: 2,
-        kicker: "Domains We Serve",
-        heading: "Custom workflows wherever friction lives.",
-        items: [
-          ["01 / COMMERCE &amp; WHOLESALE", "Custom sales, pricing &amp; stock control.", "Tailored dealer schemes, margin approvals, branch inventory, and automated accounting built around how your trade operates."],
-          ["02 / MANUFACTURING", "Tap-friendly floors, true batch costing.", "Simple shop-floor screens connected straight to raw material reserves, dispatch, and real-time order profitability."],
-          ["03 / SCHOOLS &amp; COLLEGES", "Admissions, fees &amp; campus clarity.", "Effortless counters for office clerks, simple daily workflows for teachers, and live collection visibility for trustees."],
-          ["04 / HOSPITALS &amp; CLINICS", "Reception, wards &amp; pharmacy in sync.", "Calm, plain-language workflows built for care teams—keeping patient queues, ward handovers, and medicine stock aligned."],
-        ],
-      },
-      {
-        type: "ruled",
-        dark: true,
-        columns: 3,
-        kicker: "Why Teams Adopt It",
-        heading: "One platform. Built for every level.",
-        sub: "Whether someone works at a counter, on a factory floor, or in the boardroom, software should feel natural.",
-        items: [
-          ["OPERATORS", "Clutter-free daily execution.", "Only the clear steps belonging to their role—easy to learn without thick training manuals."],
-          ["MANAGERS", "Clean approvals &amp; handoffs.", "Exceptions and schedules surface calmly without chasing updates across chat groups."],
-          ["LEADERSHIP", "Truth across the organization.", "Operations, people, and finance share one source of truth that stays ready to evolve."],
-        ],
-      },
-    ],
-    closing: {
-      kicker: "Your Industry · Your Rules",
-      heading: "See your domain on TenArm before you <em>commit</em>.",
-      copy: "Tell us about your organization. We will prepare a clean prototype shaped around your team.",
-      noteLabel: "What do you want to streamline first?",
-      notePlaceholder: "Tell us your industry and the workflow you want to simplify...",
-    },
-    faqs: [
-      ["Is TenArm limited to specific industries?", "No. TenArm is a unified platform used across commerce, manufacturing, education, healthcare, and bespoke service organizations."],
-      ["Can TenArm build an industry module from scratch?", "Yes. While modules like Sales, Finance, Inventory, and HR exist as working examples, we regularly build dedicated domain modules from zero."],
-      ["How does TenArm stay easy for staff at different skill levels?", "Each role sees only the clear steps belonging to their desk—removing clutter for floor teams while preserving complete visibility for leadership."],
-    ],
-  },
+  INDUSTRIES_HUB,
+  ...INDUSTRY_PAGES,
 ];
 
 export const ALL_PAGES = [HOME_PAGE, ...SUBPAGES];

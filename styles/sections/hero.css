@@ -30,20 +30,23 @@
 .hero-title {
   margin: 0;
   font-family: var(--serif);
+  font-optical-sizing: auto;
   font-weight: 400;
-  font-size: clamp(2.75rem, 4.3vw, 4.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.028em;
+  font-size: clamp(2.3rem, 3.65vw, 3.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 
 .hero-title .line {
   display: block;
   overflow: hidden;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
 .hero-title .line > span {
   display: inline-block;
-  transform: translateY(104%);
+  transform: translateY(120%);
   animation: riseIn 1s var(--ease-cinema) forwards;
 }
 
@@ -60,6 +63,7 @@
 .hero-title em {
   font-style: italic;
   color: var(--crimson);
+  padding-right: 0.04em;
 }
 
 .hero-sub {

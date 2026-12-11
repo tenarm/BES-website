@@ -27,7 +27,7 @@
 
 .platform-title {
   margin: 0.85rem 0 1.25rem;
-  font-size: clamp(2.5rem, 5vw, 4.35rem);
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
   color: #d8d8de;
 }
 
@@ -103,8 +103,10 @@
 .trigger-label {
   display: block;
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 1.85vw, 1.65rem);
-  line-height: 1.15;
+  font-optical-sizing: auto;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
   color: var(--on-dark);
 }
 

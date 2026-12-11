@@ -13,14 +13,15 @@
 
 .shift-statement h2 {
   margin: 0.85rem 0 1.25rem;
-  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
 }
 
 .shift-statement p {
   margin: 0 auto;
-  max-width: 52ch;
+  max-width: 66ch;
   font-size: clamp(1.04rem, 1.4vw, 1.2rem);
   color: var(--ink-2);
+  line-height: 1.65;
 }
 
 .shift-contrast {
@@ -58,9 +59,11 @@
 
 .shift-col h3 {
   font-family: var(--serif);
+  font-optical-sizing: auto;
   font-weight: 400;
-  font-size: clamp(1.85rem, 3vw, 2.5rem);
-  line-height: 1.06;
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
   margin: 0 0 0.85rem;
 }
 
