@@ -1,3 +1,9 @@
+import {
+  PLATFORM_TRIGGERS,
+  renderThreadPanelHtml,
+  renderTriggerButtonsHtml,
+} from "../data/platformTriggers.js";
+
 function escapeAttr(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -133,8 +139,8 @@ ${shiftColsHtml}
         </div>
 
         <div class="triggers-layout" data-reveal>
-          <div class="trigger-list" id="trigger-list" role="tablist" aria-label="Business moments"></div>
-          <div class="thread-panel" id="thread-panel" aria-live="polite"></div>
+          <div class="trigger-list" id="trigger-list" role="tablist" aria-label="Business moments">${renderTriggerButtonsHtml(PLATFORM_TRIGGERS[0].id)}</div>
+          <div class="thread-panel" id="thread-panel" aria-live="polite">${renderThreadPanelHtml(PLATFORM_TRIGGERS[0].id, false)}</div>
         </div>
 
         <p class="domains-whisper" data-reveal>

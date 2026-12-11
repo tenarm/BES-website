@@ -87,3 +87,51 @@ export const PLATFORM_TRIGGERS = [
     ],
   },
 ];
+
+export function renderTriggerButtonsHtml(activeId = PLATFORM_TRIGGERS[0].id) {
+  return PLATFORM_TRIGGERS.map(
+    (t) => `
+      <button
+        class="trigger-btn ${t.id === activeId ? "is-active" : ""}"
+        data-trigger="${t.id}"
+        type="button"
+        aria-pressed="${t.id === activeId ? "true" : "false"}"
+      >
+        <span class="trigger-num">${t.num}</span>
+        <span>
+          <span class="trigger-label">${t.label}</span>
+          <span class="trigger-hint">${t.hint}</span>
+        </span>
+      </button>
+    `
+  ).join("");
+}
+
+export function renderThreadPanelHtml(activeId = PLATFORM_TRIGGERS[0].id, animate = true) {
+  const item = PLATFORM_TRIGGERS.find((t) => t.id === activeId);
+  if (!item) return "";
+
+  const nodesHtml = item.nodes
+    .map(
+      (node) => `
+          <a class="thread-node" href="${node.href}">
+            <span class="thread-node-dot" aria-hidden="true"></span>
+            <div class="thread-node-body">
+              <strong>${node.module}</strong>
+              <span>${node.outcome}</span>
+            </div>
+            <span class="thread-node-arrow" aria-hidden="true">→</span>
+          </a>
+        `
+    )
+    .join("");
+
+  return `
+      <div class="${animate ? "thread-content" : ""}">
+        <div class="thread-track">
+          ${nodesHtml}
+        </div>
+        <div class="thread-instead">${item.instead}</div>
+      </div>
+    `;
+}

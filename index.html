@@ -76,15 +76,15 @@
     rel="stylesheet"
   />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="./styles/tokens.css?v=c39515ff" />
-  <link rel="stylesheet" href="./styles/base.css?v=c39515ff" />
-  <link rel="stylesheet" href="./styles/nav-footer.css?v=c39515ff" />
-  <link rel="stylesheet" href="./styles/sections/hero.css?v=c39515ff" />
-  <link rel="stylesheet" href="./styles/sections/shift.css?v=c39515ff" />
-  <link rel="stylesheet" href="./styles/sections/platform-layers.css?v=c39515ff" />
-  <link rel="stylesheet" href="./styles/sections/brief.css?v=c39515ff" />
-  <link rel="stylesheet" href="./styles/sections/footer.css?v=c39515ff" />
-  <link rel="stylesheet" href="./styles/sections/subpage.css?v=c39515ff" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=c46cf50a" />
+  <link rel="stylesheet" href="./styles/base.css?v=c46cf50a" />
+  <link rel="stylesheet" href="./styles/nav-footer.css?v=c46cf50a" />
+  <link rel="stylesheet" href="./styles/sections/hero.css?v=c46cf50a" />
+  <link rel="stylesheet" href="./styles/sections/shift.css?v=c46cf50a" />
+  <link rel="stylesheet" href="./styles/sections/platform-layers.css?v=c46cf50a" />
+  <link rel="stylesheet" href="./styles/sections/brief.css?v=c46cf50a" />
+  <link rel="stylesheet" href="./styles/sections/footer.css?v=c46cf50a" />
+  <link rel="stylesheet" href="./styles/sections/subpage.css?v=c46cf50a" />
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
@@ -177,8 +177,90 @@
         </div>
 
         <div class="triggers-layout" data-reveal>
-          <div class="trigger-list" id="trigger-list" role="tablist" aria-label="Business moments"></div>
-          <div class="thread-panel" id="thread-panel" aria-live="polite"></div>
+          <div class="trigger-list" id="trigger-list" role="tablist" aria-label="Business moments">
+      <button
+        class="trigger-btn is-active"
+        data-trigger="order"
+        type="button"
+        aria-pressed="true"
+      >
+        <span class="trigger-num">01</span>
+        <span>
+          <span class="trigger-label">When a custom order comes in</span>
+          <span class="trigger-hint">Your pricing rules, stock, and books stay aligned</span>
+        </span>
+      </button>
+    
+      <button
+        class="trigger-btn "
+        data-trigger="operations"
+        type="button"
+        aria-pressed="false"
+      >
+        <span class="trigger-num">02</span>
+        <span>
+          <span class="trigger-label">When stock or operations hit a limit</span>
+          <span class="trigger-hint">Procurement, floor teams, and supplier payments in sync</span>
+        </span>
+      </button>
+    
+      <button
+        class="trigger-btn "
+        data-trigger="evolve"
+        type="button"
+        aria-pressed="false"
+      >
+        <span class="trigger-num">03</span>
+        <span>
+          <span class="trigger-label">When your business invents a new way</span>
+          <span class="trigger-hint">Adapt ready examples or launch a brand-new module</span>
+        </span>
+      </button>
+    </div>
+          <div class="thread-panel" id="thread-panel" aria-live="polite">
+      <div class="">
+        <div class="thread-track">
+          
+          <a class="thread-node" href="/crm/">
+            <span class="thread-node-dot" aria-hidden="true"></span>
+            <div class="thread-node-body">
+              <strong>CRM</strong>
+              <span>Customer history & terms ready for the sales rep.</span>
+            </div>
+            <span class="thread-node-arrow" aria-hidden="true">→</span>
+          </a>
+        
+          <a class="thread-node" href="/sales/">
+            <span class="thread-node-dot" aria-hidden="true"></span>
+            <div class="thread-node-body">
+              <strong>Sales</strong>
+              <span>Dealer pricing and margin approval checked silently.</span>
+            </div>
+            <span class="thread-node-arrow" aria-hidden="true">→</span>
+          </a>
+        
+          <a class="thread-node" href="/inventory/">
+            <span class="thread-node-dot" aria-hidden="true"></span>
+            <div class="thread-node-body">
+              <strong>Inventory</strong>
+              <span>Branch stock reserved immediately—zero double-selling.</span>
+            </div>
+            <span class="thread-node-arrow" aria-hidden="true">→</span>
+          </a>
+        
+          <a class="thread-node" href="/finance/">
+            <span class="thread-node-dot" aria-hidden="true"></span>
+            <div class="thread-node-body">
+              <strong>Finance & India Pack</strong>
+              <span>GST invoice and books reconciled in real time.</span>
+            </div>
+            <span class="thread-node-arrow" aria-hidden="true">→</span>
+          </a>
+        
+        </div>
+        <div class="thread-instead">No email approvals, Excel rate sheets, or re-typing bills.</div>
+      </div>
+    </div>
         </div>
 
         <p class="domains-whisper" data-reveal>
@@ -321,6 +403,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/main.js?v=c39515ff"></script>
+  <script type="module" src="./src/main.js?v=c46cf50a"></script>
 </body>
 </html>

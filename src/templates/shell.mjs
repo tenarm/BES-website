@@ -94,30 +94,44 @@ function buildJsonLd(page, canonical) {
     });
   }
 
+  const graph = [
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: page.title,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: crumbItems,
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: page.faqs.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ];
+
+  if (page.softwareAppName) {
+    graph.push({
+      "@type": "SoftwareApplication",
+      name: page.softwareAppName,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url: canonical,
+      description: page.description,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    });
+  }
+
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": `${canonical}#webpage`,
-        url: canonical,
-        name: page.title,
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        about: { "@id": `${SITE_URL}/#organization` },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: crumbItems,
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: page.faqs.map(([question, answer]) => ({
-          "@type": "Question",
-          name: question,
-          acceptedAnswer: { "@type": "Answer", text: answer },
-        })),
-      },
-    ],
+    "@graph": graph,
   };
 }
 

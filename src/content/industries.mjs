@@ -288,7 +288,7 @@ const INDUSTRY_SPECS = [
     title: "Clothes, Apparel, Garment & Textile Business Software | TenArm",
     description:
       "Manage size-color-style matrices, fabric rolls, stitching job-work, seasonal collections, showroom stock, and wholesale garment orders on TenArm.",
-    h1: "Apparel & textile software built for <em>size, style &amp; lot</em>.",
+    h1: "Clothes &amp; apparel software built for <em>size, style &amp; lot</em>.",
     lead: "Manage sizes, colors, fabric dye-lots, tailor job-work, retail showrooms, and wholesale bookings cleanly on one unified core.",
     flowKicker: "How Apparel Flows",
     flowHeading: "From fabric lot and cutting to showroom & wholesale.",
@@ -331,7 +331,7 @@ const INDUSTRY_SPECS = [
     title: "Custom School, College & Education Management Software | TenArm",
     description:
       "Streamline student admissions, fee schedules, concessions, hostel & transport operations, faculty payroll, and trust accounting cleanly on TenArm.",
-    h1: "Campus operations built for calm <em>trust</em> and clarity.",
+    h1: "Education &amp; school software built for <em>campus</em> clarity.",
     lead: "Give admissions desks effortless fee counters, simplify daily schedules for teachers, and give trustees real-time visibility across campuses.",
     flowKicker: "How Campuses Flow",
     flowHeading: "From admissions enquiry to fee reconciliation & payroll.",
@@ -374,6 +374,7 @@ function createIndustryPage(spec) {
     slug: spec.slug,
     title: spec.title,
     description: spec.description,
+    softwareAppName: `TenArm ${spec.name} Software`,
     breadcrumbLabel: spec.name,
     parentCrumb: ["/industries/", "Industries"],
     changefreq: "monthly",
@@ -429,6 +430,7 @@ export const INDUSTRIES_HUB = {
   title: "Software by Industry — Real Estate, Medical, Retail & More | TenArm",
   description:
     "TenArm builds custom applications across Real Estate, Medical & Healthcare, Manufacturing, IT & Services, Retail & Wholesale, Food & Restaurants, Clothes & Apparel, and Education.",
+  softwareAppName: "TenArm Industry Software Platform",
   breadcrumbLabel: "Across Industries",
   changefreq: "weekly",
   priority: "0.95",

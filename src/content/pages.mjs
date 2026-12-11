@@ -116,10 +116,10 @@ const MODULE_SPECS = [
   {
     slug: "crm",
     name: "CRM",
-    title: "Custom CRM Software for Growing & Enterprise Teams | TenArm",
+    title: "TenArm CRM — Custom CRM Software Around Your Business",
     description:
       "Manage leads, follow-ups, accounts, and customer pipelines cleanly. Start with TenArm CRM or build a custom CRM tailored around how your sales team wins.",
-    h1: "Customer pipelines without <em>scattered</em> follow-ups.",
+    h1: "Custom <em>CRM</em> without scattered follow-ups.",
     lead: "Keep every enquiry, conversation, and account history clear—whether you adopt TenArm CRM as-is or shape a custom CRM around your sales team.",
     flowHeading: "From first enquiry to confirmed business.",
     flowSub: "Simple for sales reps on the move, transparent for sales leaders across branches.",
@@ -154,10 +154,10 @@ const MODULE_SPECS = [
   {
     slug: "sales",
     name: "Sales",
-    title: "Sales Management Software & Custom Quoting | TenArm",
+    title: "TenArm Sales — Custom Quoting, Orders & Pricing Software",
     description:
       "Streamline custom pricing, dealer schemes, approvals, orders, and invoicing on one unified platform built to scale across teams and branches.",
-    h1: "Quotes and orders built around <em>how</em> you sell.",
+    h1: "<em>Sales</em> quotes built around how you sell.",
     lead: "Enforce your pricing tiers, credit rules, and approvals effortlessly—adapt our Sales module or build a custom Sales desk around your margins.",
     flowHeading: "One smooth path from quote to collection.",
     flowSub: "No price-list PDFs, no approval delays in chat, and no billing errors.",
@@ -192,10 +192,10 @@ const MODULE_SPECS = [
   {
     slug: "procurement",
     name: "Procurement",
-    title: "Procurement & Purchase Order Software | TenArm",
+    title: "TenArm Procurement — Purchase Order & Approval Software",
     description:
       "Control purchase requisitions, vendor quotes, approvals, goods receipts, and supplier bills on one unified platform built for growing and large teams.",
-    h1: "Purchase control without <em>chasing</em> approvals.",
+    h1: "<em>Procurement</em> control without chasing approvals.",
     lead: "Bring clarity to vendor requests, purchase orders, goods receipts, and supplier billing—tailored around your exact buying controls.",
     flowHeading: "Every purchase tracked from request to supplier bill.",
     flowSub: "Stop leakage, duplicate orders, and blind payments with clear step-by-step accountability.",
@@ -230,10 +230,10 @@ const MODULE_SPECS = [
   {
     slug: "inventory",
     name: "Inventory",
-    title: "Inventory & Multi-Warehouse Management Software | TenArm",
+    title: "TenArm Inventory — Live Multi-Warehouse Stock Software",
     description:
       "Track live stock across warehouses, branches, batches, and dispatches with zero blind spots. Adaptable for wholesale, retail, and manufacturing.",
-    h1: "Live stock across every shelf—without <em>guesswork</em>.",
+    h1: "Live <em>inventory</em> without warehouse guesswork.",
     lead: "Know what is in hand, reserved for orders, or running low across warehouses—simple for floor teams and exact for finance.",
     flowHeading: "Stock that updates as your teams actually move goods.",
     flowSub: "No late-night spreadsheet counts or selling items already promised elsewhere.",
@@ -268,10 +268,10 @@ const MODULE_SPECS = [
   {
     slug: "finance",
     name: "Finance",
-    title: "Business Finance & Connected Accounting Software | TenArm",
+    title: "TenArm Finance — Business Accounting & Billing Software",
     description:
       "Invoices, payables, receivables, approvals, and general ledger accounting unified with daily operations—eliminating manual reconciliation.",
-    h1: "Books that match reality—the <em>moment</em> work happens.",
+    h1: "<em>Finance</em> and books that match daily reality.",
     lead: "Stop copying entries from sales and stock into separate accounting tools. TenArm keeps billing, approvals, and books aligned automatically.",
     flowHeading: "Financial truth flowing directly from operations.",
     flowSub: "Every transaction across departments stays clean, auditable, and ready for review.",
@@ -306,10 +306,10 @@ const MODULE_SPECS = [
   {
     slug: "hr-payroll",
     name: "HR & Payroll",
-    title: "HR & Payroll Software Built Around Your Workforce | TenArm",
+    title: "TenArm HR & Payroll — Attendance, Shifts & Payroll Software",
     description:
       "Manage employee records, attendance, leave approvals, shifts, and accurate monthly payroll connected cleanly to finance—built for growing and large teams.",
-    h1: "People, shifts, and payroll without <em>month-end</em> chaos.",
+    h1: "HR &amp; <em>payroll</em> without month-end chaos.",
     lead: "Keep employee records, attendance, leave approvals, and monthly pay runs simple for managers and accurate for finance.",
     flowHeading: "From daily attendance to clean salary payout.",
     flowSub: "Every shift rule, leave balance, and statutory deduction stays clear and consistent.",
@@ -343,10 +343,10 @@ const MODULE_SPECS = [
   {
     slug: "india-pack",
     name: "India Pack",
-    title: "India Business Software Pack — GST, TDS & Statutory Payroll | TenArm",
+    title: "TenArm India Pack — GST, E-Invoicing & Statutory Payroll",
     description:
       "Built for Indian organizations: GST billing, HSN/SAC readiness, e-invoicing workflows, TDS, multi-state branches, and statutory payroll on TenArm.",
-    h1: "Built for how <em>Indian</em> businesses actually operate.",
+    h1: "<em>India Pack</em> for GST, TDS &amp; compliant growth.",
     lead: "GST billing, multi-state branches, distributor schemes, TDS, and Indian statutory payroll—integrated cleanly with your custom workflows.",
     flowHeading: "Indian compliance woven quietly into daily work.",
     flowSub: "Your teams work cleanly while GST, tax rules, and statutory records stay accurate underneath.",
@@ -385,6 +385,7 @@ function createModulePage(spec) {
     slug: spec.slug,
     title: spec.title,
     description: spec.description,
+    softwareAppName: `TenArm ${spec.name}`,
     breadcrumbLabel: spec.name,
     parentCrumb: ["/modules/", "Modules"],
     changefreq: "monthly",
@@ -442,6 +443,7 @@ export const SUBPAGES = [
     title: "TenArm Modules — CRM, Sales, Procurement, Inventory, Finance & Custom Apps",
     description:
       "Explore TenArm modules built for Indian and global businesses: CRM, Sales, Procurement, Inventory, Finance, HR & Payroll, and India Pack—or request a custom module.",
+    softwareAppName: "TenArm Modular Business Software",
     breadcrumbLabel: "Modules",
     changefreq: "weekly",
     priority: "0.95",
