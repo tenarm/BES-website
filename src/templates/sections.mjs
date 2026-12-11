@@ -1,0 +1,347 @@
+function escapeAttr(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function renderBandHeader(band, { compact = false } = {}) {
+  const compactClass = compact ? " is-compact" : "";
+  const subHtml = band.sub ? `\n          <p>${band.sub}</p>` : "";
+  return `        <div class="sub-band-head${compactClass}" data-reveal>
+          <span class="kicker">${band.kicker}</span>
+          <h2 class="headline-serif">${band.heading}</h2>${subHtml}`;
+}
+
+export function renderHero(hero, basePath) {
+  if (hero.kind === "home") {
+    const linesHtml = hero.lines
+      .map((line) => `            <span class="line"><span>${line}</span></span>`)
+      .join("\n");
+
+    return `    <section class="hero">
+      <div class="wrap hero-split">
+        <div class="hero-copy">
+          <span class="kicker hero-kicker">${hero.kicker}</span>
+
+          <h1 class="hero-title">
+${linesHtml}
+          </h1>
+
+          <p class="hero-sub">
+            ${hero.sub}
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="${hero.primaryCta.href}" class="btn-pill btn-crimson">${hero.primaryCta.label}</a>
+            <a href="${hero.secondaryCta.href}" class="btn-pill btn-outline">${hero.secondaryCta.label}</a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <img
+            src="${basePath}/${hero.art.file}"
+            alt="${escapeAttr(hero.art.alt)}"
+          />
+        </div>
+      </div>
+    </section>`;
+  }
+
+  return "";
+}
+
+export function renderSubHero(page, basePath) {
+  const crumbParts = ['<a href="/">TenArm</a><span>/</span>'];
+  if (page.parentCrumb) {
+    const [parentHref, parentLabel] = page.parentCrumb;
+    crumbParts.push(`<a href="${parentHref}">${parentLabel}</a><span>/</span>`);
+  }
+  crumbParts.push(`<span>${page.breadcrumbLabel}</span>`);
+
+  const hero = page.hero;
+  const heroLeft = `        <div class="breadcrumb">${crumbParts.join("")}</div>
+        <h1 class="headline-serif subhero-title">${hero.h1}</h1>
+        <p class="subhero-lead">${hero.lead}</p>
+        <div class="cta-row">
+          <a href="${hero.primaryCta.href}" class="btn-pill btn-crimson">${hero.primaryCta.label}</a>
+          <a href="${hero.secondaryCta.href}" class="btn-pill btn-outline">${hero.secondaryCta.label}</a>
+        </div>`;
+
+  const inner = hero.art
+    ? `      <div class="wrap subhero-grid">
+        <div>
+${heroLeft}
+        </div>
+        <div class="subhero-art">
+          <img src="${basePath}/${hero.art.file}" alt="${escapeAttr(hero.art.alt)}" />
+        </div>
+      </div>`
+    : `      <div class="wrap">
+${heroLeft}
+      </div>`;
+
+  return `    <section class="subhero">
+${inner}
+    </section>`;
+}
+
+export function renderHomeBands(page) {
+  const { shift, platform } = page;
+  const shiftColsHtml = shift.columns
+    .map((col) => {
+      const cls = col.isTenarm ? "shift-col is-tenarm" : "shift-col";
+      return `          <div class="${cls}">
+            <span class="shift-tag">${col.tag}</span>
+            <h3>${col.title}</h3>
+            <p>
+              ${col.body}
+            </p>
+          </div>`;
+    })
+    .join("\n\n");
+
+  return `    <section class="shift-section" id="shift">
+      <div class="wrap">
+        <div class="shift-statement" data-reveal>
+          <span class="kicker">${shift.kicker}</span>
+          <h2 class="headline-serif">
+            ${shift.heading}
+          </h2>
+          <p>
+            ${shift.sub}
+          </p>
+        </div>
+
+        <div class="shift-contrast" data-reveal>
+${shiftColsHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="platform-section" id="platform">
+      <div class="wrap">
+        <div class="platform-head" data-reveal>
+          <span class="kicker">${platform.kicker}</span>
+          <h2 class="headline-serif platform-title">
+            ${platform.heading}
+          </h2>
+          <p class="platform-lead">
+            ${platform.lead}
+          </p>
+        </div>
+
+        <div class="triggers-layout" data-reveal>
+          <div class="trigger-list" id="trigger-list" role="tablist" aria-label="Business moments"></div>
+          <div class="thread-panel" id="thread-panel" aria-live="polite"></div>
+        </div>
+
+        <p class="domains-whisper" data-reveal>
+          ${platform.domainsPrefix}
+          <a class="domains-link" href="${platform.domainsLink.href}">${platform.domainsLink.label}</a>
+        </p>
+      </div>
+    </section>`;
+}
+
+export function renderSubBand(band) {
+  const bandClass = band.dark ? "sub-band is-dark" : "sub-band";
+
+  if (band.type === "workflow") {
+    const stepsHtml = band.steps
+      .map(
+        ([num, title, desc]) => `          <div class="workflow-step">
+            <span class="workflow-step-num">${num}</span>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </div>`
+      )
+      .join("\n");
+
+    return `    <section class="${bandClass}">
+      <div class="wrap">
+${renderBandHeader(band)}
+        </div>
+
+        <div class="workflow-ribbon" data-reveal>
+${stepsHtml}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  if (band.type === "ruled") {
+    const gridClass = band.columns === 2 ? "ruled-grid-2" : "ruled-grid-3";
+    const itemsHtml = band.items
+      .map(
+        ([num, title, desc]) => `          <article class="ruled-item">
+            <span class="ruled-item-num">${num}</span>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </article>`
+      )
+      .join("\n");
+
+    return `    <section class="${bandClass}">
+      <div class="wrap">
+${renderBandHeader(band)}
+        </div>
+
+        <div class="${gridClass}" data-reveal>
+${itemsHtml}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  if (band.type === "moduleIndex") {
+    const rowsHtml = band.rows
+      .map(
+        ([href, title, desc, arrow]) => `          <a class="module-index-row" href="${href}">
+            <span class="module-index-title">${title}</span>
+            <p class="module-index-desc">${desc}</p>
+            <span class="module-index-arrow">${arrow}</span>
+          </a>`
+      )
+      .join("\n");
+
+    return `    <section class="${bandClass}">
+      <div class="wrap">
+${renderBandHeader(band)}
+        </div>
+
+        <div class="module-index" data-reveal>
+${rowsHtml}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  if (band.type === "compare") {
+    const [col1, col2, col3] = band.headers;
+    const rowsHtml = band.rows
+      .map(
+        ([metric, legacy, tenarm]) => `          <div class="compare-row">
+            <strong>${metric}</strong>
+            <span>${legacy}</span>
+            <span class="is-tenarm-cell">${tenarm}</span>
+          </div>`
+      )
+      .join("\n");
+
+    return `    <section class="${bandClass}">
+      <div class="wrap">
+${renderBandHeader(band)}
+        </div>
+
+        <div class="compare-matrix" data-reveal>
+          <div class="compare-row is-head">
+            <span>${col1}</span>
+            <span>${col2}</span>
+            <span class="is-tenarm-cell">${col3}</span>
+          </div>
+${rowsHtml}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  if (band.type === "connected") {
+    const linksHtml = band.links
+      .map(([href, label]) => `            <a class="connected-link" href="${href}">${label}</a>`)
+      .join("\n");
+
+    return `    <section class="${bandClass}">
+      <div class="wrap">
+${renderBandHeader(band, { compact: true })}
+          <div class="connected-links">
+${linksHtml}
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  throw new Error(`Unknown sub-band type: ${band.type}`);
+}
+
+export function renderFaqBand(faqs) {
+  const faqRows = faqs
+    .map(
+      ([question, answer]) => `          <div class="faq-row">
+            <h3>${question}</h3>
+            <p>${answer}</p>
+          </div>`
+    )
+    .join("\n");
+
+  return `    <section class="sub-band">
+      <div class="wrap">
+        <div class="sub-band-head" data-reveal>
+          <span class="kicker">Questions Leaders Ask</span>
+          <h2 class="headline-serif">Clear answers before you begin.</h2>
+        </div>
+
+        <div class="faq-list" data-reveal>
+${faqRows}
+        </div>
+      </div>
+    </section>`;
+}
+
+export function renderClosingSection(closing) {
+  const stepsHtml = closing.steps?.length
+    ? `
+
+          <div class="start-steps">
+${closing.steps
+  .map(
+    (step) => `            <div class="start-step">
+              <strong>${step.title}</strong>
+              <span>${step.copy}</span>
+            </div>`
+  )
+  .join("\n")}
+          </div>`
+    : "";
+
+  return `    <section class="closing-section" id="start">
+      <div class="wrap closing-grid">
+        <div data-reveal>
+          <span class="kicker">${closing.kicker}</span>
+          <h2 class="headline-serif closing-title">${closing.heading}</h2>
+          <p class="closing-copy">${closing.copy}</p>${stepsHtml}
+        </div>
+
+        <div class="brief-box" data-reveal>
+          <form class="brief-form" id="brief-form">
+            <input class="brief-honeypot" id="brief-hp" name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="brief-org">Name &amp; Company</label>
+                <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
+              </div>
+              <div>
+                <label class="field-label" for="brief-contact">Email or Phone</label>
+                <input class="field-control" id="brief-contact" name="contact" type="text" placeholder="you@company.com" required />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="brief-note">${closing.noteLabel}</label>
+              <textarea class="field-control" id="brief-note" name="note" placeholder="${escapeAttr(closing.notePlaceholder)}"></textarea>
+            </div>
+            <p class="brief-error" id="brief-error" role="alert"></p>
+            <button class="btn-pill btn-crimson" id="brief-submit" type="submit">Request a Tailored Preview</button>
+          </form>
+
+          <div class="brief-done" id="brief-done" aria-live="polite">
+            <span class="kicker">Received</span>
+            <h3>We’ll prepare your preview.</h3>
+            <p class="brief-done-copy" id="brief-done-copy"></p>
+            <button class="btn-pill btn-outline" id="brief-reset" type="button">Edit note</button>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}

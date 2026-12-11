@@ -1,4 +1,4 @@
-/* Scene 3 — Obsidian Platform Architecture & Three Pillars */
+/* Scene 3 — Obsidian Platform Architecture: Business Triggers & Connected Thread */
 .platform-section {
   background: radial-gradient(ellipse 65% 45% at 15% 0%, rgba(166, 2, 18, 0.14), transparent 65%),
     var(--dark);
@@ -9,7 +9,7 @@
 
 .platform-head {
   max-width: 780px;
-  margin-bottom: clamp(3rem, 6vh, 4.75rem);
+  margin-bottom: clamp(2.75rem, 5.5vh, 4.25rem);
 }
 
 .platform-section .kicker {
@@ -27,7 +27,7 @@
 
 .platform-title {
   margin: 0.85rem 0 1.25rem;
-  font-size: clamp(2.6rem, 5.2vw, 4.5rem);
+  font-size: clamp(2.5rem, 5vw, 4.35rem);
   color: #d8d8de;
 }
 
@@ -43,48 +43,182 @@
 .platform-lead {
   margin: 0;
   max-width: 52ch;
-  font-size: clamp(1.05rem, 1.45vw, 1.22rem);
+  font-size: clamp(1.04rem, 1.4vw, 1.2rem);
   color: var(--on-dark-2);
   line-height: 1.6;
 }
 
-/* Three Executive Pillars */
-.pillars-grid {
+/* Interactive Trigger -> Connected Thread */
+.triggers-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3.5vw, 3rem);
-  padding-block: clamp(2.25rem, 4vh, 3.25rem);
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+  align-items: start;
+  padding-top: 1rem;
+}
+
+.trigger-list {
   border-top: 1px solid var(--line-dark);
+}
+
+.trigger-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
   border-bottom: 1px solid var(--line-dark);
+  border-left: 2px solid transparent;
+  padding: 1.4rem 1rem 1.4rem 1.15rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: opacity 0.25s ease, border-left-color 0.25s ease, background-color 0.25s ease, padding-left 0.25s ease;
 }
 
-.pillar-num {
-  display: block;
+.trigger-btn:hover {
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.trigger-btn.is-active {
+  opacity: 1;
+  border-left-color: var(--crimson);
+  background: rgba(255, 255, 255, 0.035);
+  padding-left: 1.4rem;
+}
+
+.trigger-num {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-size: 0.74rem;
   color: var(--on-dark-2);
-  margin-bottom: 0.85rem;
+  flex-shrink: 0;
 }
 
-.pillar-item h3 {
+.trigger-btn.is-active .trigger-num {
+  color: #ffffff;
+}
+
+.trigger-label {
+  display: block;
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  line-height: 1.08;
-  margin: 0 0 0.75rem;
+  font-size: clamp(1.35rem, 1.85vw, 1.65rem);
+  line-height: 1.15;
   color: var(--on-dark);
 }
 
-.pillar-item p {
-  margin: 0;
-  font-size: 0.96rem;
+.trigger-hint {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.86rem;
   color: var(--on-dark-2);
-  line-height: 1.65;
+}
+
+/* Single Calm Thread Panel */
+.thread-panel {
+  background: var(--dark-elevated);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.thread-content {
+  animation: threadFadeIn 0.24s var(--ease-cinema);
+}
+
+@keyframes threadFadeIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.thread-track {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.5rem;
+}
+
+.thread-track::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1.15rem;
+  bottom: 1.15rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--crimson), rgba(166, 2, 18, 0.25));
+}
+
+.thread-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 0.75rem;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.thread-node:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.thread-node-dot {
+  position: absolute;
+  left: -1.5rem;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--crimson);
+  border: 2px solid var(--dark-elevated);
+  transform: translateY(-50%);
+}
+
+.thread-node-body strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.15rem;
+}
+
+.thread-node-body span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--on-dark-2);
+  line-height: 1.45;
+}
+
+.thread-node-arrow {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--on-dark-2);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.thread-node:hover .thread-node-arrow {
+  transform: translateX(3px);
+  color: #ffffff;
+}
+
+.thread-instead {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-dark);
+  font-size: 0.84rem;
+  color: var(--on-dark-2);
 }
 
 .domains-whisper {
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
   font-size: 0.88rem;
   color: var(--on-dark-2);
   text-align: center;
@@ -95,8 +229,14 @@
   font-weight: 500;
 }
 
+.domains-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 @media (max-width: 900px) {
-  .pillars-grid {
+  .triggers-layout {
     grid-template-columns: 1fr;
   }
 }

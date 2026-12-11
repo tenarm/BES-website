@@ -1,0 +1,10 @@
+{
+  "name": "tenarm-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "TenArm marketing website and static page generator",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

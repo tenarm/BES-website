@@ -27,7 +27,7 @@ export function initWorkflowBrief() {
 
     // Silently ignore automated bot submissions that fill the hidden field
     if (honeypot) {
-      form.style.display = "none";
+      form.classList.add("is-hidden");
       doneBox.classList.add("is-visible");
       return;
     }
@@ -65,7 +65,7 @@ export function initWorkflowBrief() {
         doneCopy.textContent = `Thank you—we received your note for ${org}${notePart}. We’ll reply to ${contact} shortly.`;
       }
       form.reset();
-      form.style.display = "none";
+      form.classList.add("is-hidden");
       doneBox.classList.add("is-visible");
     } catch {
       setError("Could not send right now. Please check your connection and try again.");
@@ -81,7 +81,7 @@ export function initWorkflowBrief() {
     resetBtn.addEventListener("click", () => {
       setError("");
       doneBox.classList.remove("is-visible");
-      form.style.display = "grid";
+      form.classList.remove("is-hidden");
     });
   }
 }

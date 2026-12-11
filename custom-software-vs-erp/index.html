@@ -97,10 +97,8 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="../styles/main.css" />
-  <noscript>
-    <style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style>
-  </noscript>
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
@@ -123,7 +121,7 @@
         <div class="breadcrumb"><a href="/">TenArm</a><span>/</span><span>Custom Software vs. ERP</span></div>
         <h1 class="headline-serif subhero-title">Not another ERP. <em>Better</em> than building from scratch.</h1>
         <p class="subhero-lead">Off-the-shelf ERPs force your company into someone else’s rules. Scratch builds take a year rebuilding basic plumbing. TenArm gives you custom software on one proven core.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+        <div class="cta-row">
           <a href="#start" class="btn-pill btn-crimson">Request a Tailored Preview</a>
           <a href="/how-we-build/" class="btn-pill btn-outline">See How We Build</a>
         </div>
@@ -246,7 +244,7 @@
           <div class="brief-done" id="brief-done" aria-live="polite">
             <span class="kicker">Received</span>
             <h3>We’ll prepare your preview.</h3>
-            <p id="brief-done-copy" style="color: var(--ink-2); margin: 0 0 1.5rem;"></p>
+            <p class="brief-done-copy" id="brief-done-copy"></p>
             <button class="btn-pill btn-outline" id="brief-reset" type="button">Edit note</button>
           </div>
         </div>

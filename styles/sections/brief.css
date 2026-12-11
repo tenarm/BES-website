@@ -64,6 +64,15 @@
   gap: 1.2rem;
 }
 
+.brief-form.is-hidden {
+  display: none;
+}
+
+.brief-done-copy {
+  color: var(--ink-2);
+  margin: 0 0 1.5rem;
+}
+
 .field-label {
   display: block;
   font-size: 0.8rem;

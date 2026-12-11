@@ -17,7 +17,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  mix-blend-mode: multiply;
 }
 
 .subhero-art img {
@@ -30,6 +29,10 @@
 .subhero-grid .subhero-title {
   font-size: clamp(2.55rem, 4.3vw, 4.1rem);
   max-width: 17ch;
+}
+
+.sub-band-head.is-compact {
+  margin-bottom: 1.5rem;
 }
 
 .breadcrumb {
