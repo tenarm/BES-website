@@ -1,23 +1,24 @@
-/* Scene 1 — Executive Keynote Opening */
+/* Scene 1 — Executive Keynote Split Hero with Floating Architectural Art */
 .hero {
   position: relative;
   min-height: 92svh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  padding-top: clamp(6.5rem, 12vh, 9rem);
-  padding-bottom: clamp(4rem, 8vh, 6rem);
+  padding-top: clamp(6.5rem, 11vh, 8.5rem);
+  padding-bottom: clamp(3.5rem, 7vh, 5.5rem);
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse 70% 50% at 50% 15%, rgba(166, 2, 18, 0.055), transparent 70%),
-    var(--bg);
+  background: var(--bg);
 }
 
-.hero-inner {
-  max-width: 920px;
-  margin: 0 auto;
-  padding-inline: var(--gutter);
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.hero-copy {
+  text-align: left;
 }
 
 .hero-kicker {
@@ -30,8 +31,8 @@
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(3.4rem, 8vw, 7rem);
-  line-height: 0.95;
+  font-size: clamp(2.75rem, 4.3vw, 4.25rem);
+  line-height: 0.98;
   letter-spacing: -0.028em;
 }
 
@@ -62,9 +63,9 @@
 }
 
 .hero-sub {
-  max-width: 50ch;
-  margin: 1.85rem auto 2.5rem;
-  font-size: clamp(1.08rem, 1.55vw, 1.3rem);
+  max-width: 46ch;
+  margin: 1.65rem 0 2.2rem;
+  font-size: clamp(1.04rem, 1.35vw, 1.2rem);
   color: var(--ink-2);
   line-height: 1.55;
   opacity: 0;
@@ -80,17 +81,44 @@
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.9rem;
   opacity: 0;
   animation: fadeOnly 1s var(--ease-cinema) 0.34s forwards;
+}
+
+.hero-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  animation: fadeOnly 1.05s var(--ease-cinema) 0.18s forwards;
+}
+
+.hero-art img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 920px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-art img {
+    max-width: 420px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-kicker,
   .hero-title .line > span,
   .hero-sub,
-  .hero-cta-group {
+  .hero-cta-group,
+  .hero-art {
     opacity: 1;
     transform: none;
     animation: none;

@@ -156,10 +156,17 @@
   user-select: none;
 }
 
-.footer-monument-svg {
+.footer-monument-wordmark {
   width: 100%;
-  height: auto;
-  display: block;
+  aspect-ratio: 65.1 / 11.1;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 245, 247, 0.86) 0%,
+    rgba(161, 161, 166, 0.32) 52%,
+    rgba(10, 10, 12, 0.02) 100%
+  );
+  -webkit-mask: url("../../brand/TENARM_Text.svg") center / contain no-repeat;
+  mask: url("../../brand/TENARM_Text.svg") center / contain no-repeat;
   transform: translateY(10%);
 }
 

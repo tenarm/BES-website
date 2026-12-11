@@ -1,10 +1,35 @@
 /* Shared Editorial Layout for Phase 2 SEO Sub-Pages */
 .subhero {
-  padding-top: clamp(7.5rem, 14vh, 10rem);
-  padding-bottom: clamp(3.5rem, 7vh, 5.5rem);
+  padding-top: clamp(7rem, 13vh, 9rem);
+  padding-bottom: clamp(3.5rem, 7vh, 5.25rem);
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(166, 2, 18, 0.05), transparent 70%),
-    var(--bg);
+  background: var(--bg);
+}
+
+.subhero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.subhero-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  mix-blend-mode: multiply;
+}
+
+.subhero-art img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  display: block;
+}
+
+.subhero-grid .subhero-title {
+  font-size: clamp(2.55rem, 4.3vw, 4.1rem);
+  max-width: 17ch;
 }
 
 .breadcrumb {
@@ -201,13 +226,144 @@
   line-height: 1.65;
 }
 
+/* Clean CSS Connected Workflow Strip (Zero Heavy SVGs) */
+.workflow-ribbon {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.workflow-step {
+  position: relative;
+  padding-top: 1.35rem;
+}
+
+.workflow-step::before {
+  content: "";
+  position: absolute;
+  top: -2rem;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2.5px solid var(--crimson);
+  transform: translateY(-50%);
+}
+
+.workflow-step-num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 0.5rem;
+}
+
+.workflow-step h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+}
+
+.workflow-step p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+/* Modules Directory & Connected Links */
+.module-index {
+  border-top: 1px solid var(--line);
+}
+
+.module-index-row {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.3s var(--ease-cinema), background-color 0.25s ease;
+}
+
+.module-index-row:hover {
+  padding-left: 0.65rem;
+  background: var(--bg-soft);
+}
+
+.module-index-title {
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.module-index-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.module-index-arrow {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--crimson);
+  white-space: nowrap;
+}
+
+.connected-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.connected-link {
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.connected-link:hover {
+  border-color: var(--crimson);
+  background: var(--crimson);
+  color: #ffffff;
+}
+
 @media (max-width: 860px) {
+  .subhero-grid,
   .ruled-grid-3,
   .ruled-grid-2,
   .compare-row,
-  .faq-row {
+  .faq-row,
+  .workflow-ribbon,
+  .module-index-row {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 1.5rem;
+  }
+
+  .subhero-art img {
+    max-width: 360px;
+  }
+
+  .workflow-step::before {
+    display: none;
+  }
+
+  .workflow-step {
+    padding-top: 0;
   }
 
   .compare-row.is-head {
