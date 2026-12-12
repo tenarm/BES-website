@@ -135,3 +135,80 @@ export function renderThreadPanelHtml(activeId = PLATFORM_TRIGGERS[0].id, animat
       </div>
     `;
 }
+
+export const HERO_DECK_LANES = [
+  {
+    id: "modules",
+    label: "Modules",
+    direction: "down",
+    items: [
+      { label: "CRM", href: "/crm/" },
+      { label: "Sales", href: "/sales/" },
+      { label: "Procurement", href: "/procurement/" },
+      { label: "Inventory", href: "/inventory/" },
+      { label: "Finance", href: "/finance/" },
+      { label: "HR &amp; Payroll", href: "/hr-payroll/" },
+      { label: "India Pack", href: "/india-pack/" },
+      { label: "<em>+ Your Custom App</em>", href: "#start", isCustom: true },
+    ],
+  },
+  {
+    id: "industries",
+    label: "Industries",
+    direction: "up",
+    items: [
+      { label: "Real Estate", href: "/real-estate-software/" },
+      { label: "Medical &amp; Care", href: "/medical-healthcare-software/" },
+      { label: "Manufacturing", href: "/manufacturing-software/" },
+      { label: "IT &amp; Services", href: "/it-services-software/" },
+      { label: "Retail &amp; Trade", href: "/retail-wholesale-software/" },
+      { label: "Food &amp; Kitchen", href: "/food-restaurant-software/" },
+      { label: "Clothes &amp; Apparel", href: "/clothes-apparel-software/" },
+      { label: "Education", href: "/education-software/" },
+    ],
+  },
+];
+
+function renderLanePass(lane, duplicate = false) {
+  return lane.items
+    .map((item) => {
+      const attrs = duplicate ? ' tabindex="-1" aria-hidden="true"' : "";
+      const cls = item.isCustom ? "iso-plate is-custom" : "iso-plate";
+      return `                <div class="iso-plate-slot">
+                  <a class="${cls}" href="${item.href}"${attrs}>
+                    <span class="iso-plate-name">${item.label}</span>
+                    <span class="iso-plate-arrow" aria-hidden="true">${item.isCustom ? "↓" : "→"}</span>
+                  </a>
+                </div>`;
+    })
+    .join("\n");
+}
+
+export function renderHeroDeckHtml() {
+  const lanesHtml = HERO_DECK_LANES.map(
+    (lane) => `            <div class="iso-lane" aria-label="${lane.label}">
+              <div class="iso-lane-head">${lane.label}</div>
+              <div class="iso-lane-viewport">
+                <div class="iso-track is-${lane.direction}">
+${renderLanePass(lane, false)}
+${renderLanePass(lane, true)}
+                </div>
+              </div>
+            </div>`
+  ).join("\n");
+
+  return `        <div class="hero-deck-wrap">
+          <div class="hero-iso-deck" aria-label="TenArm modules and industry applications">
+            <div class="iso-stage">
+              <div class="iso-lanes">
+${lanesHtml}
+              </div>
+
+              <div class="iso-core-plinth">
+                <span class="iso-core-title">TenArm Unified Core</span>
+                <span class="iso-core-dot" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+}

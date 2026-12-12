@@ -4,7 +4,20 @@ import {
   renderTriggerButtonsHtml,
 } from "../data/platformTriggers.js";
 
+function initHeroDeckFocus() {
+  document.querySelectorAll('.hero-iso-deck .iso-plate[href="#start"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      const noteEl = document.getElementById("brief-note");
+      if (noteEl) {
+        requestAnimationFrame(() => noteEl.focus({ preventScroll: true }));
+      }
+    });
+  });
+}
+
 export function initPlatformTriggers() {
+  initHeroDeckFocus();
+
   const listEl = document.getElementById("trigger-list");
   const panelEl = document.getElementById("thread-panel");
   if (!listEl || !panelEl) return;

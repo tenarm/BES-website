@@ -67,10 +67,6 @@ export const HOME_PAGE = {
     sub: "Your business isn’t generic. TenArm builds custom applications around how you actually work, on one platform built to grow with you.",
     primaryCta: { href: "#start", label: "Start a Conversation" },
     secondaryCta: { href: "/modules/", label: "Explore Modules" },
-    art: {
-      file: "assets/core-art.jpg",
-      alt: "Architectural wireframe rising into solid modular glass and steel structures anchored by a deep crimson core spine",
-    },
   },
   shift: {
     kicker: "The Shift",

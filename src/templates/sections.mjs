@@ -1,5 +1,6 @@
 import {
   PLATFORM_TRIGGERS,
+  renderHeroDeckHtml,
   renderThreadPanelHtml,
   renderTriggerButtonsHtml,
 } from "../data/platformTriggers.js";
@@ -45,12 +46,7 @@ ${linesHtml}
           </div>
         </div>
 
-        <div class="hero-art">
-          <img
-            src="${basePath}/${hero.art.file}"
-            alt="${escapeAttr(hero.art.alt)}"
-          />
-        </div>
+${renderHeroDeckHtml()}
       </div>
     </section>`;
   }
