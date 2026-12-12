@@ -21,11 +21,33 @@ async function collectFiles(dir) {
   return nested.flat();
 }
 
-async function computeAssetVersion() {
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{};,])\s*/g, "$1")
+    .trim();
+}
+
+async function buildCssBundle() {
+  const chunks = await Promise.all(
+    STYLESHEET_FILES.map(async (sheet) => {
+      let css = await fs.readFile(path.join(WEBSITE_ROOT, "styles", sheet), "utf8");
+      if (sheet.startsWith("sections/")) {
+        css = css.replace(/url\((['"]?)\.\.\/\.\.\//g, "url($1../");
+      }
+      return css;
+    })
+  );
+
+  const bundled = minifyCss(chunks.join("\n"));
+  await fs.writeFile(path.join(WEBSITE_ROOT, "styles", "site.min.css"), bundled, "utf8");
+  return bundled;
+}
+
+async function computeAssetVersion(bundledCss) {
   const hash = crypto.createHash("sha256");
-  for (const sheet of STYLESHEET_FILES) {
-    hash.update(await fs.readFile(path.join(WEBSITE_ROOT, "styles", sheet)));
-  }
+  hash.update(bundledCss);
   const jsFiles = await collectFiles(path.join(WEBSITE_ROOT, "src"));
   for (const file of jsFiles) {
     if (file.endsWith(".js")) {
@@ -36,7 +58,8 @@ async function computeAssetVersion() {
 }
 
 async function build() {
-  const assetVersion = await computeAssetVersion();
+  const bundledCss = await buildCssBundle();
+  const assetVersion = await computeAssetVersion(bundledCss);
 
   for (const page of ALL_PAGES) {
     const outDir = page.slug ? path.join(WEBSITE_ROOT, page.slug) : WEBSITE_ROOT;
@@ -45,7 +68,9 @@ async function build() {
   }
 
   await fs.writeFile(path.join(WEBSITE_ROOT, "sitemap.xml"), renderSitemap(ALL_PAGES), "utf8");
-  console.log(`Built ${ALL_PAGES.length} HTML pages and sitemap.xml (assets v=${assetVersion}).`);
+  console.log(
+    `Built ${ALL_PAGES.length} HTML pages, site.min.css (${bundledCss.length} B), and sitemap.xml (assets v=${assetVersion}).`
+  );
 }
 
 build().catch((error) => {

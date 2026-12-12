@@ -1,17 +1,16 @@
 import {
+  DIRECTIONS,
+  computeDirectionState,
+  renderDirectionsRulerHtml,
+  renderDirectionsSvgHtml,
+} from "../data/directions.js";
+import {
   PLATFORM_TRIGGERS,
   renderHeroDeckHtml,
   renderThreadPanelHtml,
   renderTriggerButtonsHtml,
 } from "../data/platformTriggers.js";
-
-function escapeAttr(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
+import { escapeAttr } from "./html.mjs";
 
 function renderBandHeader(band, { compact = false } = {}) {
   const compactClass = compact ? " is-compact" : "";
@@ -77,7 +76,7 @@ export function renderSubHero(page, basePath) {
 ${heroLeft}
         </div>
         <div class="subhero-art">
-          <img src="${basePath}/${hero.art.file}" alt="${escapeAttr(hero.art.alt)}" />
+          <img src="${basePath}/${hero.art.file}" alt="${escapeAttr(hero.art.alt)}" width="1024" height="1024" decoding="async" fetchpriority="high" />
         </div>
       </div>`
     : `      <div class="wrap">
@@ -86,6 +85,43 @@ ${heroLeft}
 
   return `    <section class="subhero">
 ${inner}
+    </section>`;
+}
+
+export function renderDirectionsSection() {
+  const first = DIRECTIONS[0];
+  const initialState = computeDirectionState(0, 0.8);
+  const srItems = DIRECTIONS.map(
+    (d) => `            <li><strong>${d.kicker}:</strong> ${d.title} — ${d.body}</li>`
+  ).join("\n");
+
+  return `    <section class="directions-section" id="directions" aria-label="TenArm Architectural Directions">
+      <div class="wrap">
+        <div class="dir-stage" data-reveal>
+          <div class="dir-controls">
+            <div class="dir-ruler" id="dir-ruler" role="tablist" aria-label="TenArm Directions">
+${renderDirectionsRulerHtml(0)}
+            </div>
+            <button id="dir-toggle-play" type="button" class="dir-toggle-play" aria-pressed="false">Pause</button>
+          </div>
+
+          <div class="dir-split">
+            <div class="dir-copy" id="dir-panel" role="tabpanel" aria-labelledby="dir-tab-${first.num}">
+              <div class="dir-kicker" id="dir-kicker">${first.kicker}</div>
+              <h2 class="headline-serif dir-title" id="dir-title">${first.title}</h2>
+              <p class="dir-body" id="dir-body">${first.body}</p>
+            </div>
+
+            <div class="dir-visual">
+${renderDirectionsSvgHtml(initialState)}
+            </div>
+          </div>
+
+          <ol class="sr-only">
+${srItems}
+          </ol>
+        </div>
+      </div>
     </section>`;
 }
 
@@ -136,7 +172,7 @@ ${shiftColsHtml}
 
         <div class="triggers-layout" data-reveal>
           <div class="trigger-list" id="trigger-list" role="tablist" aria-label="Business moments">${renderTriggerButtonsHtml(PLATFORM_TRIGGERS[0].id)}</div>
-          <div class="thread-panel" id="thread-panel" aria-live="polite">${renderThreadPanelHtml(PLATFORM_TRIGGERS[0].id, false)}</div>
+          <div class="thread-panel" id="thread-panel" role="tabpanel" aria-labelledby="trigger-tab-${PLATFORM_TRIGGERS[0].id}">${renderThreadPanelHtml(PLATFORM_TRIGGERS[0].id, false)}</div>
         </div>
 
         <p class="domains-whisper" data-reveal>

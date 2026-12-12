@@ -89,13 +89,18 @@ export const PLATFORM_TRIGGERS = [
 ];
 
 export function renderTriggerButtonsHtml(activeId = PLATFORM_TRIGGERS[0].id) {
-  return PLATFORM_TRIGGERS.map(
-    (t) => `
+  return PLATFORM_TRIGGERS.map((t) => {
+    const selected = t.id === activeId;
+    return `
       <button
-        class="trigger-btn ${t.id === activeId ? "is-active" : ""}"
+        id="trigger-tab-${t.id}"
+        class="trigger-btn ${selected ? "is-active" : ""}"
         data-trigger="${t.id}"
         type="button"
-        aria-pressed="${t.id === activeId ? "true" : "false"}"
+        role="tab"
+        aria-selected="${selected ? "true" : "false"}"
+        aria-controls="thread-panel"
+        tabindex="${selected ? "0" : "-1"}"
       >
         <span class="trigger-num">${t.num}</span>
         <span>
@@ -103,8 +108,8 @@ export function renderTriggerButtonsHtml(activeId = PLATFORM_TRIGGERS[0].id) {
           <span class="trigger-hint">${t.hint}</span>
         </span>
       </button>
-    `
-  ).join("");
+    `;
+  }).join("");
 }
 
 export function renderThreadPanelHtml(activeId = PLATFORM_TRIGGERS[0].id, animate = true) {
@@ -186,7 +191,7 @@ function renderLanePass(lane, duplicate = false) {
 
 export function renderHeroDeckHtml() {
   const lanesHtml = HERO_DECK_LANES.map(
-    (lane) => `            <div class="iso-lane" aria-label="${lane.label}">
+    (lane) => `            <div class="iso-lane" role="group" aria-label="${lane.label}">
               <div class="iso-lane-head">${lane.label}</div>
               <div class="iso-lane-viewport">
                 <div class="iso-track is-${lane.direction}">
@@ -198,7 +203,7 @@ ${renderLanePass(lane, true)}
   ).join("\n");
 
   return `        <div class="hero-deck-wrap">
-          <div class="hero-iso-deck" aria-label="TenArm modules and industry applications">
+          <div class="hero-iso-deck" role="region" aria-label="TenArm modules and industry applications">
             <div class="iso-stage">
               <div class="iso-lanes">
 ${lanesHtml}

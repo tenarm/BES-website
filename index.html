@@ -76,15 +76,17 @@
     rel="stylesheet"
   />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="./styles/tokens.css?v=eaa590c4" />
-  <link rel="stylesheet" href="./styles/base.css?v=eaa590c4" />
-  <link rel="stylesheet" href="./styles/nav-footer.css?v=eaa590c4" />
-  <link rel="stylesheet" href="./styles/sections/hero.css?v=eaa590c4" />
-  <link rel="stylesheet" href="./styles/sections/shift.css?v=eaa590c4" />
-  <link rel="stylesheet" href="./styles/sections/platform-layers.css?v=eaa590c4" />
-  <link rel="stylesheet" href="./styles/sections/brief.css?v=eaa590c4" />
-  <link rel="stylesheet" href="./styles/sections/footer.css?v=eaa590c4" />
-  <link rel="stylesheet" href="./styles/sections/subpage.css?v=eaa590c4" />
+  <link rel="stylesheet" href="./styles/site.min.css?v=8f769653" />
+  <link rel="modulepreload" href="./src/main.js?v=8f769653" />
+  <link rel="modulepreload" href="./src/core/nav.js" />
+  <link rel="modulepreload" href="./src/core/reveal.js" />
+  <link rel="modulepreload" href="./src/sections/workflowBrief.js" />
+  <link rel="modulepreload" href="./src/sections/footer.js" />
+  <link rel="modulepreload" href="./src/config.js" />
+  <link rel="modulepreload" href="./src/sections/directions.js" />
+  <link rel="modulepreload" href="./src/data/directions.js" />
+  <link rel="modulepreload" href="./src/sections/platformTriggers.js" />
+  <link rel="modulepreload" href="./src/data/platformTriggers.js" />
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
@@ -124,10 +126,10 @@
         </div>
 
         <div class="hero-deck-wrap">
-          <div class="hero-iso-deck" aria-label="TenArm modules and industry applications">
+          <div class="hero-iso-deck" role="region" aria-label="TenArm modules and industry applications">
             <div class="iso-stage">
               <div class="iso-lanes">
-            <div class="iso-lane" aria-label="Modules">
+            <div class="iso-lane" role="group" aria-label="Modules">
               <div class="iso-lane-head">Modules</div>
               <div class="iso-lane-viewport">
                 <div class="iso-track is-down">
@@ -230,7 +232,7 @@
                 </div>
               </div>
             </div>
-            <div class="iso-lane" aria-label="Industries">
+            <div class="iso-lane" role="group" aria-label="Industries">
               <div class="iso-lane-head">Industries</div>
               <div class="iso-lane-viewport">
                 <div class="iso-track is-up">
@@ -345,6 +347,204 @@
       </div>
     </section>
 
+    <section class="directions-section" id="directions" aria-label="TenArm Architectural Directions">
+      <div class="wrap">
+        <div class="dir-stage" data-reveal>
+          <div class="dir-controls">
+            <div class="dir-ruler" id="dir-ruler" role="tablist" aria-label="TenArm Directions">
+            <button
+              id="dir-tab-01"
+              type="button"
+              class="dir-step-btn is-active"
+              data-dir-idx="0"
+              role="tab"
+              aria-selected="true"
+              aria-controls="dir-panel"
+              tabindex="0"
+              aria-label="01: Adapt to your business"
+            >01</button>
+            <button
+              id="dir-tab-02"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="1"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="02: Connect everything"
+            >02</button>
+            <button
+              id="dir-tab-03"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="2"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="03: Simplify complexity"
+            >03</button>
+            <button
+              id="dir-tab-04"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="3"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="04: Automate the work"
+            >04</button>
+            <button
+              id="dir-tab-05"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="4"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="05: Empower your people"
+            >05</button>
+            <button
+              id="dir-tab-06"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="5"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="06: Make information useful"
+            >06</button>
+            <button
+              id="dir-tab-07"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="6"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="07: Stay in control"
+            >07</button>
+            <button
+              id="dir-tab-08"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="7"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="08: Evolve continuously"
+            >08</button>
+            <button
+              id="dir-tab-09"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="8"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="09: Scale with confidence"
+            >09</button>
+            <button
+              id="dir-tab-10"
+              type="button"
+              class="dir-step-btn"
+              data-dir-idx="9"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dir-panel"
+              tabindex="-1"
+              aria-label="10: Build what comes next"
+            >10</button>
+            </div>
+            <button id="dir-toggle-play" type="button" class="dir-toggle-play" aria-pressed="false">Pause</button>
+          </div>
+
+          <div class="dir-split">
+            <div class="dir-copy" id="dir-panel" role="tabpanel" aria-labelledby="dir-tab-01">
+              <div class="dir-kicker" id="dir-kicker">Direction 01 — Adapt To Your Business</div>
+              <h2 class="headline-serif dir-title" id="dir-title">Your business. Your rules.</h2>
+              <p class="dir-body" id="dir-body">Your processes, your priorities, your way of working. Software shaped around your business, not the other way around.</p>
+            </div>
+
+            <div class="dir-visual">
+          <svg id="dir-canvas" viewBox="0 0 320 200" class="dir-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="dirCrimsonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#a60212" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#a60212" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <circle id="dir-ring-outer" cx="160" cy="100" r="68.0" fill="none" stroke="currentColor" stroke-opacity="0.00" stroke-width="1" stroke-dasharray="3 4" />
+            <circle id="dir-ring-inner" cx="160" cy="100" r="32.0" fill="none" stroke="#a60212" stroke-opacity="0.00" stroke-width="1" />
+
+            <g id="dir-lines">
+              <path data-line-idx="0" fill="none" stroke-linecap="round" d="M 48.0 101.2 Q 76.0 85.6 104.0 96.7" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+              <path data-line-idx="1" fill="none" stroke-linecap="round" d="M 104.0 96.7 Q 132.0 75.4 160.0 80.7" stroke="#a60212" stroke-opacity="0.55" stroke-width="1.6" />
+              <path data-line-idx="2" fill="none" stroke-linecap="round" d="M 160.0 80.7 Q 188.0 63.1 216.0 72.2" stroke="#a60212" stroke-opacity="0.55" stroke-width="1.6" />
+              <path data-line-idx="3" fill="none" stroke-linecap="round" d="M 216.0 72.2 Q 244.0 63.4 272.0 81.2" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+              <path data-line-idx="4" fill="none" stroke-linecap="round" d="M 272.0 81.2 Q 272.0 67.9 272.0 81.2" stroke="currentColor" stroke-opacity="0.00" stroke-width="1.1" />
+              <path data-line-idx="5" fill="none" stroke-linecap="round" d="M 57.5 114.3 Q 85.5 117.7 113.5 94.4" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+              <path data-line-idx="6" fill="none" stroke-linecap="round" d="M 113.5 94.4 Q 141.5 108.8 169.5 96.5" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+              <path data-line-idx="7" fill="none" stroke-linecap="round" d="M 169.5 96.5 Q 197.5 120.6 225.5 118.1" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+              <path data-line-idx="8" fill="none" stroke-linecap="round" d="M 225.5 118.1 Q 253.5 139.2 281.5 133.7" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+              <path data-line-idx="9" fill="none" stroke-linecap="round" d="M 281.5 133.7 Q 281.5 147.0 281.5 133.7" stroke="currentColor" stroke-opacity="0.00" stroke-width="1.1" />
+            </g>
+
+            <circle id="dir-hub-glow" cx="160.0" cy="100.0" r="24" fill="url(#dirCrimsonGlow)" opacity="0.00" />
+            <circle id="dir-hub-dot" cx="160.0" cy="100.0" r="5.0" fill="#a60212" opacity="0.00" />
+
+            <g id="dir-nodes">
+              <circle data-halo-idx="0" fill="none" stroke="#a60212" stroke-width="1" cx="48.0" cy="101.2" r="10.0" stroke-opacity="0.00" />
+              <circle data-dot-idx="0" cx="48.0" cy="101.2" r="4.5" fill="currentColor" fill-opacity="0.75" />
+              <circle data-halo-idx="1" fill="none" stroke="#a60212" stroke-width="1" cx="104.0" cy="96.7" r="10.0" stroke-opacity="0.00" />
+              <circle data-dot-idx="1" cx="104.0" cy="96.7" r="4.5" fill="currentColor" fill-opacity="0.75" />
+              <circle data-halo-idx="2" fill="none" stroke="#a60212" stroke-width="1" cx="160.0" cy="80.7" r="10.0" stroke-opacity="0.45" />
+              <circle data-dot-idx="2" cx="160.0" cy="80.7" r="4.5" fill="#a60212" fill-opacity="0.95" />
+              <circle data-halo-idx="3" fill="none" stroke="#a60212" stroke-width="1" cx="216.0" cy="72.2" r="10.0" stroke-opacity="0.00" />
+              <circle data-dot-idx="3" cx="216.0" cy="72.2" r="4.5" fill="currentColor" fill-opacity="0.75" />
+              <circle data-halo-idx="4" fill="none" stroke="#a60212" stroke-width="1" cx="272.0" cy="81.2" r="10.0" stroke-opacity="0.00" />
+              <circle data-dot-idx="4" cx="272.0" cy="81.2" r="4.5" fill="currentColor" fill-opacity="0.75" />
+              <circle data-halo-idx="5" fill="none" stroke="#a60212" stroke-width="1" cx="57.5" cy="114.3" r="9.5" stroke-opacity="0.00" />
+              <circle data-dot-idx="5" cx="57.5" cy="114.3" r="4.0" fill="currentColor" fill-opacity="0.75" />
+              <circle data-halo-idx="6" fill="none" stroke="#a60212" stroke-width="1" cx="113.5" cy="94.4" r="9.5" stroke-opacity="0.00" />
+              <circle data-dot-idx="6" cx="113.5" cy="94.4" r="4.0" fill="currentColor" fill-opacity="0.75" />
+              <circle data-halo-idx="7" fill="none" stroke="#a60212" stroke-width="1" cx="169.5" cy="96.5" r="9.5" stroke-opacity="0.00" />
+              <circle data-dot-idx="7" cx="169.5" cy="96.5" r="4.0" fill="#a60212" fill-opacity="0.95" />
+              <circle data-halo-idx="8" fill="none" stroke="#a60212" stroke-width="1" cx="225.5" cy="118.1" r="9.5" stroke-opacity="0.00" />
+              <circle data-dot-idx="8" cx="225.5" cy="118.1" r="4.0" fill="currentColor" fill-opacity="0.75" />
+              <circle data-halo-idx="9" fill="none" stroke="#a60212" stroke-width="1" cx="281.5" cy="133.7" r="9.5" stroke-opacity="0.00" />
+              <circle data-dot-idx="9" cx="281.5" cy="133.7" r="4.0" fill="currentColor" fill-opacity="0.75" />
+            </g>
+
+            <circle id="dir-pulse-dot" cx="160.0" cy="100.0" r="4.5" fill="#a60212" opacity="0.00" />
+          </svg>
+            </div>
+          </div>
+
+          <ol class="sr-only">
+            <li><strong>Direction 01 — Adapt To Your Business:</strong> Your business. Your rules. — Your processes, your priorities, your way of working. Software shaped around your business, not the other way around.</li>
+            <li><strong>Direction 02 — Connect Everything:</strong> Everything connected. — Bring people, processes, information, and operations into one connected environment.</li>
+            <li><strong>Direction 03 — Simplify Complexity:</strong> Complexity, made simple. — Turn fragmented workflows and complicated operations into clear, manageable experiences.</li>
+            <li><strong>Direction 04 — Automate The Work:</strong> Let work move. — Automate repetitive tasks, routine decisions, and operational processes to reduce unnecessary effort.</li>
+            <li><strong>Direction 05 — Empower Your People:</strong> Better tools. Better work. — Give people the tools, visibility, and context they need to do their best work.</li>
+            <li><strong>Direction 06 — Make Information Useful:</strong> Turn information into clarity. — Transform business information into useful insights, visibility, and better decisions.</li>
+            <li><strong>Direction 07 — Stay In Control:</strong> Know what is happening. — Create consistent, transparent processes with visibility and accountability across your operations.</li>
+            <li><strong>Direction 08 — Evolve Continuously:</strong> Change without starting over. — Adapt workflows, capabilities, and applications as your business evolves.</li>
+            <li><strong>Direction 09 — Scale With Confidence:</strong> Grow without outgrowing your system. — Expand your operations without allowing complexity to grow faster than your business.</li>
+            <li><strong>Direction 10 — Build What Comes Next:</strong> Your possibilities are not predefined. — Extend the platform with new applications and capabilities instead of starting over whenever your needs change.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <section class="shift-section" id="shift">
       <div class="wrap">
         <div class="shift-statement" data-reveal>
@@ -392,10 +592,14 @@
         <div class="triggers-layout" data-reveal>
           <div class="trigger-list" id="trigger-list" role="tablist" aria-label="Business moments">
       <button
+        id="trigger-tab-order"
         class="trigger-btn is-active"
         data-trigger="order"
         type="button"
-        aria-pressed="true"
+        role="tab"
+        aria-selected="true"
+        aria-controls="thread-panel"
+        tabindex="0"
       >
         <span class="trigger-num">01</span>
         <span>
@@ -405,10 +609,14 @@
       </button>
     
       <button
+        id="trigger-tab-operations"
         class="trigger-btn "
         data-trigger="operations"
         type="button"
-        aria-pressed="false"
+        role="tab"
+        aria-selected="false"
+        aria-controls="thread-panel"
+        tabindex="-1"
       >
         <span class="trigger-num">02</span>
         <span>
@@ -418,10 +626,14 @@
       </button>
     
       <button
+        id="trigger-tab-evolve"
         class="trigger-btn "
         data-trigger="evolve"
         type="button"
-        aria-pressed="false"
+        role="tab"
+        aria-selected="false"
+        aria-controls="thread-panel"
+        tabindex="-1"
       >
         <span class="trigger-num">03</span>
         <span>
@@ -430,7 +642,7 @@
         </span>
       </button>
     </div>
-          <div class="thread-panel" id="thread-panel" aria-live="polite">
+          <div class="thread-panel" id="thread-panel" role="tabpanel" aria-labelledby="trigger-tab-order">
       <div class="">
         <div class="thread-track">
           
@@ -616,6 +828,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/main.js?v=eaa590c4"></script>
+  <script type="module" src="./src/main.js?v=8f769653"></script>
 </body>
 </html>

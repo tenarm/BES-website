@@ -110,10 +110,27 @@ section[id] {
   border-color: var(--ink);
 }
 
+.btn-pill:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 .cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Smooth cinematic fade-in (progressive enhancement: visible by default without JS) */

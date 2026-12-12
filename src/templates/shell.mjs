@@ -1,6 +1,8 @@
 import { FOOTER_CONFIG, LAST_MODIFIED, SITE_URL } from "../content/pages.mjs";
+import { escapeAttr } from "./html.mjs";
 import {
   renderClosingSection,
+  renderDirectionsSection,
   renderFaqBand,
   renderHero,
   renderHomeBands,
@@ -13,20 +15,13 @@ export const STYLESHEET_FILES = [
   "base.css",
   "nav-footer.css",
   "sections/hero.css",
+  "sections/directions.css",
   "sections/shift.css",
   "sections/platform-layers.css",
   "sections/brief.css",
   "sections/footer.css",
   "sections/subpage.css",
 ];
-
-function escapeAttr(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
 
 function buildJsonLd(page, canonical) {
   if (!page.slug) {
@@ -215,6 +210,8 @@ export function renderPage(page, { assetVersion = "" } = {}) {
   const mainHtml = isHome
     ? `${renderHero(page.hero, basePath)}
 
+${renderDirectionsSection()}
+
 ${renderHomeBands(page)}
 
 ${renderClosingSection(page.closing)}`
@@ -225,6 +222,27 @@ ${page.bands.map(renderSubBand).join("\n\n")}
 ${renderFaqBand(page.faqs)}
 
 ${renderClosingSection(page.closing)}`;
+
+  const preloadModules = [
+    `${basePath}/src/core/nav.js`,
+    `${basePath}/src/core/reveal.js`,
+    `${basePath}/src/sections/workflowBrief.js`,
+    `${basePath}/src/sections/footer.js`,
+    `${basePath}/src/config.js`,
+    ...(isHome
+      ? [
+          `${basePath}/src/sections/directions.js`,
+          `${basePath}/src/data/directions.js`,
+          `${basePath}/src/sections/platformTriggers.js`,
+          `${basePath}/src/data/platformTriggers.js`,
+        ]
+      : []),
+  ];
+
+  const modulePreloadsHtml = [
+    `  <link rel="modulepreload" href="${basePath}/src/main.js${versionSuffix}" />`,
+    ...preloadModules.map((href) => `  <link rel="modulepreload" href="${href}" />`),
+  ].join("\n");
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -264,7 +282,8 @@ ${renderClosingSection(page.closing)}`;
     rel="stylesheet"
   />
   <script>document.documentElement.classList.add("js");</script>
-${STYLESHEET_FILES.map((sheet) => `  <link rel="stylesheet" href="${basePath}/styles/${sheet}${versionSuffix}" />`).join("\n")}
+  <link rel="stylesheet" href="${basePath}/styles/site.min.css${versionSuffix}" />
+${modulePreloadsHtml}
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>

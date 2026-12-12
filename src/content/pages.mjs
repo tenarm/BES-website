@@ -1,7 +1,7 @@
 import { INDUSTRIES_HUB, INDUSTRY_PAGES } from "./industries.mjs";
 
 export const SITE_URL = "https://tenarm.com";
-export const LAST_MODIFIED = "2026-12-11";
+export const LAST_MODIFIED = "2026-12-12";
 
 export const FOOTER_CONFIG = {
   tagline: "Custom applications on one unified platform, built to evolve with you.",

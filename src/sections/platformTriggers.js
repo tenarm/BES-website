@@ -1,8 +1,4 @@
-import {
-  PLATFORM_TRIGGERS,
-  renderThreadPanelHtml,
-  renderTriggerButtonsHtml,
-} from "../data/platformTriggers.js";
+import { PLATFORM_TRIGGERS, renderThreadPanelHtml } from "../data/platformTriggers.js";
 
 function initHeroDeckFocus() {
   document.querySelectorAll('.hero-iso-deck .iso-plate[href="#start"]').forEach((link) => {
@@ -22,27 +18,46 @@ export function initPlatformTriggers() {
   const panelEl = document.getElementById("thread-panel");
   if (!listEl || !panelEl) return;
 
-  let activeId = PLATFORM_TRIGGERS[0].id;
+  const buttons = [...listEl.querySelectorAll(".trigger-btn[data-trigger]")];
+  if (!buttons.length) return;
 
-  const renderList = () => {
-    listEl.innerHTML = renderTriggerButtonsHtml(activeId);
+  let activeId = buttons.find((b) => b.classList.contains("is-active"))?.dataset.trigger || PLATFORM_TRIGGERS[0].id;
 
-    listEl.querySelectorAll(".trigger-btn[data-trigger]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextId = btn.dataset.trigger;
-        if (nextId && nextId !== activeId) {
-          activeId = nextId;
-          renderList();
-          renderPanel(true);
-        }
-      });
+  const activateTrigger = (nextId, focusButton = false) => {
+    if (!nextId || nextId === activeId) return;
+    activeId = nextId;
+
+    buttons.forEach((btn) => {
+      const selected = btn.dataset.trigger === activeId;
+      btn.classList.toggle("is-active", selected);
+      btn.setAttribute("aria-selected", selected ? "true" : "false");
+      btn.setAttribute("tabindex", selected ? "0" : "-1");
+      if (selected) {
+        panelEl.setAttribute("aria-labelledby", btn.id);
+        if (focusButton) btn.focus();
+      }
     });
+
+    panelEl.innerHTML = renderThreadPanelHtml(activeId, true);
   };
 
-  const renderPanel = (animate = true) => {
-    panelEl.innerHTML = renderThreadPanelHtml(activeId, animate);
-  };
+  listEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".trigger-btn[data-trigger]");
+    if (btn) activateTrigger(btn.dataset.trigger);
+  });
 
-  renderList();
-  renderPanel(false);
+  listEl.addEventListener("keydown", (e) => {
+    const idx = buttons.indexOf(document.activeElement);
+    if (idx === -1) return;
+
+    let nextIdx = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % buttons.length;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = (idx - 1 + buttons.length) % buttons.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = buttons.length - 1;
+
+    if (nextIdx === null) return;
+    e.preventDefault();
+    activateTrigger(buttons[nextIdx].dataset.trigger, true);
+  });
 }

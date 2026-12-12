@@ -7,6 +7,10 @@ export function initWorkflowBrief() {
   const doneBox = document.getElementById("brief-done");
   const doneCopy = document.getElementById("brief-done-copy");
   const resetBtn = document.getElementById("brief-reset");
+  const orgInput = document.getElementById("brief-org");
+  const contactInput = document.getElementById("brief-contact");
+  const noteInput = document.getElementById("brief-note");
+  const hpInput = document.getElementById("brief-hp");
 
   if (!form || !doneBox) return;
 
@@ -20,10 +24,10 @@ export function initWorkflowBrief() {
     e.preventDefault();
     setError("");
 
-    const honeypot = document.getElementById("brief-hp")?.value.trim();
-    const org = document.getElementById("brief-org")?.value.trim() || "";
-    const contact = document.getElementById("brief-contact")?.value.trim() || "";
-    const note = document.getElementById("brief-note")?.value.trim() || "";
+    const honeypot = hpInput?.value.trim();
+    const org = orgInput?.value.trim() || "";
+    const contact = contactInput?.value.trim() || "";
+    const note = noteInput?.value.trim() || "";
 
     // Silently ignore automated bot submissions that fill the hidden field
     if (honeypot) {
@@ -32,12 +36,19 @@ export function initWorkflowBrief() {
       return;
     }
 
+    if (!org || !contact) {
+      setError("Please share your name/company and an email or phone number.");
+      (org ? contactInput : orgInput)?.focus();
+      return;
+    }
+
     if (!INQUIRY_ENDPOINT) {
-      setError("Form endpoint not connected yet. Paste your Apps Script URL into website/src/config.js.");
+      setError("Form endpoint not connected yet.");
       return;
     }
 
     const defaultLabel = submitBtn ? submitBtn.textContent : "";
+    form.setAttribute("aria-busy", "true");
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
@@ -70,6 +81,7 @@ export function initWorkflowBrief() {
     } catch {
       setError("Could not send right now. Please check your connection and try again.");
     } finally {
+      form.removeAttribute("aria-busy");
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = defaultLabel;
@@ -82,6 +94,7 @@ export function initWorkflowBrief() {
       setError("");
       doneBox.classList.remove("is-visible");
       form.classList.remove("is-hidden");
+      orgInput?.focus();
     });
   }
 }
