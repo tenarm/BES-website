@@ -381,3 +381,113 @@
     display: none;
   }
 }
+
+/* BES Spotlight Bridge on TenArm Root */
+.bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--line-dark);
+  padding-top: 2rem;
+  margin-bottom: clamp(2rem, 4vh, 3rem);
+}
+
+.bridge-point h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  line-height: 1.24;
+  color: #ffffff;
+}
+
+.bridge-point p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--on-dark-2);
+}
+
+/* BES 90/10 Outcomes Grid */
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+}
+
+.outcome-card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.outcome-card h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.outcome-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-2);
+  line-height: 1.62;
+}
+
+/* BES 10% Foundation Directory on Dark Band */
+.foundation-index {
+  border-top: 1px solid var(--line-dark);
+}
+
+.foundation-row {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: 1.45rem;
+  border-bottom: 1px solid var(--line-dark);
+  transition: padding-left 0.3s var(--ease-cinema), background-color 0.25s ease;
+}
+
+.foundation-row:hover {
+  padding-left: 0.65rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.foundation-title {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.foundation-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--on-dark-2);
+}
+
+.foundation-arrow {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--crimson);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .bridge-grid,
+  .outcomes-grid,
+  .foundation-row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

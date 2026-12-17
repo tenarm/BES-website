@@ -1,23 +1,34 @@
 export function initNavAndScrollBar() {
   const topbar = document.getElementById("topbar");
   const bar = document.getElementById("scroll-bar");
-  const directionsEl = document.getElementById("directions");
-  const shiftEl = document.getElementById("shift");
-  const platformEl = document.getElementById("platform");
   const startEl = document.getElementById("start");
-  const shiftLink = topbar?.querySelector('.topbar-nav a[href="#shift"]');
-  const platformLink = topbar?.querySelector('.topbar-nav a[href="#platform"]');
   const ctaLink = topbar?.querySelector('a.topbar-cta[href="#start"]');
+  const navLinks = topbar ? [...topbar.querySelectorAll(".topbar-nav a")] : [];
+  const pageActiveLink = navLinks.find((link) => link.classList.contains("is-active")) || null;
 
-  const metrics = { maxScroll: 0, whyTop: 0, platformTop: 0, startTop: 0 };
+  const scrollEntries = navLinks
+    .map((link) => {
+      const targetId =
+        link.dataset.scrollTarget ||
+        (link.getAttribute("href")?.startsWith("#") ? link.getAttribute("href").slice(1) : "");
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (!targetEl) return null;
+      const untilId = link.dataset.scrollUntil || "";
+      const untilEl = untilId ? document.getElementById(untilId) : null;
+      return { link, targetEl, untilEl, top: 0, endTop: Infinity };
+    })
+    .filter(Boolean);
+
+  const metrics = { maxScroll: 0, startTop: 0 };
 
   const measure = () => {
     const viewH = window.innerHeight;
     metrics.maxScroll = Math.max(0, document.documentElement.scrollHeight - viewH);
-    const whyEl = directionsEl || shiftEl;
-    metrics.whyTop = whyEl ? whyEl.offsetTop : 0;
-    metrics.platformTop = platformEl ? platformEl.offsetTop : 0;
     metrics.startTop = startEl ? startEl.offsetTop : 0;
+    scrollEntries.forEach((entry) => {
+      entry.top = entry.targetEl.offsetTop;
+      entry.endTop = entry.untilEl ? entry.untilEl.offsetTop : Infinity;
+    });
   };
 
   let rafPending = false;
@@ -38,11 +49,21 @@ export function initNavAndScrollBar() {
       ctaLink.classList.toggle("is-active", inStart);
     }
 
-    if (shiftLink && platformLink && shiftEl && platformEl) {
-      const inPlatform = !inStart && probe >= metrics.platformTop;
-      const inShift = !inPlatform && !inStart && probe >= metrics.whyTop;
-      shiftLink.classList.toggle("is-active", inShift);
-      platformLink.classList.toggle("is-active", inPlatform);
+    if (scrollEntries.length) {
+      let activeEntry = null;
+      if (!inStart) {
+        for (const entry of scrollEntries) {
+          if (probe >= entry.top && probe < entry.endTop && (!activeEntry || entry.top >= activeEntry.top)) {
+            activeEntry = entry;
+          }
+        }
+      }
+      navLinks.forEach((link) => {
+        const shouldBeActive = activeEntry ? link === activeEntry.link : !inStart && link === pageActiveLink;
+        link.classList.toggle("is-active", shouldBeActive);
+      });
+    } else if (pageActiveLink) {
+      pageActiveLink.classList.toggle("is-active", !inStart);
     }
   };
 

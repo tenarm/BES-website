@@ -3,86 +3,115 @@ export const PLATFORM_TRIGGERS = [
     id: "order",
     num: "01",
     label: "When a custom order comes in",
-    hint: "Your pricing rules, stock, and books stay aligned",
-    instead: "No email approvals, Excel rate sheets, or re-typing bills.",
+    hint: "Margin safe, stock held, GST invoice ready",
+    instead: "No WhatsApp approvals, Excel rate cards, or double-sold stock.",
     nodes: [
       {
         module: "CRM",
-        outcome: "Customer history & terms ready for the sales rep.",
-        href: "/crm/",
+        outcome: "Buyer terms, dues, and past orders ready in one view.",
+        href: "/bes/crm/",
       },
       {
         module: "Sales",
-        outcome: "Dealer pricing and margin approval checked silently.",
-        href: "/sales/",
+        outcome: "Dealer schemes and margin guardrails apply quietly.",
+        href: "/bes/sales/",
       },
       {
         module: "Inventory",
-        outcome: "Branch stock reserved immediately—zero double-selling.",
-        href: "/inventory/",
+        outcome: "Branch stock reserves the second the order confirms.",
+        href: "/bes/inventory/",
       },
       {
         module: "Finance & India Pack",
-        outcome: "GST invoice and books reconciled in real time.",
-        href: "/finance/",
+        outcome: "GST invoice and receivables update on their own.",
+        href: "/bes/finance/",
       },
     ],
   },
   {
     id: "operations",
     num: "02",
-    label: "When stock or operations hit a limit",
-    hint: "Procurement, floor teams, and supplier payments in sync",
-    instead: "No chasing WhatsApp approvals or blind vendor payments.",
+    label: "When stock drops or vendors bill you",
+    hint: "Early replenishment, clean gate checks, matched payouts",
+    instead: "No surprise stockouts or paying bills on trust.",
     nodes: [
       {
         module: "Inventory",
-        outcome: "Branch threshold triggers replenishment before work stalls.",
-        href: "/inventory/",
+        outcome: "Reorder alerts trigger before shelves or lines run dry.",
+        href: "/bes/inventory/",
       },
       {
         module: "Procurement",
-        outcome: "Vendor quote and budget approval routed cleanly.",
-        href: "/procurement/",
+        outcome: "Approvals land with past vendor rates attached.",
+        href: "/bes/procurement/",
       },
       {
         module: "Receiving",
-        outcome: "Store staff verify physical delivery against the order.",
-        href: "/modules/",
+        outcome: "Storekeepers verify truck arrivals in three plain taps.",
+        href: "/bes/inventory/",
       },
       {
         module: "Finance",
-        outcome: "Supplier bill paid only when order, receipt & bill agree.",
-        href: "/finance/",
+        outcome: "Vendor bills pay only when order, receipt, and bill match.",
+        href: "/bes/finance/",
+      },
+    ],
+  },
+  {
+    id: "ask",
+    num: "03",
+    label: "When you need answers without five reports",
+    hint: "Ask TenArm AI plainly and catch hidden risks early",
+    instead: "No waiting till Friday for someone to pull Excel numbers.",
+    nodes: [
+      {
+        module: "Ask TenArm AI",
+        outcome: "Ask how weekly sales, pipeline, or branch cash look right now.",
+        href: "/bes/ai/",
+      },
+      {
+        module: "Catch Over-Quoting",
+        outcome: "Warns privately when quoted demand exceeds free warehouse stock.",
+        href: "/bes/ai/",
+      },
+      {
+        module: "Spot Late Suppliers",
+        outcome: "Tracks actual receipt delays and low stock without open POs.",
+        href: "/bes/ai/",
+      },
+      {
+        module: "Role-Scoped Privacy",
+        outcome: "Follows strict permissions with zero data egress on alerts.",
+        href: "/bes/ai/",
       },
     ],
   },
   {
     id: "evolve",
-    num: "03",
-    label: "When your business invents a new way",
-    hint: "Adapt ready examples or launch a brand-new module",
-    instead: "No waiting months for rigid software or starting over.",
+    num: "04",
+    label: "When you open a branch or new rule",
+    hint: "Adapt workflows or add custom apps without rebuilding",
+    instead: "No six-month vendor waits or broken spreadsheets.",
     nodes: [
       {
         module: "Align",
-        outcome: "We map how your floor, managers, and leaders work today.",
-        href: "/how-we-build/",
+        outcome: "Map one bottleneck first—leave the rest steady.",
+        href: "/bes/how-we-build/",
       },
       {
-        module: "Prototype",
-        outcome: "Test a working preview in your company’s own words.",
-        href: "/how-we-build/",
+        module: "Preview",
+        outcome: "Test a working prototype in your own terms before launch.",
+        href: "/bes/how-we-build/",
       },
       {
-        module: "Custom Module",
-        outcome: "Tailor CRM/Sales or build an entirely new domain app.",
-        href: "/modules/",
+        module: "Custom Apps",
+        outcome: "Tailor proven flows or build fresh apps on the same core.",
+        href: "/bes/custom-software-vs-erp/",
       },
       {
         module: "Unified Core",
-        outcome: "Permissions, people, and accounts stay connected at scale.",
-        href: "/custom-software-vs-erp/",
+        outcome: "Branches, staff, stock, and ledgers stay aligned at scale.",
+        href: "/bes/modules/",
       },
     ],
   },
@@ -147,13 +176,14 @@ export const HERO_DECK_LANES = [
     label: "Modules",
     direction: "down",
     items: [
-      { label: "CRM", href: "/crm/" },
-      { label: "Sales", href: "/sales/" },
-      { label: "Procurement", href: "/procurement/" },
-      { label: "Inventory", href: "/inventory/" },
-      { label: "Finance", href: "/finance/" },
-      { label: "HR &amp; Payroll", href: "/hr-payroll/" },
-      { label: "India Pack", href: "/india-pack/" },
+      { label: "TenArm AI", href: "/bes/ai/", isCustom: true },
+      { label: "CRM", href: "/bes/crm/" },
+      { label: "Sales", href: "/bes/sales/" },
+      { label: "Procurement", href: "/bes/procurement/" },
+      { label: "Inventory", href: "/bes/inventory/" },
+      { label: "Finance", href: "/bes/finance/" },
+      { label: "HR &amp; Payroll", href: "/bes/hr-payroll/" },
+      { label: "India Pack", href: "/bes/india-pack/" },
       { label: "<em>+ Your Custom App</em>", href: "#start", isCustom: true },
     ],
   },
@@ -162,14 +192,14 @@ export const HERO_DECK_LANES = [
     label: "Industries",
     direction: "up",
     items: [
-      { label: "Real Estate", href: "/real-estate-software/" },
-      { label: "Medical &amp; Care", href: "/medical-healthcare-software/" },
-      { label: "Manufacturing", href: "/manufacturing-software/" },
-      { label: "IT &amp; Services", href: "/it-services-software/" },
-      { label: "Retail &amp; Trade", href: "/retail-wholesale-software/" },
-      { label: "Food &amp; Kitchen", href: "/food-restaurant-software/" },
-      { label: "Clothes &amp; Apparel", href: "/clothes-apparel-software/" },
-      { label: "Education", href: "/education-software/" },
+      { label: "Real Estate", href: "/bes/real-estate-software/" },
+      { label: "Medical &amp; Care", href: "/bes/medical-healthcare-software/" },
+      { label: "Manufacturing", href: "/bes/manufacturing-software/" },
+      { label: "IT &amp; Services", href: "/bes/it-services-software/" },
+      { label: "Retail &amp; Trade", href: "/bes/retail-wholesale-software/" },
+      { label: "Food &amp; Kitchen", href: "/bes/food-restaurant-software/" },
+      { label: "Clothes &amp; Apparel", href: "/bes/clothes-apparel-software/" },
+      { label: "Education", href: "/bes/education-software/" },
     ],
   },
 ];
@@ -182,7 +212,7 @@ function renderLanePass(lane, duplicate = false) {
       return `                <div class="iso-plate-slot">
                   <a class="${cls}" href="${item.href}"${attrs}>
                     <span class="iso-plate-name">${item.label}</span>
-                    <span class="iso-plate-arrow" aria-hidden="true">${item.isCustom ? "↓" : "→"}</span>
+                    <span class="iso-plate-arrow" aria-hidden="true">${item.isCustom && item.href === "#start" ? "↓" : "→"}</span>
                   </a>
                 </div>`;
     })
@@ -203,14 +233,14 @@ ${renderLanePass(lane, true)}
   ).join("\n");
 
   return `        <div class="hero-deck-wrap">
-          <div class="hero-iso-deck" role="region" aria-label="TenArm modules and industry applications">
+          <div class="hero-iso-deck" role="region" aria-label="TenArm BES modules and industry applications">
             <div class="iso-stage">
               <div class="iso-lanes">
 ${lanesHtml}
               </div>
 
               <div class="iso-core-plinth">
-                <span class="iso-core-title">TenArm Unified Core</span>
+                <span class="iso-core-title">TenArm BES Unified Core</span>
                 <span class="iso-core-dot" aria-hidden="true"></span>
               </div>
             </div>

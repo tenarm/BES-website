@@ -1,54 +1,69 @@
 export function initFooter() {
   const footer = document.getElementById("site-footer");
+  const glow = document.getElementById("footer-glow");
   const yearEl = document.getElementById("footer-year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  if (!footer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!footer || !glow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  let cachedRect = null;
   let rafId = 0;
   let lastX = 0;
   let lastY = 0;
-
-  const refreshRect = () => {
-    cachedRect = footer.getBoundingClientRect();
-  };
+  let isInside = false;
 
   const applyGlow = () => {
     rafId = 0;
-    if (!cachedRect || !cachedRect.width || !cachedRect.height) return;
-    const x = ((lastX - cachedRect.left) / cachedRect.width) * 100;
-    const y = ((lastY - cachedRect.top) / cachedRect.height) * 100;
-    footer.style.setProperty("--mx", `${x.toFixed(1)}%`);
-    footer.style.setProperty("--my", `${y.toFixed(1)}%`);
-    footer.style.setProperty("--glow-opacity", "1");
+    if (!isInside) return;
+    const rect = footer.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = lastX - rect.left;
+    const y = lastY - rect.top;
+    if (x < 0 || x > rect.width || y < 0 || y > rect.height) {
+      isInside = false;
+      glow.style.opacity = "0";
+      return;
+    }
+    glow.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    glow.style.opacity = "1";
+  };
+
+  const scheduleGlow = () => {
+    if (!rafId) rafId = requestAnimationFrame(applyGlow);
   };
 
   footer.addEventListener("pointerenter", (e) => {
-    if (e.pointerType !== "mouse") return;
-    refreshRect();
+    if (e.pointerType === "touch") return;
+    isInside = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    scheduleGlow();
   });
 
   footer.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    if (!cachedRect) refreshRect();
+    if (e.pointerType === "touch") return;
+    isInside = true;
     lastX = e.clientX;
     lastY = e.clientY;
-    if (!rafId) rafId = requestAnimationFrame(applyGlow);
+    scheduleGlow();
   });
 
   footer.addEventListener("pointerleave", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType === "touch") return;
+    isInside = false;
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
-    footer.style.setProperty("--glow-opacity", "0");
+    glow.style.opacity = "0";
   });
 
-  window.addEventListener("resize", () => {
-    cachedRect = null;
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (isInside) scheduleGlow();
+    },
+    { passive: true }
+  );
 }

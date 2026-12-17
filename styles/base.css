@@ -110,6 +110,17 @@ section[id] {
   border-color: var(--ink);
 }
 
+.btn-outline-dark {
+  background: transparent;
+  border-color: var(--line-dark);
+  color: var(--on-dark);
+}
+
+.btn-outline-dark:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
 .btn-pill:disabled {
   opacity: 0.65;
   cursor: wait;

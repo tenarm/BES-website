@@ -20,8 +20,51 @@ function renderBandHeader(band, { compact = false } = {}) {
           <h2 class="headline-serif">${band.heading}</h2>${subHtml}`;
 }
 
-export function renderHero(hero, basePath) {
-  if (hero.kind === "home") {
+export function renderHero(hero) {
+  if (hero.kind === "tenarm-home") {
+    const linesHtml = hero.lines
+      .map((line) => `            <span class="line"><span>${line}</span></span>`)
+      .join("\n");
+
+    const thesisHtml = hero.thesis
+      .map(
+        (item) => `            <article class="thesis-card${item.isTenarm ? " is-tenarm" : ""}">
+              <span class="thesis-tag">${item.tag}</span>
+              <h3>${item.title}</h3>
+              <p>${item.body}</p>
+            </article>`
+      )
+      .join("\n");
+
+    return `    <section class="hero">
+      <div class="wrap hero-split">
+        <div class="hero-copy">
+          <span class="kicker hero-kicker">${hero.kicker}</span>
+
+          <h1 class="hero-title">
+${linesHtml}
+          </h1>
+
+          <p class="hero-sub">
+            ${hero.sub}
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="${hero.primaryCta.href}" class="btn-pill btn-crimson">${hero.primaryCta.label}</a>
+            <a href="${hero.secondaryCta.href}" class="btn-pill btn-outline">${hero.secondaryCta.label}</a>
+          </div>
+        </div>
+
+        <div class="hero-thesis-wrap">
+          <div class="hero-thesis" role="region" aria-label="The TenArm worldview">
+${thesisHtml}
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  if (hero.kind === "bes-home") {
     const linesHtml = hero.lines
       .map((line) => `            <span class="line"><span>${line}</span></span>`)
       .join("\n");
@@ -55,6 +98,9 @@ ${renderHeroDeckHtml()}
 
 export function renderSubHero(page, basePath) {
   const crumbParts = ['<a href="/">TenArm</a><span>/</span>'];
+  if (page.section === "bes" && page.slug !== "bes") {
+    crumbParts.push('<a href="/bes/">BES</a><span>/</span>');
+  }
   if (page.parentCrumb) {
     const [parentHref, parentLabel] = page.parentCrumb;
     crumbParts.push(`<a href="${parentHref}">${parentLabel}</a><span>/</span>`);
@@ -95,11 +141,11 @@ export function renderDirectionsSection() {
     (d) => `            <li><strong>${d.kicker}:</strong> ${d.title} — ${d.body}</li>`
   ).join("\n");
 
-  return `    <section class="directions-section" id="directions" aria-label="TenArm Architectural Directions">
+  return `    <section class="directions-section" id="directions" aria-label="TenArm 10 Guiding Principles">
       <div class="wrap">
         <div class="dir-stage" data-reveal>
           <div class="dir-controls">
-            <div class="dir-ruler" id="dir-ruler" role="tablist" aria-label="TenArm Directions">
+            <div class="dir-ruler" id="dir-ruler" role="tablist" aria-label="TenArm Principles">
 ${renderDirectionsRulerHtml(0)}
             </div>
             <button id="dir-toggle-play" type="button" class="dir-toggle-play" aria-pressed="false">Pause</button>
@@ -125,8 +171,19 @@ ${srItems}
     </section>`;
 }
 
-export function renderHomeBands(page) {
-  const { shift, platform } = page;
+export function renderTenarmHomeBands(page) {
+  const { vision, shift, besBridge } = page;
+
+  const visionCardsHtml = vision.cards
+    .map(
+      (card) => `          <article class="vision-card">
+            <span class="shift-tag">${card.tag}</span>
+            <h3>${card.title}</h3>
+            <p>${card.body}</p>
+          </article>`
+    )
+    .join("\n");
+
   const shiftColsHtml = shift.columns
     .map((col) => {
       const cls = col.isTenarm ? "shift-col is-tenarm" : "shift-col";
@@ -140,7 +197,34 @@ export function renderHomeBands(page) {
     })
     .join("\n\n");
 
-  return `    <section class="shift-section" id="shift">
+  const bridgePointsHtml = besBridge.points
+    .map(
+      ([title, desc]) => `          <div class="bridge-point">
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </div>`
+    )
+    .join("\n");
+
+  return `    <section class="vision-section" id="vision">
+      <div class="wrap">
+        <div class="shift-statement" data-reveal>
+          <span class="kicker">${vision.kicker}</span>
+          <h2 class="headline-serif">
+            ${vision.heading}
+          </h2>
+          <p>
+            ${vision.sub}
+          </p>
+        </div>
+
+        <div class="vision-grid" data-reveal>
+${visionCardsHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="shift-section" id="shift">
       <div class="wrap">
         <div class="shift-statement" data-reveal>
           <span class="kicker">${shift.kicker}</span>
@@ -158,15 +242,86 @@ ${shiftColsHtml}
       </div>
     </section>
 
-    <section class="platform-section" id="platform">
+    <section class="platform-section" id="bes-spotlight">
       <div class="wrap">
         <div class="platform-head" data-reveal>
-          <span class="kicker">${platform.kicker}</span>
+          <span class="kicker">${besBridge.kicker}</span>
           <h2 class="headline-serif platform-title">
-            ${platform.heading}
+            ${besBridge.heading}
           </h2>
           <p class="platform-lead">
-            ${platform.lead}
+            ${besBridge.lead}
+          </p>
+        </div>
+
+        <div class="bridge-grid" data-reveal>
+${bridgePointsHtml}
+        </div>
+
+        <div class="cta-row bridge-cta" data-reveal>
+          <a href="${besBridge.primaryCta.href}" class="btn-pill btn-crimson">${besBridge.primaryCta.label}</a>
+          <a href="${besBridge.secondaryCta.href}" class="btn-pill btn-outline-dark">${besBridge.secondaryCta.label}</a>
+        </div>
+      </div>
+    </section>`;
+}
+
+export function renderBesHomeBands(page) {
+  const { outcomes, moments, ease, foundation } = page;
+
+  const outcomeCardsHtml = outcomes.items
+    .map(
+      (item) => `          <article class="outcome-card">
+            <span class="ruled-item-num">${item.tag}</span>
+            <h3>${item.title}</h3>
+            <p>${item.body}</p>
+          </article>`
+    )
+    .join("\n");
+
+  const easeItemsHtml = ease.items
+    .map(
+      ([num, title, desc]) => `          <article class="ruled-item">
+            <span class="ruled-item-num">${num}</span>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </article>`
+    )
+    .join("\n");
+
+  const foundationRowsHtml = foundation.cards
+    .map(
+      ([href, title, desc, arrow]) => `          <a class="foundation-row" href="${href}">
+            <span class="foundation-title">${title}</span>
+            <p class="foundation-desc">${desc}</p>
+            <span class="foundation-arrow">${arrow}</span>
+          </a>`
+    )
+    .join("\n");
+
+  return `    <section class="sub-band" id="outcomes">
+      <div class="wrap">
+        <div class="sub-band-head" data-reveal>
+          <span class="kicker">${outcomes.kicker}</span>
+          <h2 class="headline-serif">${outcomes.heading}</h2>
+          <p>${outcomes.sub}</p>
+        </div>
+
+        <div class="outcomes-grid" data-reveal>
+${outcomeCardsHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="platform-section" id="moments">
+      <div class="wrap">
+        <div class="platform-head" data-reveal>
+          <span class="kicker">${moments.kicker}</span>
+          <h2 class="headline-serif platform-title">
+            ${moments.heading}
+          </h2>
+          <p class="platform-lead">
+            ${moments.lead}
           </p>
         </div>
 
@@ -176,9 +331,37 @@ ${shiftColsHtml}
         </div>
 
         <p class="domains-whisper" data-reveal>
-          ${platform.domainsPrefix}
-          <a class="domains-link" href="${platform.domainsLink.href}">${platform.domainsLink.label}</a>
+          ${moments.domainsPrefix}
+          <a class="domains-link" href="${moments.domainsLink.href}">${moments.domainsLink.label}</a>
         </p>
+      </div>
+    </section>
+
+    <section class="sub-band" id="ease">
+      <div class="wrap">
+        <div class="sub-band-head" data-reveal>
+          <span class="kicker">${ease.kicker}</span>
+          <h2 class="headline-serif">${ease.heading}</h2>
+          <p>${ease.sub}</p>
+        </div>
+
+        <div class="ruled-grid-3" data-reveal>
+${easeItemsHtml}
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-band is-dark" id="foundation">
+      <div class="wrap">
+        <div class="sub-band-head" data-reveal>
+          <span class="kicker">${foundation.kicker}</span>
+          <h2 class="headline-serif">${foundation.heading}</h2>
+          <p>${foundation.lead}</p>
+        </div>
+
+        <div class="foundation-index" data-reveal>
+${foundationRowsHtml}
+        </div>
       </div>
     </section>`;
 }
