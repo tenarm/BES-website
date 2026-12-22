@@ -2,28 +2,28 @@ export const PLATFORM_TRIGGERS = [
   {
     id: "order",
     num: "01",
-    label: "When a custom order comes in",
-    hint: "Margin safe, stock held, GST invoice ready",
+    label: "A custom order lands",
+    hint: "Margin safe. Stock locked. Invoice ready.",
     instead: "No WhatsApp approvals, Excel rate cards, or double-sold stock.",
     nodes: [
       {
         module: "CRM",
-        outcome: "Buyer terms, dues, and past orders ready in one view.",
+        outcome: "Buyer terms, dues, and history open before the call.",
         href: "/bes/crm/",
       },
       {
         module: "Sales",
-        outcome: "Dealer schemes and margin guardrails apply quietly.",
+        outcome: "Dealer schemes and margin guardrails enforce themselves.",
         href: "/bes/sales/",
       },
       {
         module: "Inventory",
-        outcome: "Branch stock reserves the second the order confirms.",
+        outcome: "Branch stock reserves the instant the order confirms.",
         href: "/bes/inventory/",
       },
       {
         module: "Finance & India Pack",
-        outcome: "GST invoice and receivables update on their own.",
+        outcome: "GST invoice and receivables update automatically.",
         href: "/bes/finance/",
       },
     ],
@@ -31,28 +31,28 @@ export const PLATFORM_TRIGGERS = [
   {
     id: "operations",
     num: "02",
-    label: "When stock drops or vendors bill you",
-    hint: "Early replenishment, clean gate checks, matched payouts",
-    instead: "No surprise stockouts or paying bills on trust.",
+    label: "Stock drops or vendors bill you",
+    hint: "Reorder early. Verify at the gate. Pay exact.",
+    instead: "No surprise stockouts or paying vendor bills on trust.",
     nodes: [
       {
         module: "Inventory",
-        outcome: "Reorder alerts trigger before shelves or lines run dry.",
+        outcome: "Reorder alerts trigger before shelves run dry.",
         href: "/bes/inventory/",
       },
       {
         module: "Procurement",
-        outcome: "Approvals land with past vendor rates attached.",
+        outcome: "Approvals arrive with past vendor rates side by side.",
         href: "/bes/procurement/",
       },
       {
         module: "Receiving",
-        outcome: "Storekeepers verify truck arrivals in three plain taps.",
+        outcome: "Storekeepers verify truck counts in three taps.",
         href: "/bes/inventory/",
       },
       {
         module: "Finance",
-        outcome: "Vendor bills pay only when order, receipt, and bill match.",
+        outcome: "Bills clear only when PO, receipt, and invoice match.",
         href: "/bes/finance/",
       },
     ],
@@ -60,28 +60,28 @@ export const PLATFORM_TRIGGERS = [
   {
     id: "ask",
     num: "03",
-    label: "When you need answers without five reports",
-    hint: "Ask TenArm AI plainly and catch hidden risks early",
+    label: "You need answers right now",
+    hint: "Ask TenArm AI plainly. Skip five reports.",
     instead: "No waiting till Friday for someone to pull Excel numbers.",
     nodes: [
       {
         module: "Ask TenArm AI",
-        outcome: "Ask how weekly sales, pipeline, or branch cash look right now.",
+        outcome: "Query weekly sales, pipeline, or overdue cash in plain words.",
         href: "/bes/ai/",
       },
       {
-        module: "Catch Over-Quoting",
-        outcome: "Warns privately when quoted demand exceeds free warehouse stock.",
+        module: "Over-Quote Guard",
+        outcome: "Flags quoted demand exceeding free stock privately.",
         href: "/bes/ai/",
       },
       {
-        module: "Spot Late Suppliers",
-        outcome: "Tracks actual receipt delays and low stock without open POs.",
+        module: "Supplier Watch",
+        outcome: "Surfaces late vendors and uncovered low stock early.",
         href: "/bes/ai/",
       },
       {
-        module: "Role-Scoped Privacy",
-        outcome: "Follows strict permissions with zero data egress on alerts.",
+        module: "Private By Default",
+        outcome: "Strictly role-scoped with zero data egress on alerts.",
         href: "/bes/ai/",
       },
     ],
@@ -89,23 +89,23 @@ export const PLATFORM_TRIGGERS = [
   {
     id: "evolve",
     num: "04",
-    label: "When you open a branch or new rule",
-    hint: "Adapt workflows or add custom apps without rebuilding",
+    label: "You open a branch or new rule",
+    hint: "Extend cleanly without rebuilding anything.",
     instead: "No six-month vendor waits or broken spreadsheets.",
     nodes: [
       {
         module: "Align",
-        outcome: "Map one bottleneck first—leave the rest steady.",
+        outcome: "Fix one bottleneck first—leave steady teams alone.",
         href: "/bes/how-we-build/",
       },
       {
         module: "Preview",
-        outcome: "Test a working prototype in your own terms before launch.",
+        outcome: "Test the new flow in your own words before rollout.",
         href: "/bes/how-we-build/",
       },
       {
         module: "Custom Apps",
-        outcome: "Tailor proven flows or build fresh apps on the same core.",
+        outcome: "Tailor proven flows or add fresh apps on one core.",
         href: "/bes/custom-software-vs-erp/",
       },
       {

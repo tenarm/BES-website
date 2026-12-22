@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TenArm BES Inventory — End Phantom Stock Across Branches</title>
-  <meta name="description" content="Know what is free to sell, reserved, or in transit across every godown in real trade units—zero double-selling." />
+  <title>TenArm BES Inventory — End Phantom Stock Across Godowns</title>
+  <meta name="description" content="See free vs. reserved stock across every branch in your real trade units—zero double-selling, zero mystery transfers." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#A60212" />
   <link rel="canonical" href="https://tenarm.com/bes/inventory/" />
@@ -14,15 +14,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TenArm" />
   <meta property="og:url" content="https://tenarm.com/bes/inventory/" />
-  <meta property="og:title" content="TenArm BES Inventory — End Phantom Stock Across Branches" />
-  <meta property="og:description" content="Know what is free to sell, reserved, or in transit across every godown in real trade units—zero double-selling." />
+  <meta property="og:title" content="TenArm BES Inventory — End Phantom Stock Across Godowns" />
+  <meta property="og:description" content="See free vs. reserved stock across every branch in your real trade units—zero double-selling, zero mystery transfers." />
   <meta property="og:image" content="https://tenarm.com/brand/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TenArm BES Inventory — End Phantom Stock Across Branches" />
-  <meta name="twitter:description" content="Know what is free to sell, reserved, or in transit across every godown in real trade units—zero double-selling." />
+  <meta name="twitter:title" content="TenArm BES Inventory — End Phantom Stock Across Godowns" />
+  <meta name="twitter:description" content="See free vs. reserved stock across every branch in your real trade units—zero double-selling, zero mystery transfers." />
   <meta name="twitter:image" content="https://tenarm.com/brand/og-image.png" />
 
   <script type="application/ld+json">
@@ -33,7 +33,7 @@
       "@type": "WebPage",
       "@id": "https://tenarm.com/bes/inventory/#webpage",
       "url": "https://tenarm.com/bes/inventory/",
-      "name": "TenArm BES Inventory — End Phantom Stock Across Branches",
+      "name": "TenArm BES Inventory — End Phantom Stock Across Godowns",
       "isPartOf": {
         "@id": "https://tenarm.com/#website"
       },
@@ -53,18 +53,12 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "BES",
-          "item": "https://tenarm.com/bes/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "name": "Modules",
           "item": "https://tenarm.com/bes/modules/"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 3,
           "name": "Inventory",
           "item": "https://tenarm.com/bes/inventory/"
         }
@@ -75,26 +69,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can we view live free vs. reserved stock across godowns?",
+          "name": "Can we see live free vs. reserved stock by godown?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Teams see exact on-hand, reserved, and available quantities by branch."
+            "text": "Yes. Teams see exact on-hand, reserved, and free-to-sell quantities per branch."
           }
         },
         {
           "@type": "Question",
-          "name": "Does it support variable weights, batches, serials, and expiry?",
+          "name": "Does it handle variable weights, batches, serials, and expiry?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Physical rules like lots, expiry FIFO, and multi-unit conversions run natively."
+            "text": "Yes. Lots, expiry FIFO, and multi-unit conversions run natively."
           }
         },
         {
           "@type": "Question",
-          "name": "Do stock changes update Finance immediately?",
+          "name": "Do stock moves update accounting valuation immediately?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Receipts, transfers, and dispatches update accounting valuation in sync."
+            "text": "Yes. Receipts, transfers, and dispatches keep inventory and ledger cost synced."
           }
         }
       ]
@@ -105,7 +99,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "url": "https://tenarm.com/bes/inventory/",
-      "description": "Know what is free to sell, reserved, or in transit across every godown in real trade units—zero double-selling.",
+      "description": "See free vs. reserved stock across every branch in your real trade units—zero double-selling, zero mystery transfers.",
       "publisher": {
         "@id": "https://tenarm.com/#organization"
       }
@@ -121,13 +115,25 @@
     rel="stylesheet"
   />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="../../styles/site.min.css?v=7b79b1ae" />
-  <link rel="modulepreload" href="../../src/main.js?v=7b79b1ae" />
-  <link rel="modulepreload" href="../../src/core/nav.js" />
-  <link rel="modulepreload" href="../../src/core/reveal.js" />
-  <link rel="modulepreload" href="../../src/sections/workflowBrief.js" />
-  <link rel="modulepreload" href="../../src/sections/footer.js" />
-  <link rel="modulepreload" href="../../src/config.js" />
+  <link rel="stylesheet" href="../../styles/site.min.css?v=12c30029" />
+  <script type="importmap">
+  {
+    "imports": {
+      "../../src/main.js": "../../src/main.js?v=12c30029",
+      "../../src/core/nav.js": "../../src/core/nav.js?v=12c30029",
+      "../../src/core/reveal.js": "../../src/core/reveal.js?v=12c30029",
+      "../../src/sections/workflowBrief.js": "../../src/sections/workflowBrief.js?v=12c30029",
+      "../../src/sections/footer.js": "../../src/sections/footer.js?v=12c30029",
+      "../../src/config.js": "../../src/config.js?v=12c30029"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="../../src/main.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/core/nav.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/core/reveal.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/sections/workflowBrief.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/sections/footer.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/config.js?v=12c30029" />
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
@@ -137,25 +143,38 @@
       <a href="/" class="topbar-logo" aria-label="TenArm Home">
         <img src="../../brand/TENARM_logo_light.svg" alt="TenArm" />
       </a>
-      <a href="/bes/" class="topbar-product-tag" aria-label="TenArm BES Home">BES</a>
+      <a href="/" class="topbar-product-tag" aria-label="TenArm BES">BES</a>
     </div>
     <nav class="topbar-nav" aria-label="Primary">
-      <a href="/bes/">BES Overview</a>
-      <a href="/bes/#outcomes">What Changes</a>
-      <a href="/bes/ai/">TenArm AI</a>
-      <a href="/bes/modules/" class="is-active">Modules</a>
+      <a href="/bes/modules/" class="is-active" aria-current="page">Modules</a>
       <a href="/bes/industries/">Industries</a>
+      <a href="/bes/ai/">TenArm AI</a>
+      <a href="/about/">About</a>
     </nav>
-    <a href="#start" class="topbar-cta">Preview Workflow</a>
+    <div class="topbar-actions">
+      <a href="#start" class="topbar-cta">Preview Workflow</a>
+      <button type="button" class="topbar-menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="/bes/modules/" class="is-active" aria-current="page">Modules</a>
+      <a href="/bes/industries/">Industries</a>
+      <a href="/bes/ai/">TenArm AI</a>
+      <a href="/about/">About</a>
+    <a href="#start" class="mobile-nav-cta">Preview Workflow</a>
+  </nav>
 
   <main id="top">
     <section class="subhero">
       <div class="wrap subhero-grid">
         <div>
-        <div class="breadcrumb"><a href="/">TenArm</a><span>/</span><a href="/bes/">BES</a><span>/</span><a href="/bes/modules/">Modules</a><span>/</span><span>Inventory</span></div>
+        <div class="breadcrumb"><a href="/">TenArm</a><span>/</span><a href="/bes/modules/">Modules</a><span>/</span><span>Inventory</span></div>
         <h1 class="headline-serif subhero-title">Never promise stock that was <em>already</em> sold.</h1>
-        <p class="subhero-lead">Know what is genuinely free to sell, locked for orders, or moving between branches—in the exact physical units your floor uses daily.</p>
+        <p class="subhero-lead">See what is free to sell, locked for orders, or moving between branches—in the exact physical units your floor handles daily.</p>
         <div class="cta-row">
           <a href="#start" class="btn-pill btn-crimson">See Your Workflow Live</a>
           <a href="/bes/modules/" class="btn-pill btn-outline">Explore All Modules</a>
@@ -171,30 +190,30 @@
       <div class="wrap">
         <div class="sub-band-head" data-reveal>
           <span class="kicker">What Changes In Your Godowns</span>
-          <h2 class="headline-serif">Honest counts all day—not midnight reconciliations.</h2>
-          <p>Simple floor screens mean storekeepers update moves right as trucks load.</p>
+          <h2 class="headline-serif">Honest counts at 2 PM—not midnight reconciliations.</h2>
+          <p>When screens match how goods physically move, storekeepers actually update them.</p>
         </div>
 
         <div class="workflow-ribbon" data-reveal>
           <div class="workflow-step">
-            <span class="workflow-step-num">01 · CLEAR ARRIVALS</span>
-            <h3>Track by batch, bin & expiry</h3>
-            <p>Incoming goods log by branch and lot so nothing sits uncounted.</p>
+            <span class="workflow-step-num">01 · TRUE ARRIVALS</span>
+            <h3>Batch, bin & expiry logged</h3>
+            <p>Incoming stock tracks by branch and lot so nothing sits uncounted.</p>
           </div>
           <div class="workflow-step">
-            <span class="workflow-step-num">02 · PROTECTED STOCK</span>
-            <h3>Reserved orders stay locked</h3>
-            <p>Sales only promises free stock—stopping awkward apology calls.</p>
+            <span class="workflow-step-num">02 · FREE VS. LOCKED</span>
+            <h3>Reserved stock stays off-limits</h3>
+            <p>Reps promise only genuinely available stock—no awkward apology calls.</p>
           </div>
           <div class="workflow-step">
-            <span class="workflow-step-num">03 · CLEAN TRANSFERS</span>
-            <h3>Nothing lost between branches</h3>
-            <p>Follow goods leaving central godowns until receiving stores confirm arrival.</p>
+            <span class="workflow-step-num">03 · TRACKED TRANSFERS</span>
+            <h3>Nothing vanishes in transit</h3>
+            <p>Follow every dispatch from central godown until the receiving store confirms it.</p>
           </div>
           <div class="workflow-step">
-            <span class="workflow-step-num">04 · EXACT COSTING</span>
-            <h3>Valuation moves with dispatch</h3>
-            <p>Every shipment updates stock and accounting cost cleanly in real time.</p>
+            <span class="workflow-step-num">04 · LIVE VALUATION</span>
+            <h3>True cost moves with goods</h3>
+            <p>Every shipment updates stock balance and ledger cost together.</p>
           </div>
         </div>
       </div>
@@ -204,25 +223,25 @@
       <div class="wrap">
         <div class="sub-band-head" data-reveal>
           <span class="kicker">Shaped Around Your Rules</span>
-          <h2 class="headline-serif">Shaped around real physical trade.</h2>
-          <p>Rolls, boxes, catch-weights, serials, or expiry batches—your units come first.</p>
+          <h2 class="headline-serif">Built for physical trade—not textbook SKUs.</h2>
+          <p>Rolls, crates, variable weights, serials, or expiry lots—your units come first.</p>
         </div>
 
         <div class="ruled-grid-3" data-reveal>
           <article class="ruled-item">
-            <span class="ruled-item-num">01 / TRUE TRADE UNITS</span>
-            <h3>Handles real conversions.</h3>
-            <p>Buy in tons, issue in kilos, sell in packs—no manual side math.</p>
+            <span class="ruled-item-num">01 / REAL UNITS</span>
+            <h3>Zero side math.</h3>
+            <p>Buy in tons, issue in kilos, sell in packs—conversions run automatically.</p>
           </article>
           <article class="ruled-item">
-            <span class="ruled-item-num">02 / FLOOR-PROOF UI</span>
-            <h3>Fast for busy storekeepers.</h3>
-            <p>Plain checklists ensure staff log stock immediately instead of skipping screens.</p>
+            <span class="ruled-item-num">02 / FLOOR-FIRST</span>
+            <h3>Built for busy docks.</h3>
+            <p>Short checklists let staff log moves as trucks load, not hours later.</p>
           </article>
           <article class="ruled-item">
-            <span class="ruled-item-num">03 / REORDER CLARITY</span>
-            <h3>Shortfalls surfaced early.</h3>
-            <p>Reorder thresholds warn teams before fast-moving items hit zero.</p>
+            <span class="ruled-item-num">03 / EARLY WARNINGS</span>
+            <h3>Catch lows ahead of rush.</h3>
+            <p>Reorder thresholds flag gaps before fast movers hit zero.</p>
           </article>
         </div>
       </div>
@@ -231,9 +250,9 @@
     <section class="sub-band">
       <div class="wrap">
         <div class="sub-band-head is-compact" data-reveal>
-          <span class="kicker">Zero Silos</span>
-          <h2 class="headline-serif">Connected automatically across your company.</h2>
-          <p>Every update in Inventory stays aligned with stock, approvals, and books.</p>
+          <span class="kicker">Stays In Sync</span>
+          <h2 class="headline-serif">Works with the rest of your business automatically.</h2>
+          <p>Every change in Inventory keeps stock, approvals, and accounts aligned.</p>
           <div class="connected-links">
             <a class="connected-link" href="/bes/sales/">Sales</a>
             <a class="connected-link" href="/bes/procurement/">Procurement</a>
@@ -247,22 +266,22 @@
     <section class="sub-band">
       <div class="wrap">
         <div class="sub-band-head" data-reveal>
-          <span class="kicker">Questions Leaders Ask</span>
-          <h2 class="headline-serif">Clear answers before you begin.</h2>
+          <span class="kicker">Before You Switch</span>
+          <h2 class="headline-serif">Straight answers.</h2>
         </div>
 
         <div class="faq-list" data-reveal>
           <div class="faq-row">
-            <h3>Can we view live free vs. reserved stock across godowns?</h3>
-            <p>Yes. Teams see exact on-hand, reserved, and available quantities by branch.</p>
+            <h3>Can we see live free vs. reserved stock by godown?</h3>
+            <p>Yes. Teams see exact on-hand, reserved, and free-to-sell quantities per branch.</p>
           </div>
           <div class="faq-row">
-            <h3>Does it support variable weights, batches, serials, and expiry?</h3>
-            <p>Yes. Physical rules like lots, expiry FIFO, and multi-unit conversions run natively.</p>
+            <h3>Does it handle variable weights, batches, serials, and expiry?</h3>
+            <p>Yes. Lots, expiry FIFO, and multi-unit conversions run natively.</p>
           </div>
           <div class="faq-row">
-            <h3>Do stock changes update Finance immediately?</h3>
-            <p>Yes. Receipts, transfers, and dispatches update accounting valuation in sync.</p>
+            <h3>Do stock moves update accounting valuation immediately?</h3>
+            <p>Yes. Receipts, transfers, and dispatches keep inventory and ledger cost synced.</p>
           </div>
         </div>
       </div>
@@ -272,7 +291,7 @@
       <div class="wrap closing-grid">
         <div data-reveal>
           <span class="kicker">Start With Inventory</span>
-          <h2 class="headline-serif closing-title">See every branch’s <em>real</em> stock at a glance.</h2>
+          <h2 class="headline-serif closing-title">See every branch’s <em>real</em> stock in one glance.</h2>
           <p class="closing-copy">Tell us what slows you down. We’ll prepare a working preview around your rules.</p>
         </div>
 
@@ -290,11 +309,11 @@
               </div>
             </div>
             <div>
-              <label class="field-label" for="brief-note">What causes stock mismatches or surprises today?</label>
-              <textarea class="field-control" id="brief-note" name="note" placeholder="Example: Two branches promise the same stock and inter-store transfers go missing..."></textarea>
+              <label class="field-label" for="brief-note">What causes stock surprises today?</label>
+              <textarea class="field-control" id="brief-note" name="note" placeholder="Example: Two branches promise the same stock and transfers get lost in transit..."></textarea>
             </div>
             <p class="brief-error" id="brief-error" role="alert"></p>
-            <button class="btn-pill btn-crimson" id="brief-submit" type="submit">Request a Tailored Preview</button>
+            <button class="btn-pill btn-crimson" id="brief-submit" type="submit">See My Workflow Live</button>
           </form>
 
           <div class="brief-done" id="brief-done" aria-live="polite">
@@ -314,7 +333,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <img src="../../brand/TENARM_logo_dark.svg" alt="TenArm" />
-          <p class="footer-tagline">Custom applications on one unified platform, built to evolve with you.</p>
+          <p class="footer-tagline">Faster operations. Exact fit. Zero ERP chaos.</p>
           <span class="footer-status"><i></i> Partnering with early organizations</span>
         </div>
 
@@ -337,11 +356,10 @@
         <div>
           <span class="footer-col-title">TenArm</span>
           <ul class="footer-links">
-            <li><a href="/">TenArm Home</a></li>
-            <li><a href="/#vision">Vision &amp; Mission</a></li>
-            <li><a href="/#directions">10 Principles</a></li>
-            <li><a href="/bes/">BES Overview</a></li>
-            <li><a href="/bes/ai/">TenArm AI</a></li>
+            <li><a href="/">TenArm BES</a></li>
+            <li><a href="/about/">About TenArm</a></li>
+            <li><a href="/about/#vision">Vision &amp; Mission</a></li>
+            <li><a href="/about/#directions">10 Principles</a></li>
           </ul>
         </div>
 
@@ -349,6 +367,7 @@
           <span class="footer-col-title">Modules</span>
           <ul class="footer-links">
             <li><a href="/bes/modules/">All Modules</a></li>
+            <li><a href="/bes/ai/">TenArm AI</a></li>
             <li><a href="/bes/crm/">CRM</a></li>
             <li><a href="/bes/sales/">Sales</a></li>
             <li><a href="/bes/procurement/">Procurement</a></li>
@@ -396,6 +415,6 @@
     </div>
   </footer>
 
-  <script type="module" src="../../src/main.js?v=7b79b1ae"></script>
+  <script type="module" src="../../src/main.js?v=12c30029"></script>
 </body>
 </html>

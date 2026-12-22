@@ -1,33 +1,29 @@
 export function initNavAndScrollBar() {
   const topbar = document.getElementById("topbar");
   const bar = document.getElementById("scroll-bar");
+  const menuBtn = document.getElementById("menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
   const startEl = document.getElementById("start");
   const ctaLink = topbar?.querySelector('a.topbar-cta[href="#start"]');
-  const navLinks = topbar ? [...topbar.querySelectorAll(".topbar-nav a")] : [];
-  const pageActiveLink = navLinks.find((link) => link.classList.contains("is-active")) || null;
 
-  const scrollEntries = navLinks
-    .map((link) => {
-      const targetId =
-        link.dataset.scrollTarget ||
-        (link.getAttribute("href")?.startsWith("#") ? link.getAttribute("href").slice(1) : "");
-      const targetEl = targetId ? document.getElementById(targetId) : null;
-      if (!targetEl) return null;
-      const untilId = link.dataset.scrollUntil || "";
-      const untilEl = untilId ? document.getElementById(untilId) : null;
-      return { link, targetEl, untilEl, top: 0, endTop: Infinity };
-    })
-    .filter(Boolean);
+  // Pure scroll-spy for same-page hash links only (route links stay declaratively active).
+  const hashEntries = topbar
+    ? [...topbar.querySelectorAll('.topbar-nav a[href^="#"]')]
+        .map((link) => {
+          const el = document.getElementById(link.getAttribute("href").slice(1));
+          return el ? { link, el, top: 0 } : null;
+        })
+        .filter(Boolean)
+    : [];
 
-  const metrics = { maxScroll: 0, startTop: 0 };
+  let maxScroll = 0;
+  let startTop = 0;
 
   const measure = () => {
-    const viewH = window.innerHeight;
-    metrics.maxScroll = Math.max(0, document.documentElement.scrollHeight - viewH);
-    metrics.startTop = startEl ? startEl.offsetTop : 0;
-    scrollEntries.forEach((entry) => {
-      entry.top = entry.targetEl.offsetTop;
-      entry.endTop = entry.untilEl ? entry.untilEl.offsetTop : Infinity;
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    startTop = startEl ? startEl.offsetTop : 0;
+    hashEntries.forEach((entry) => {
+      entry.top = entry.el.offsetTop;
     });
   };
 
@@ -35,55 +31,70 @@ export function initNavAndScrollBar() {
   const apply = () => {
     rafPending = false;
     const y = window.scrollY;
-    if (topbar) topbar.classList.toggle("is-scrolled", y > 28);
+    topbar?.classList.toggle("is-scrolled", y > 28);
     if (bar) {
-      const progress = metrics.maxScroll > 0 ? Math.min(1, Math.max(0, y / metrics.maxScroll)) : 0;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
       bar.style.transform = `scaleX(${progress.toFixed(4)})`;
     }
 
     const probe = y + window.innerHeight * 0.35;
-    const nearBottom = metrics.maxScroll > 0 && y >= metrics.maxScroll - 24;
-    const inStart = Boolean(startEl && (probe >= metrics.startTop || nearBottom));
+    const inStart = Boolean(startEl && (probe >= startTop || (maxScroll > 0 && y >= maxScroll - 24)));
+    ctaLink?.classList.toggle("is-active", inStart);
 
-    if (ctaLink) {
-      ctaLink.classList.toggle("is-active", inStart);
-    }
-
-    if (scrollEntries.length) {
-      let activeEntry = null;
+    if (hashEntries.length) {
+      let active = null;
       if (!inStart) {
-        for (const entry of scrollEntries) {
-          if (probe >= entry.top && probe < entry.endTop && (!activeEntry || entry.top >= activeEntry.top)) {
-            activeEntry = entry;
-          }
+        for (const entry of hashEntries) {
+          if (probe >= entry.top && (!active || entry.top >= active.top)) active = entry;
         }
       }
-      navLinks.forEach((link) => {
-        const shouldBeActive = activeEntry ? link === activeEntry.link : !inStart && link === pageActiveLink;
-        link.classList.toggle("is-active", shouldBeActive);
-      });
-    } else if (pageActiveLink) {
-      pageActiveLink.classList.toggle("is-active", !inStart);
+      hashEntries.forEach((entry) => entry.link.classList.toggle("is-active", entry === active));
     }
   };
 
-  const scheduleUpdate = () => {
+  const schedule = () => {
     if (!rafPending) {
       rafPending = true;
       requestAnimationFrame(apply);
     }
   };
 
-  const onMetricsChange = () => {
-    measure();
-    scheduleUpdate();
+  const setMenuOpen = (open) => {
+    if (!menuBtn || !mobileNav) return;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    mobileNav.hidden = !open;
+    topbar?.classList.toggle("is-menu-open", open);
   };
 
-  window.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", onMetricsChange, { passive: true });
-  window.addEventListener("hashchange", onMetricsChange);
+  menuBtn?.addEventListener("click", () => {
+    setMenuOpen(menuBtn.getAttribute("aria-expanded") !== "true");
+  });
+
+  mobileNav?.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenuOpen(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenuOpen(false);
+  });
+
+  const onResize = () => {
+    if (window.innerWidth > 760) setMenuOpen(false);
+    measure();
+    schedule();
+  };
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("hashchange", () => {
+    measure();
+    schedule();
+  });
   if ("ResizeObserver" in window) {
-    new ResizeObserver(onMetricsChange).observe(document.body);
+    new ResizeObserver(() => {
+      measure();
+      schedule();
+    }).observe(document.body);
   }
 
   measure();

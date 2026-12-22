@@ -53,18 +53,12 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "BES",
-          "item": "https://tenarm.com/bes/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "name": "Industries",
           "item": "https://tenarm.com/bes/industries/"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 3,
           "name": "Retail & Wholesale",
           "item": "https://tenarm.com/bes/retail-wholesale-software/"
         }
@@ -121,13 +115,25 @@
     rel="stylesheet"
   />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="../../styles/site.min.css?v=7b79b1ae" />
-  <link rel="modulepreload" href="../../src/main.js?v=7b79b1ae" />
-  <link rel="modulepreload" href="../../src/core/nav.js" />
-  <link rel="modulepreload" href="../../src/core/reveal.js" />
-  <link rel="modulepreload" href="../../src/sections/workflowBrief.js" />
-  <link rel="modulepreload" href="../../src/sections/footer.js" />
-  <link rel="modulepreload" href="../../src/config.js" />
+  <link rel="stylesheet" href="../../styles/site.min.css?v=12c30029" />
+  <script type="importmap">
+  {
+    "imports": {
+      "../../src/main.js": "../../src/main.js?v=12c30029",
+      "../../src/core/nav.js": "../../src/core/nav.js?v=12c30029",
+      "../../src/core/reveal.js": "../../src/core/reveal.js?v=12c30029",
+      "../../src/sections/workflowBrief.js": "../../src/sections/workflowBrief.js?v=12c30029",
+      "../../src/sections/footer.js": "../../src/sections/footer.js?v=12c30029",
+      "../../src/config.js": "../../src/config.js?v=12c30029"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="../../src/main.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/core/nav.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/core/reveal.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/sections/workflowBrief.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/sections/footer.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/config.js?v=12c30029" />
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
@@ -137,27 +143,45 @@
       <a href="/" class="topbar-logo" aria-label="TenArm Home">
         <img src="../../brand/TENARM_logo_light.svg" alt="TenArm" />
       </a>
-      <a href="/bes/" class="topbar-product-tag" aria-label="TenArm BES Home">BES</a>
+      <a href="/" class="topbar-product-tag" aria-label="TenArm BES">BES</a>
     </div>
     <nav class="topbar-nav" aria-label="Primary">
-      <a href="/bes/">BES Overview</a>
-      <a href="/bes/#outcomes">What Changes</a>
-      <a href="/bes/ai/">TenArm AI</a>
       <a href="/bes/modules/">Modules</a>
-      <a href="/bes/industries/" class="is-active">Industries</a>
+      <a href="/bes/industries/" class="is-active" aria-current="page">Industries</a>
+      <a href="/bes/ai/">TenArm AI</a>
+      <a href="/about/">About</a>
     </nav>
-    <a href="#start" class="topbar-cta">Preview Workflow</a>
+    <div class="topbar-actions">
+      <a href="#start" class="topbar-cta">Preview Workflow</a>
+      <button type="button" class="topbar-menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="/bes/modules/">Modules</a>
+      <a href="/bes/industries/" class="is-active" aria-current="page">Industries</a>
+      <a href="/bes/ai/">TenArm AI</a>
+      <a href="/about/">About</a>
+    <a href="#start" class="mobile-nav-cta">Preview Workflow</a>
+  </nav>
 
   <main id="top">
     <section class="subhero">
-      <div class="wrap">
-        <div class="breadcrumb"><a href="/">TenArm</a><span>/</span><a href="/bes/">BES</a><span>/</span><a href="/bes/industries/">Industries</a><span>/</span><span>Retail & Wholesale</span></div>
+      <div class="wrap subhero-grid">
+        <div>
+        <div class="breadcrumb"><a href="/">TenArm</a><span>/</span><a href="/bes/industries/">Industries</a><span>/</span><span>Retail & Wholesale</span></div>
         <h1 class="headline-serif subhero-title">Fast store counters. Protected <em>dealer</em> credit.</h1>
         <p class="subhero-lead">High-speed retail POS, automated distributor schemes, credit enforcement, and live multi-branch stock on one base—no desktop billing patched to Excel.</p>
         <div class="cta-row">
           <a href="#start" class="btn-pill btn-crimson">See Your Workflow Live</a>
           <a href="/bes/industries/" class="btn-pill btn-outline">Explore All Industries</a>
+        </div>
+        </div>
+        <div class="subhero-art">
+          <img src="../../assets/retail-wholesale-art.jpg" alt="Architectural isometric composition uniting a distribution godown warehouse and glass retail showroom across a deep crimson supply bridge" width="1024" height="1024" decoding="async" fetchpriority="high" />
         </div>
       </div>
     </section>
@@ -226,9 +250,9 @@
     <section class="sub-band">
       <div class="wrap">
         <div class="sub-band-head is-compact" data-reveal>
-          <span class="kicker">Zero Silos</span>
-          <h2 class="headline-serif">Connected smoothly across your company.</h2>
-          <p>Start with what slows Retail & Wholesale down most and expand anytime.</p>
+          <span class="kicker">Stays In Sync</span>
+          <h2 class="headline-serif">Connected automatically across your company.</h2>
+          <p>Start with what slows Retail & Wholesale down most—expand anytime.</p>
           <div class="connected-links">
             <a class="connected-link" href="/bes/sales/">Sales</a>
             <a class="connected-link" href="/bes/inventory/">Inventory</a>
@@ -243,8 +267,8 @@
     <section class="sub-band">
       <div class="wrap">
         <div class="sub-band-head" data-reveal>
-          <span class="kicker">Questions Leaders Ask</span>
-          <h2 class="headline-serif">Clear answers before you begin.</h2>
+          <span class="kicker">Before You Switch</span>
+          <h2 class="headline-serif">Straight answers.</h2>
         </div>
 
         <div class="faq-list" data-reveal>
@@ -269,7 +293,7 @@
         <div data-reveal>
           <span class="kicker">Retail & Wholesale</span>
           <h2 class="headline-serif closing-title">Bring speed and credit control to <em>every</em> branch.</h2>
-          <p class="closing-copy">Tell us what slows your team down. We’ll prepare a tailored working preview.</p>
+          <p class="closing-copy">Show us what slows your team down. Judge a live preview yourself.</p>
         </div>
 
         <div class="brief-box" data-reveal>
@@ -290,7 +314,7 @@
               <textarea class="field-control" id="brief-note" name="note" placeholder="Example: 5 showrooms and central godown don’t share live stock or schemes..."></textarea>
             </div>
             <p class="brief-error" id="brief-error" role="alert"></p>
-            <button class="btn-pill btn-crimson" id="brief-submit" type="submit">Request a Tailored Preview</button>
+            <button class="btn-pill btn-crimson" id="brief-submit" type="submit">See My Workflow Live</button>
           </form>
 
           <div class="brief-done" id="brief-done" aria-live="polite">
@@ -310,7 +334,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <img src="../../brand/TENARM_logo_dark.svg" alt="TenArm" />
-          <p class="footer-tagline">Custom applications on one unified platform, built to evolve with you.</p>
+          <p class="footer-tagline">Faster operations. Exact fit. Zero ERP chaos.</p>
           <span class="footer-status"><i></i> Partnering with early organizations</span>
         </div>
 
@@ -333,11 +357,10 @@
         <div>
           <span class="footer-col-title">TenArm</span>
           <ul class="footer-links">
-            <li><a href="/">TenArm Home</a></li>
-            <li><a href="/#vision">Vision &amp; Mission</a></li>
-            <li><a href="/#directions">10 Principles</a></li>
-            <li><a href="/bes/">BES Overview</a></li>
-            <li><a href="/bes/ai/">TenArm AI</a></li>
+            <li><a href="/">TenArm BES</a></li>
+            <li><a href="/about/">About TenArm</a></li>
+            <li><a href="/about/#vision">Vision &amp; Mission</a></li>
+            <li><a href="/about/#directions">10 Principles</a></li>
           </ul>
         </div>
 
@@ -345,6 +368,7 @@
           <span class="footer-col-title">Modules</span>
           <ul class="footer-links">
             <li><a href="/bes/modules/">All Modules</a></li>
+            <li><a href="/bes/ai/">TenArm AI</a></li>
             <li><a href="/bes/crm/">CRM</a></li>
             <li><a href="/bes/sales/">Sales</a></li>
             <li><a href="/bes/procurement/">Procurement</a></li>
@@ -392,6 +416,6 @@
     </div>
   </footer>
 
-  <script type="module" src="../../src/main.js?v=7b79b1ae"></script>
+  <script type="module" src="../../src/main.js?v=12c30029"></script>
 </body>
 </html>

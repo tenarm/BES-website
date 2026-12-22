@@ -98,9 +98,6 @@ ${renderHeroDeckHtml()}
 
 export function renderSubHero(page, basePath) {
   const crumbParts = ['<a href="/">TenArm</a><span>/</span>'];
-  if (page.section === "bes" && page.slug !== "bes") {
-    crumbParts.push('<a href="/bes/">BES</a><span>/</span>');
-  }
   if (page.parentCrumb) {
     const [parentHref, parentLabel] = page.parentCrumb;
     crumbParts.push(`<a href="${parentHref}">${parentLabel}</a><span>/</span>`);
@@ -500,8 +497,8 @@ export function renderFaqBand(faqs) {
   return `    <section class="sub-band">
       <div class="wrap">
         <div class="sub-band-head" data-reveal>
-          <span class="kicker">Questions Leaders Ask</span>
-          <h2 class="headline-serif">Clear answers before you begin.</h2>
+          <span class="kicker">Before You Switch</span>
+          <h2 class="headline-serif">Straight answers.</h2>
         </div>
 
         <div class="faq-list" data-reveal>
@@ -553,7 +550,7 @@ ${closing.steps
               <textarea class="field-control" id="brief-note" name="note" placeholder="${escapeAttr(closing.notePlaceholder)}"></textarea>
             </div>
             <p class="brief-error" id="brief-error" role="alert"></p>
-            <button class="btn-pill btn-crimson" id="brief-submit" type="submit">Request a Tailored Preview</button>
+            <button class="btn-pill btn-crimson" id="brief-submit" type="submit">See My Workflow Live</button>
           </form>
 
           <div class="brief-done" id="brief-done" aria-live="polite">

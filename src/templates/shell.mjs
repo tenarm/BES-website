@@ -1,4 +1,4 @@
-import { BES_FOOTER_CONFIG, FOOTER_CONFIG, LAST_MODIFIED, SITE_URL } from "../content/pages.mjs";
+import { BES_FOOTER_CONFIG, COMPANY_FOOTER_CONFIG, LAST_MODIFIED, NAV_CONFIG, SITE_URL } from "../content/pages.mjs";
 import { escapeAttr } from "./html.mjs";
 import {
   renderBesHomeBands,
@@ -25,23 +25,25 @@ export const STYLESHEET_FILES = [
 ];
 
 function buildJsonLd(page, canonical) {
-  if (!page.slug) {
+  const organization = {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "TenArm",
+    url: `${SITE_URL}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/brand/og-image.png`,
+      width: 1200,
+      height: 630,
+    },
+    sameAs: [COMPANY_FOOTER_CONFIG.linkedinUrl],
+  };
+
+  if (page.layout === "product") {
     return {
       "@context": "https://schema.org",
       "@graph": [
-        {
-          "@type": "Organization",
-          "@id": `${SITE_URL}/#organization`,
-          name: "TenArm",
-          url: `${SITE_URL}/`,
-          logo: {
-            "@type": "ImageObject",
-            url: `${SITE_URL}/brand/og-image.png`,
-            width: 1200,
-            height: 630,
-          },
-          sameAs: [FOOTER_CONFIG.linkedinUrl],
-        },
+        organization,
         {
           "@type": "WebSite",
           "@id": `${SITE_URL}/#website`,
@@ -49,6 +51,23 @@ function buildJsonLd(page, canonical) {
           name: "TenArm",
           description: page.description,
           publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+        {
+          "@type": "SoftwareApplication",
+          name: page.softwareAppName,
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web",
+          url: canonical,
+          description: page.description,
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: page.faqs.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
         },
       ],
     };
@@ -59,15 +78,6 @@ function buildJsonLd(page, canonical) {
   ];
 
   let pos = 2;
-  if (page.section === "bes" && page.slug !== "bes") {
-    crumbItems.push({
-      "@type": "ListItem",
-      position: pos++,
-      name: "BES",
-      item: `${SITE_URL}/bes/`,
-    });
-  }
-
   if (page.parentCrumb) {
     const [parentHref, parentLabel] = page.parentCrumb;
     crumbItems.push({
@@ -87,7 +97,7 @@ function buildJsonLd(page, canonical) {
 
   const graph = [
     {
-      "@type": "WebPage",
+      "@type": page.layout === "company" ? "AboutPage" : "WebPage",
       "@id": `${canonical}#webpage`,
       url: canonical,
       name: page.title,
@@ -98,15 +108,18 @@ function buildJsonLd(page, canonical) {
       "@type": "BreadcrumbList",
       itemListElement: crumbItems,
     },
-    {
+  ];
+
+  if (page.faqs?.length) {
+    graph.push({
       "@type": "FAQPage",
       mainEntity: page.faqs.map(([question, answer]) => ({
         "@type": "Question",
         name: question,
         acceptedAnswer: { "@type": "Answer", text: answer },
       })),
-    },
-  ];
+    });
+  }
 
   if (page.softwareAppName) {
     graph.push({
@@ -126,63 +139,49 @@ function buildJsonLd(page, canonical) {
   };
 }
 
+function renderNavLinks(items, activeKey) {
+  return items
+    .map((item) => {
+      const attrs = item.key === activeKey ? ' class="is-active" aria-current="page"' : "";
+      return `      <a href="${item.href}"${attrs}>${item.label}</a>`;
+    })
+    .join("\n");
+}
+
 function renderTopbar(page, basePath) {
-  const isHome = !page.slug;
-  const isBesHome = page.slug === "bes";
-  const logoHref = isHome ? "#top" : "/";
-  const logoLabel = isHome ? "TenArm" : "TenArm Home";
-
-  if (page.section === "bes") {
-    const isAiPage = page.slug === "bes/ai";
-    const isModulesSection = page.slug === "bes/modules" || (page.parentCrumb?.[0] === "/bes/modules/" && !isAiPage);
-    const isIndustriesSection = page.slug === "bes/industries" || page.parentCrumb?.[0] === "/bes/industries/";
-    const outcomesHref = isBesHome ? "#outcomes" : "/bes/#outcomes";
-    const besHref = isBesHome ? "#top" : "/bes/";
-
-    const besAttrs = isBesHome ? ' class="is-active" aria-current="page"' : "";
-    const aiAttrs = isAiPage ? ' class="is-active" aria-current="page"' : "";
-    const modulesAttrs = isModulesSection
-      ? ` class="is-active"${page.slug === "bes/modules" ? ' aria-current="page"' : ""}`
-      : "";
-    const industriesAttrs = isIndustriesSection
-      ? ` class="is-active"${page.slug === "bes/industries" ? ' aria-current="page"' : ""}`
-      : "";
-
-    return `  <header class="topbar" id="topbar">
-    <div class="topbar-brand-group">
-      <a href="${logoHref}" class="topbar-logo" aria-label="${escapeAttr(logoLabel)}">
-        <img src="${basePath}/brand/TENARM_logo_light.svg" alt="TenArm" />
-      </a>
-      <a href="${besHref}" class="topbar-product-tag" aria-label="TenArm BES Home">BES</a>
-    </div>
-    <nav class="topbar-nav" aria-label="Primary">
-      <a href="${besHref}"${besAttrs}>BES Overview</a>
-      <a href="${outcomesHref}"${isBesHome ? ' data-scroll-until="ease"' : ""}>What Changes</a>
-      <a href="/bes/ai/"${aiAttrs}>TenArm AI</a>
-      <a href="/bes/modules/"${modulesAttrs}>Modules</a>
-      <a href="/bes/industries/"${industriesAttrs}>Industries</a>
-    </nav>
-    <a href="#start" class="topbar-cta">Preview Workflow</a>
-  </header>`;
-  }
+  const nav = NAV_CONFIG[page.section] || NAV_CONFIG.bes;
+  const brandHref = page.layout === "product" ? "#top" : nav.brandHref;
+  const linksHtml = renderNavLinks(nav.items, page.navKey);
+  const tagHtml = nav.productTag
+    ? `\n      <a href="${brandHref}" class="topbar-product-tag" aria-label="TenArm ${nav.productTag}">${nav.productTag}</a>`
+    : "";
 
   return `  <header class="topbar" id="topbar">
-    <a href="${logoHref}" class="topbar-logo" aria-label="${escapeAttr(logoLabel)}">
-      <img src="${basePath}/brand/TENARM_logo_light.svg" alt="TenArm" />
-    </a>
+    <div class="topbar-brand-group">
+      <a href="${brandHref}" class="topbar-logo" aria-label="${escapeAttr(nav.brandLabel)}">
+        <img src="${basePath}/brand/TENARM_logo_light.svg" alt="TenArm" />
+      </a>${tagHtml}
+    </div>
     <nav class="topbar-nav" aria-label="Primary">
-      <a href="#directions">10 Principles</a>
-      <a href="#vision">Vision &amp; Mission</a>
-      <a href="#shift" data-scroll-until="bes-spotlight">The Shift</a>
-      <a href="/bes/" data-scroll-target="bes-spotlight">TenArm BES</a>
+${linksHtml}
     </nav>
-    <a href="#start" class="topbar-cta">Talk With Us</a>
-  </header>`;
+    <div class="topbar-actions">
+      <a href="${nav.cta.href}" class="topbar-cta">${nav.cta.label}</a>
+      <button type="button" class="topbar-menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+${linksHtml}
+    <a href="${nav.cta.href}" class="mobile-nav-cta">${nav.cta.label}</a>
+  </nav>`;
 }
 
 function renderFooter(page, basePath) {
-  const isBes = page.section === "bes";
-  const config = isBes ? BES_FOOTER_CONFIG : FOOTER_CONFIG;
+  const config = page.section === "company" ? COMPANY_FOOTER_CONFIG : BES_FOOTER_CONFIG;
   const gridClass = config.columns.length === 4 ? "footer-nav-grid is-4col" : "footer-nav-grid";
 
   const columnsHtml = config.columns
@@ -237,13 +236,41 @@ ${columnsHtml}
   </footer>`;
 }
 
+function renderMainContent(page, basePath) {
+  if (page.layout === "product") {
+    return `${renderHero(page.hero)}
+
+${renderBesHomeBands(page)}
+
+${renderFaqBand(page.faqs)}
+
+${renderClosingSection(page.closing)}`;
+  }
+
+  if (page.layout === "company") {
+    return `${renderHero(page.hero)}
+
+${renderDirectionsSection()}
+
+${renderTenarmHomeBands(page)}
+
+${renderClosingSection(page.closing)}`;
+  }
+
+  return `${renderSubHero(page, basePath)}
+
+${page.bands.map(renderSubBand).join("\n\n")}
+
+${renderFaqBand(page.faqs)}
+
+${renderClosingSection(page.closing)}`;
+}
+
 export function renderPage(page, { assetVersion = "" } = {}) {
-  const isHome = !page.slug;
-  const isBesHome = page.slug === "bes";
   const depth = page.slug ? page.slug.split("/").filter(Boolean).length : 0;
   const basePath = depth === 0 ? "." : Array(depth).fill("..").join("/");
   const versionSuffix = assetVersion ? `?v=${assetVersion}` : "";
-  const canonical = isHome ? `${SITE_URL}/` : `${SITE_URL}/${page.slug}/`;
+  const canonical = page.slug ? `${SITE_URL}/${page.slug}/` : `${SITE_URL}/`;
 
   const ldJson = JSON.stringify(buildJsonLd(page, canonical), null, 2).replace(/</g, "\\u003c");
   const ogAltTag = page.ogImageAlt
@@ -251,57 +278,36 @@ export function renderPage(page, { assetVersion = "" } = {}) {
     : "";
   const twitterDesc = page.twitterDescription || page.description;
 
-  let mainHtml = "";
-  if (isHome) {
-    mainHtml = `${renderHero(page.hero)}
-
-${renderDirectionsSection()}
-
-${renderTenarmHomeBands(page)}
-
-${renderClosingSection(page.closing)}`;
-  } else if (isBesHome) {
-    mainHtml = `${renderHero(page.hero)}
-
-${renderBesHomeBands(page)}
-
-${renderFaqBand(page.faqs)}
-
-${renderClosingSection(page.closing)}`;
-  } else {
-    mainHtml = `${renderSubHero(page, basePath)}
-
-${page.bands.map(renderSubBand).join("\n\n")}
-
-${renderFaqBand(page.faqs)}
-
-${renderClosingSection(page.closing)}`;
-  }
-
-  const preloadModules = [
-    `${basePath}/src/core/nav.js`,
-    `${basePath}/src/core/reveal.js`,
-    `${basePath}/src/sections/workflowBrief.js`,
-    `${basePath}/src/sections/footer.js`,
-    `${basePath}/src/config.js`,
-    ...(isHome
-      ? [
-          `${basePath}/src/sections/directions.js`,
-          `${basePath}/src/data/directions.js`,
-        ]
+  const jsModules = [
+    "src/main.js",
+    "src/core/nav.js",
+    "src/core/reveal.js",
+    "src/sections/workflowBrief.js",
+    "src/sections/footer.js",
+    "src/config.js",
+    ...(page.layout === "company"
+      ? ["src/sections/directions.js", "src/data/directions.js"]
       : []),
-    ...(isBesHome
-      ? [
-          `${basePath}/src/sections/platformTriggers.js`,
-          `${basePath}/src/data/platformTriggers.js`,
-        ]
+    ...(page.layout === "product"
+      ? ["src/sections/platformTriggers.js", "src/data/platformTriggers.js"]
       : []),
   ];
 
-  const modulePreloadsHtml = [
-    `  <link rel="modulepreload" href="${basePath}/src/main.js${versionSuffix}" />`,
-    ...preloadModules.map((href) => `  <link rel="modulepreload" href="${href}" />`),
-  ].join("\n");
+  const importMapHtml = versionSuffix
+    ? `\n  <script type="importmap">\n  ${JSON.stringify(
+        {
+          imports: Object.fromEntries(
+            jsModules.map((mod) => [`${basePath}/${mod}`, `${basePath}/${mod}${versionSuffix}`])
+          ),
+        },
+        null,
+        2
+      ).replace(/\n/g, "\n  ")}\n  </script>`
+    : "";
+
+  const modulePreloadsHtml = jsModules
+    .map((mod) => `  <link rel="modulepreload" href="${basePath}/${mod}${versionSuffix}" />`)
+    .join("\n");
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -341,7 +347,7 @@ ${renderClosingSection(page.closing)}`;
     rel="stylesheet"
   />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="${basePath}/styles/site.min.css${versionSuffix}" />
+  <link rel="stylesheet" href="${basePath}/styles/site.min.css${versionSuffix}" />${importMapHtml}
 ${modulePreloadsHtml}
 </head>
 <body>
@@ -350,7 +356,7 @@ ${modulePreloadsHtml}
 ${renderTopbar(page, basePath)}
 
   <main id="top">
-${mainHtml}
+${renderMainContent(page, basePath)}
   </main>
 
 ${renderFooter(page, basePath)}

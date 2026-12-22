@@ -2,12 +2,16 @@ const INDUSTRY_SPECS = [
   {
     slug: "real-estate-software",
     name: "Real Estate",
+    art: {
+      file: "assets/real-estate-art.jpg",
+      alt: "Architectural isometric illustration of a multi-tower residential and plot masterplan rising from blueprints around a deep crimson core spine",
+    },
     badge: "Real Estate & Construction",
     title: "Real Estate Software — Zero Double-Bookings & Clear Project Cash",
     description:
       "Give site sales live unit availability, trigger milestone demand notes on time, settle brokerage, and watch contractor spend vs. project inflows.",
-    h1: "Sell units with zero <em>double-bookings</em> or cash blind spots.",
-    lead: "Live tower and plot availability for site sales, automated milestone demand notes, and contractor spend tracked against project inflows.",
+    h1: "No double-booked flats. No <em>cash</em> blind spots.",
+    lead: "Site sales see open units live, milestone demands go out on time, and contractor RA bills track straight against inflows.",
     flowKicker: "What Changes Across Projects",
     flowHeading: "Site sales, engineering, and finance on one page.",
     flowSub: "No stale availability PDFs or chasing spreadsheets for project cash.",
@@ -44,6 +48,10 @@ const INDUSTRY_SPECS = [
   {
     slug: "medical-healthcare-software",
     name: "Medical & Healthcare",
+    art: {
+      file: "assets/medical-healthcare-art.jpg",
+      alt: "Architectural isometric illustration of a medical pavilion and clinic wings rising from blueprints around a deep crimson core corridor",
+    },
     badge: "Medical, Hospitals & Clinics",
     title: "Hospital, Clinic & Pharmacy Software — Faster Care, Zero Expired Stock",
     description:
@@ -74,7 +82,7 @@ const INDUSTRY_SPECS = [
       ["/bes/india-pack/", "India Pack"],
     ],
     closingKicker: "Medical & Healthcare",
-    closingHeading: "Bring calm clarity to <em>every</em> care desk.",
+    closingHeading: "End queue chaos at <em>every</em> care desk.",
     noteLabel: "Which reception, pharmacy, or billing step slows care down?",
     notePlaceholder: "Example: Pharmacy batch expiry, OPD queues, and multi-shift nursing payroll...",
     faqs: [
@@ -86,12 +94,16 @@ const INDUSTRY_SPECS = [
   {
     slug: "manufacturing-software",
     name: "Manufacturing",
+    art: {
+      file: "assets/manufacturing-art.jpg",
+      alt: "Architectural isometric illustration of modular factory production bays and assembly chambers linked by a deep crimson drive rail",
+    },
     badge: "Manufacturing & Factories",
     title: "Manufacturing Software — Honest Dates & True Batch Margin",
     description:
       "Check raw material readiness before quoting dates, track vendor job-work, log plant output in seconds, and know unit margin after scrap.",
-    h1: "Keep delivery promises. Know <em>true</em> batch margin.",
-    lead: "Check raw stock before promising dates, track outward vendor job-work, and see true batch profit after scrap—without whiteboards or Friday costing sheets.",
+    h1: "Promise realistic dates. Know <em>true</em> batch margin.",
+    lead: "Check raw stock against BOMs before quoting delivery, follow outward job-work, and see real unit profit after scrap.",
     flowKicker: "What Changes On The Plant Floor",
     flowHeading: "Honest lead times upfront. Real margins at dispatch.",
     flowSub: "Built for supervisors on noisy bays—not accountants in quiet offices.",
@@ -128,6 +140,10 @@ const INDUSTRY_SPECS = [
   {
     slug: "it-services-software",
     name: "IT & Services",
+    art: {
+      file: "assets/it-services-art.jpg",
+      alt: "Architectural isometric sculpture of layered frosted-glass studio terraces connected by deep crimson structural conduits",
+    },
     badge: "IT Industry & Services",
     title: "IT & Services Software — Stop Silent Scope Creep & Margin Leaks",
     description:
@@ -170,6 +186,10 @@ const INDUSTRY_SPECS = [
   {
     slug: "retail-wholesale-software",
     name: "Retail & Wholesale",
+    art: {
+      file: "assets/retail-wholesale-art.jpg",
+      alt: "Architectural isometric composition uniting a distribution godown warehouse and glass retail showroom across a deep crimson supply bridge",
+    },
     badge: "Retail, Showrooms & Wholesale",
     title: "Retail & Wholesale Software — Fast Counters & Protected Credit",
     description:
@@ -212,6 +232,10 @@ const INDUSTRY_SPECS = [
   {
     slug: "food-restaurant-software",
     name: "Food & Restaurants",
+    art: {
+      file: "assets/food-restaurant-art.jpg",
+      alt: "Architectural isometric culinary pavilion showing central kitchen prep islands and glass dining atrium linked by a crimson service rail",
+    },
     badge: "Food, Restaurants & FMCG",
     title: "Food & Restaurant Software — Catch Wastage & Rate Hikes Early",
     description:
@@ -254,6 +278,10 @@ const INDUSTRY_SPECS = [
   {
     slug: "clothes-apparel-software",
     name: "Clothes & Apparel",
+    art: {
+      file: "assets/clothes-apparel-art.jpg",
+      alt: "Architectural isometric garment studio uniting fabric roll racks, pattern cutting tables, and wardrobe bays via deep crimson trusses",
+    },
     badge: "Clothes, Garments & Textiles",
     title: "Apparel Software — 40-Size Matrices, Dye-Lots & Karigar Control",
     description:
@@ -296,6 +324,10 @@ const INDUSTRY_SPECS = [
   {
     slug: "education-software",
     name: "Education",
+    art: {
+      file: "assets/education-art.jpg",
+      alt: "Architectural isometric illustration of a modern multi-wing campus courtyard linked by a deep crimson bridge and colonnade",
+    },
     badge: "Schools, Colleges & Institutes",
     title: "School & College Software — Zero Fee Queues & Live Trust Clarity",
     description:
@@ -303,7 +335,7 @@ const INDUSTRY_SPECS = [
     h1: "End fee queues. Give trustees <em>live</em> campus clarity.",
     lead: "Let office desks handle installments, concessions, and receipts in seconds—while campus stores, faculty payroll, and multi-campus trust books stay synced.",
     flowKicker: "What Changes Across Campuses",
-    flowHeading: "Calm fee counters. Clear trust books every evening.",
+    flowHeading: "Brisk fee counters. Live trust books every evening.",
     flowSub: "Simple for office clerks and transparent across every campus.",
     steps: [
       ["01 · ADMISSIONS", "No lost forms or seat errors", "Track enquiries, document checks, and student allotments in one record."],
@@ -340,7 +372,9 @@ const INDUSTRY_SPECS = [
 function createIndustryPage(spec) {
   return {
     slug: `bes/${spec.slug}`,
+    layout: "subpage",
     section: "bes",
+    navKey: "industries",
     title: spec.title,
     description: spec.description,
     softwareAppName: `TenArm BES — ${spec.name} Software`,
@@ -375,16 +409,16 @@ function createIndustryPage(spec) {
       },
       {
         type: "connected",
-        kicker: "Zero Silos",
-        heading: "Connected smoothly across your company.",
-        sub: `Start with what slows ${spec.name} down most and expand anytime.`,
+        kicker: "Stays In Sync",
+        heading: "Connected automatically across your company.",
+        sub: `Start with what slows ${spec.name} down most—expand anytime.`,
         links: spec.connected,
       },
     ],
     closing: {
       kicker: spec.closingKicker,
       heading: spec.closingHeading,
-      copy: "Tell us what slows your team down. We’ll prepare a tailored working preview.",
+      copy: "Show us what slows your team down. Judge a live preview yourself.",
       noteLabel: spec.noteLabel,
       notePlaceholder: spec.notePlaceholder,
     },
@@ -396,7 +430,9 @@ export const INDUSTRY_PAGES = INDUSTRY_SPECS.map(createIndustryPage);
 
 export const INDUSTRIES_HUB = {
   slug: "bes/industries",
+  layout: "subpage",
   section: "bes",
+  navKey: "industries",
   title: "Industries Built On TenArm BES — Real Estate, Factories, Retail & More",
   description:
     "Generic software breaks where your sector makes money. See how TenArm BES solves real bottlenecks across eight major industries.",
@@ -407,7 +443,7 @@ export const INDUSTRIES_HUB = {
   hero: {
     kind: "subpage",
     h1: "Generic software breaks where your industry is <em>unique</em>.",
-    lead: "Size matrices, job-work scrap, site milestones, or perishable yields—pick your sector to see what changes when software speaks your language.",
+    lead: "Size matrices, job-work scrap, site milestones, or expiry lots—pick your sector to see software that speaks your trade.",
     primaryCta: { href: "#start", label: "See Your Industry Live" },
     secondaryCta: { href: "/bes/modules/", label: "Explore Modules" },
     art: {
