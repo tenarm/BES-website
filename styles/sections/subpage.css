@@ -47,8 +47,23 @@
   margin-bottom: 1.5rem;
 }
 
+.breadcrumb a {
+  color: var(--ink-3);
+  transition: color 0.2s ease;
+}
+
 .breadcrumb a:hover {
+  color: var(--ink);
+}
+
+.breadcrumb-sep {
+  color: var(--ink-3);
+  opacity: 0.45;
+}
+
+.breadcrumb-current {
   color: var(--crimson);
+  font-weight: 500;
 }
 
 .subhero-title {
@@ -178,15 +193,29 @@
   border-bottom: 1px solid var(--line);
   align-items: start;
   font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.compare-row.is-cols-4 {
+  grid-template-columns: 0.82fr 1fr 1fr 1.05fr;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.compare-row.is-cols-5 {
+  grid-template-columns: 0.85fr repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+  font-size: 0.87rem;
 }
 
 .compare-row.is-head {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
   padding-block: 1rem;
+  align-items: end;
 }
 
 .compare-row strong {
@@ -194,12 +223,24 @@
   font-weight: 600;
 }
 
+.compare-row > span {
+  color: var(--ink-2);
+}
+
 .compare-row .is-tenarm-cell {
   color: var(--ink);
+  font-weight: 500;
 }
 
 .compare-row.is-head .is-tenarm-cell {
   color: var(--crimson);
+  font-weight: 500;
+}
+
+.compare-matrix.is-cols-4 .is-tenarm-cell,
+.compare-matrix.is-cols-5 .is-tenarm-cell {
+  padding-left: 0.9rem;
+  border-left: 1px solid rgba(166, 2, 18, 0.22);
 }
 
 /* Clean FAQ List */
@@ -358,11 +399,13 @@
   .ruled-grid-3,
   .ruled-grid-2,
   .compare-row,
+  .compare-row.is-cols-4,
+  .compare-row.is-cols-5,
   .faq-row,
   .workflow-ribbon,
   .module-index-row {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
   .subhero-art img {
@@ -379,6 +422,31 @@
 
   .compare-row.is-head {
     display: none;
+  }
+
+  .compare-row > span[data-label] {
+    display: block;
+  }
+
+  .compare-row > span[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.2rem;
+  }
+
+  .compare-row > span.is-tenarm-cell[data-label]::before {
+    color: var(--crimson);
+  }
+
+  .compare-matrix.is-cols-4 .is-tenarm-cell,
+  .compare-matrix.is-cols-5 .is-tenarm-cell {
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--crimson);
   }
 }
 

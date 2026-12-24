@@ -16,4 +16,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("trigger-list") || document.querySelector(".hero-iso-deck")) {
     import("./sections/platformTriggers.js").then(({ initPlatformTriggers }) => initPlatformTriggers());
   }
+
+  if (document.getElementById("quote-builder") || document.getElementById("lens-tabs")) {
+    import("./sections/pricing.js").then(({ initPricingPage }) => initPricingPage());
+  }
 });

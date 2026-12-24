@@ -1,0 +1,424 @@
+/* Unified Quote Builder, 3-Year Emerald Financial Bars & Positioning Lens */
+
+.quote-builder-shell {
+  display: grid;
+  grid-template-columns: 1fr 0.96fr;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.ledger-controls {
+  display: grid;
+  gap: 2rem;
+}
+
+.ledger-group {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.ledger-group-code {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.ledger-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger-opt {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.ledger-opt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s var(--ease-cinema);
+}
+
+.ledger-opt:hover {
+  color: var(--ink);
+}
+
+.ledger-opt.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ledger-opt.is-active::after {
+  transform: scaleX(1);
+}
+
+.quote-summary {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.quote-summary-tag {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 0.45rem;
+}
+
+.quote-summary strong {
+  display: block;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.quote-summary p {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.quote-form-box {
+  background: var(--bg-soft);
+}
+
+.quote-form-box .brief-form .btn-pill {
+  width: 100%;
+  justify-content: center;
+}
+
+.quote-form-whisper {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* Dark Band: Minimal 3-Year Financial Bars (Quiet Emerald Accent) */
+.fin-ledger {
+  border-top: 1px solid var(--line-dark);
+}
+
+.fin-axis,
+.fin-row {
+  display: grid;
+  grid-template-columns: 18rem 1fr 7.75rem;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: center;
+}
+
+.fin-axis {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-dark-2);
+}
+
+.fin-axis-ticks {
+  position: relative;
+  height: 1rem;
+}
+
+.fin-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.fin-tick:first-child {
+  transform: none;
+}
+
+.fin-tick:last-child {
+  transform: translateX(-100%);
+}
+
+.fin-axis-end {
+  text-align: right;
+}
+
+.fin-row {
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.fin-row.is-tenarm {
+  background: var(--emerald-soft);
+  padding-inline: 1rem;
+  margin-inline: -1rem;
+  border-bottom-color: rgba(94, 194, 147, 0.28);
+}
+
+.fin-label strong {
+  display: block;
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: 1.28rem;
+  line-height: 1.18;
+  color: #f5f5f7;
+}
+
+.fin-row.is-tenarm .fin-label strong {
+  color: var(--emerald-bright);
+}
+
+.fin-label span {
+  display: block;
+  margin-top: 0.28rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--on-dark-2);
+}
+
+.fin-track {
+  position: relative;
+  height: 10px;
+  background: rgba(245, 245, 247, 0.07);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fin-bar-base,
+.fin-bar-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.fin-bar-base {
+  background: rgba(245, 245, 247, 0.4);
+  border-radius: 999px 0 0 999px;
+}
+
+.fin-bar-base:only-child {
+  border-radius: 999px;
+}
+
+.fin-bar-range {
+  background: rgba(245, 245, 247, 0.16);
+  border-right: 1px solid rgba(245, 245, 247, 0.45);
+  border-radius: 0 999px 999px 0;
+}
+
+.fin-row.is-accounting .fin-bar-base {
+  background: transparent;
+  border: 1px dashed rgba(245, 245, 247, 0.5);
+  border-radius: 999px;
+}
+
+.fin-row.is-tenarm .fin-bar-base {
+  background: linear-gradient(90deg, var(--emerald), var(--emerald-bright));
+  border-radius: 999px;
+}
+
+.fin-value {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--on-dark);
+  white-space: nowrap;
+}
+
+.fin-row.is-tenarm .fin-value {
+  color: var(--emerald-bright);
+  font-weight: 600;
+}
+
+.fin-footnote {
+  margin: 1.35rem 0 0;
+  max-width: 74ch;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  color: var(--on-dark-2);
+}
+
+/* Light Band: Interactive Beyond-Price Positioning Lens */
+.lens-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.lens-tab {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0.75rem 0 1rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.lens-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s var(--ease-cinema);
+}
+
+.lens-tab:hover {
+  color: var(--ink);
+}
+
+.lens-tab.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lens-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.lens-tab-num {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-3);
+}
+
+.lens-tab.is-active .lens-tab-num {
+  color: var(--crimson);
+}
+
+.lens-panel-inner.is-updating {
+  animation: pricingFade 0.24s var(--ease-cinema);
+}
+
+@keyframes pricingFade {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lens-question {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+}
+
+.lens-entries {
+  border-top: 1px solid var(--line);
+}
+
+.lens-entry {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 1.5rem;
+  padding-block: 1.3rem;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.lens-entry-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.lens-entry p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.lens-entry.is-tenarm {
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--crimson);
+  background: var(--bg-soft);
+  padding-right: 1.15rem;
+}
+
+.lens-entry.is-tenarm .lens-entry-label {
+  color: var(--crimson);
+  font-weight: 500;
+}
+
+.lens-entry.is-tenarm p {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.18rem, 1.55vw, 1.35rem);
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .quote-builder-shell,
+  .fin-row,
+  .lens-entry {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .fin-axis {
+    display: none;
+  }
+
+  .fin-row.is-tenarm {
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .fin-value {
+    text-align: left;
+  }
+
+  .lens-tabs {
+    gap: 0.2rem 1.1rem;
+  }
+}

@@ -1,7 +1,7 @@
 import { INDUSTRIES_HUB, INDUSTRY_PAGES } from "./industries.mjs";
 
 export const SITE_URL = "https://tenarm.com";
-export const LAST_MODIFIED = "2026-12-16";
+export const LAST_MODIFIED = "2026-12-24";
 
 export const NAV_CONFIG = {
   bes: {
@@ -13,6 +13,7 @@ export const NAV_CONFIG = {
       { key: "modules", href: "/bes/modules/", label: "Modules" },
       { key: "industries", href: "/bes/industries/", label: "Industries" },
       { key: "ai", href: "/bes/ai/", label: "TenArm AI" },
+      { key: "pricing", href: "/bes/pricing/", label: "Pricing" },
       { key: "about", href: "/about/", label: "About" },
     ],
   },
@@ -110,6 +111,7 @@ export const BES_FOOTER_CONFIG = {
     {
       title: "Resources",
       links: [
+        { href: "/bes/pricing/", label: "Pricing" },
         { href: "/bes/how-we-build/", label: "How We Build" },
         { href: "/bes/replace-spreadsheets/", label: "Replace Spreadsheets" },
         { href: "/bes/custom-software-vs-erp/", label: "Custom Software vs. ERP" },
@@ -251,6 +253,10 @@ export const HOME_PAGE = {
     [
       "Do we have to switch every department on day one?",
       "No. Start with one costly sheet or approval loop, test a live preview first, and expand on your own schedule.",
+    ],
+    [
+      "How is TenArm BES priced?",
+      "We price based on your team size, number of branches or GSTINs, and whether you need ready modules or custom workflows—never per-login charges that push staff to share passwords. Share those basics with us and we’ll come back with a clear quote after you see a live preview.",
     ],
   ],
   closing: {
@@ -414,6 +420,8 @@ const MODULE_SPECS = [
   {
     slug: "crm",
     name: "CRM",
+    artAlt:
+      "Isometric illustration of a brushed-steel tray holding cream contact cards, a three-stage limestone and glass pipeline rail with a crimson token advancing to a wax-sealed card, and a round dial with a crimson follow-up pin",
     title: "TenArm BES CRM — Stop Losing Warm Buyers To Forgotten Follow-Ups",
     description:
       "Every enquiry owned, full buyer history before every call, and quotes raised in seconds—without bogging down field reps.",
@@ -494,6 +502,8 @@ const MODULE_SPECS = [
   {
     slug: "procurement",
     name: "Procurement",
+    artAlt:
+      "Isometric illustration of three aligned brushed-steel clipboards bound by a crimson ribbon and checkmark seal beside a strapped kraft crate, frosted-glass inspection cube, caliper, and crimson-tied spec roll",
     title: "TenArm BES Procurement — Pay Only For What Reaches Your Gate",
     description:
       "End emergency buying and blind vendor payouts with fast approvals, gate verification, and three-way bill matching.",
@@ -533,6 +543,8 @@ const MODULE_SPECS = [
   {
     slug: "inventory",
     name: "Inventory",
+    artAlt:
+      "Isometric illustration of a brushed-steel three-tier warehouse rack holding kraft boxes and frosted-glass reserved cubes with one crimson-framed bay, stacked cream-and-steel batch canisters, and a pallet crate linked by a dashed crimson transfer arrow",
     title: "TenArm BES Inventory — End Phantom Stock Across Godowns",
     description:
       "See free vs. reserved stock across every branch in your real trade units—zero double-selling, zero mystery transfers.",
@@ -653,6 +665,8 @@ const MODULE_SPECS = [
   {
     slug: "india-pack",
     name: "India Pack",
+    artAlt:
+      "Isometric illustration of a cream-limestone and frosted-glass split tray joined by a crimson datum bar beside an incoming steel tile, three fanned registration cards in a steel holder, and a crimson-ribbon wax-sealed ledger with a steel desk stamp",
     title: "TenArm BES India Pack — Grow Across States. Drop Tally Nights.",
     description:
       "Multi-GSTIN billing, CGST/SGST/IGST splits, e-invoice & e-way readiness, TDS, and PF/ESI/PT payroll built right into daily work.",
@@ -947,6 +961,89 @@ export const SUBPAGES = [
     ],
   },
   {
+    slug: "bes/pricing",
+    layout: "subpage",
+    section: "bes",
+    navKey: "pricing",
+    title: "TenArm BES Pricing — Built For You, Priced For Your Size",
+    description:
+      "Tell us your team size, branches/GSTINs, and fit to get a clear, tailored quote. Compare honest 3-year software costs against TallyPrime, Zoho One, Odoo, and agency builds.",
+    softwareAppName: "TenArm BES Pricing",
+    breadcrumbLabel: "Pricing",
+    changefreq: "monthly",
+    priority: "0.9",
+    hero: {
+      kind: "subpage",
+      h1: "Software built for you. <em>Priced</em> for your size.",
+      lead: "A 15-person shop and a 300-person group shouldn’t pay the same bill. Pick your basics below, and we’ll send a clear quote after understanding your work.",
+      primaryCta: { href: "#start", label: "Get Your Quote" },
+      secondaryCta: { href: "#financials", label: "See 3-Year Comparison" },
+      art: {
+        file: "assets/pricing-art.jpg",
+        alt: "Isometric illustration of three interlocking cream-limestone and frosted-glass modular blocks on a brushed-steel tray, with a cream artisan hang tag tied by a crimson silk cord and wax seal around the middle block beside a clear frosted-glass cube",
+      },
+    },
+    bands: [
+      {
+        type: "quoteRequest",
+        id: "start",
+        kicker: "One Simple Step",
+        heading: "Three quick picks. One honest quote.",
+        sub: "No guessing before we know your setup—select your size and send a note right here.",
+        noteLabel: "Anything slowing your team down today? (optional)",
+        notePlaceholder: "Example: Dealer pricing sits in WhatsApp, branch stock doesn’t match billing...",
+        submitLabel: "Send My Setup",
+      },
+      {
+        type: "financialCompare",
+        id: "financials",
+        dark: true,
+        kicker: "Typical 3-Year Cost",
+        heading: "What businesses <em>actually</em> spend over 3 years.",
+        sub: "A plain-English example for a 30-person, 2-branch Indian business needing more than just accounting—before 18% GST.",
+        footnote:
+          "Example only—smaller teams spend less, and larger multi-plant companies spend more. TallyPrime is shown as a one-time license plus 2 years of renewals (accounting only). Zoho One reflects its All-Employee plan (the Flexible plan costs more). Odoo Custom includes typical setup fees from a partner. ERPNext has no software fee, though setup, custom changes, and yearly support are billed separately.",
+      },
+      {
+        type: "positioningLens",
+        kicker: "Beyond Price",
+        heading: "What changes day to day.",
+        sub: "Five simple questions worth asking before you choose any business software.",
+      },
+      {
+        type: "ruled",
+        dark: true,
+        columns: 3,
+        kicker: "How We Charge",
+        heading: "Simple rules. No surprises.",
+        sub: "Whether you start small or run ten branches, our promise stays the same.",
+        items: [
+          ["01 / TEAM, NOT SEATS", "Stop sharing passwords.", "We size pricing by team band—so storekeepers, reps, and cashiers each get their own login."],
+          ["02 / PAY AFTER PROOF", "See it working first.", "Before you commit to custom work, test a live preview built in your company’s own words."],
+          ["03 / YOUR DATA, ALWAYS", "Never feel trapped.", "Your business data stays 100% yours with export access anytime, and updates never break custom flows."],
+        ],
+      },
+    ],
+    faqs: [
+      [
+        "Why don’t you show a fixed price list upfront?",
+        "Every business runs differently—a small trader using ready modules needs far less than a multi-branch factory with custom workflows. Sharing your team size, branches, and fit helps us give you an accurate quote instead of a misleading guess.",
+      ],
+      [
+        "Why mention TallyPrime, Zoho One, Odoo, and ERPNext?",
+        "Because those are the real options most Indian owners compare. TallyPrime is great for accounting and GST; Zoho One, Odoo, and ERPNext are strong suites. The 3-year chart simply helps you see total cost side by side before choosing.",
+      ],
+      [
+        "Do we pay extra every time we add a staff member?",
+        "No. Pricing works in team-size bands rather than charging for every individual login—so your whole floor can use the system with proper permissions and tracking.",
+      ],
+      [
+        "Are figures before GST, and can we start small?",
+        "Yes—all comparison figures are before 18% GST. You can start with one bottleneck or ready modules today and grow into custom workflows or a private server later without starting over.",
+      ],
+    ],
+  },
+  {
     slug: "bes/custom-software-vs-erp",
     layout: "subpage",
     section: "bes",
@@ -961,7 +1058,7 @@ export const SUBPAGES = [
       h1: "Not another rigid ERP. <em>Faster</em> than building from scratch.",
       lead: "Generic ERPs bend your best people into someone else’s templates. Scratch builds burn a year on plumbing. BES gives you exact fit on one live core.",
       primaryCta: { href: "#start", label: "See Your Workflow Live" },
-      secondaryCta: { href: "/bes/how-we-build/", label: "How Rollouts Work" },
+      secondaryCta: { href: "/bes/pricing/", label: "See Pricing & Model" },
       art: {
         file: "assets/custom-software-vs-erp-art.jpg",
         alt: "Rigid monolithic concrete cube contrasted with an airy modular crimson-framed core with interchangeable glass and limestone wings",
@@ -972,12 +1069,13 @@ export const SUBPAGES = [
         type: "compare",
         kicker: "Real-World Tradeoff",
         heading: "Why both conventional picks cost more than their quote.",
-        headers: ["What Matters", "Off-the-Shelf ERP", "With TenArm BES"],
+        headers: ["What Matters", "Off-the-Shelf ERP (Odoo, Zoho, ERPNext)", "Scratch Agency Build", "With TenArm BES"],
         rows: [
-          ["Your Competitive Edge", "Bend around generic screens—or crawl back to Excel.", "Software shapes around how you win buyers."],
-          ["Staff Adoption", "Floor teams dodge dense menus built for accountants.", "Each desk sees focused steps in everyday words."],
-          ["Decision Speed", "Reports arrive weeks after the month has closed.", "Live truth plus plain-word answers anytime."],
-          ["Time To Relief", "Months of setup before anyone saves an hour.", "Test a working preview of your bottleneck before committing."],
+          ["Your Competitive Edge", "Bend around generic screens—or crawl back to Excel.", "Exact fit, once you write an exhaustive spec.", "Software shapes around how you win buyers."],
+          ["Staff Adoption", "Floor teams dodge dense menus built for accountants.", "UI quality varies with whoever gets assigned.", "Each desk sees focused steps in everyday words."],
+          ["Decision Speed", "Reports arrive weeks after the month has closed.", "Reporting is usually pushed to phase two.", "Live truth plus plain-word answers anytime."],
+          ["Upgrades &amp; Change", "Custom patches break on major version upgrades.", "Every new rule risks regressions and dev lock-in.", "Custom apps stay isolated on one stable core."],
+          ["Time To Relief", "Months of setup before anyone saves an hour.", "6 to 12 months before the first live order.", "Test a working preview before committing."],
         ],
       },
       {
@@ -990,6 +1088,18 @@ export const SUBPAGES = [
         items: [
           ["ADAPT", "Shape proven modules fast.", "Use ready Sales, Inventory, Procurement, and Finance—tailored to your rules."],
           ["CREATE", "Launch dedicated custom apps.", "Build fresh workflows from zero wired straight into stock and books."],
+        ],
+      },
+      {
+        type: "connected",
+        kicker: "Explore Further",
+        heading: "See how our delivery and pricing reflect this model.",
+        sub: "Transparent team bands, fixed-scope custom modules, and zero blind commitments.",
+        links: [
+          ["/bes/pricing/", "Pricing &amp; Model"],
+          ["/bes/how-we-build/", "How We Build"],
+          ["/bes/replace-spreadsheets/", "Replace Spreadsheets"],
+          ["/bes/modules/", "All Modules"],
         ],
       },
     ],

@@ -10,6 +10,16 @@ import {
   renderThreadPanelHtml,
   renderTriggerButtonsHtml,
 } from "../data/platformTriggers.js";
+import {
+  DEFAULT_PRICING_STATE,
+  POSITIONING_LENSES,
+  describeSelection,
+  renderFinancialBarsHtml,
+  renderLensPanelHtml,
+  renderLensSrListHtml,
+  renderLensTabsHtml,
+  renderPricingGroupsHtml,
+} from "../data/pricing.js";
 import { escapeAttr } from "./html.mjs";
 
 function renderBandHeader(band, { compact = false } = {}) {
@@ -97,12 +107,12 @@ ${renderHeroDeckHtml()}
 }
 
 export function renderSubHero(page, basePath) {
-  const crumbParts = ['<a href="/">TenArm</a><span>/</span>'];
+  const crumbParts = ['<a href="/">TenArm</a><span class="breadcrumb-sep" aria-hidden="true">/</span>'];
   if (page.parentCrumb) {
     const [parentHref, parentLabel] = page.parentCrumb;
-    crumbParts.push(`<a href="${parentHref}">${parentLabel}</a><span>/</span>`);
+    crumbParts.push(`<a href="${parentHref}">${parentLabel}</a><span class="breadcrumb-sep" aria-hidden="true">/</span>`);
   }
-  crumbParts.push(`<span>${page.breadcrumbLabel}</span>`);
+  crumbParts.push(`<span class="breadcrumb-current" aria-current="page">${page.breadcrumbLabel}</span>`);
 
   const hero = page.hero;
   const heroLeft = `        <div class="breadcrumb">${crumbParts.join("")}</div>
@@ -436,16 +446,122 @@ ${rowsHtml}
     </section>`;
   }
 
+  if (band.type === "quoteRequest") {
+    const initial = describeSelection(DEFAULT_PRICING_STATE);
+    const idAttr = band.id ? ` id="${band.id}"` : "";
+    return `    <section class="${bandClass}"${idAttr}>
+      <div class="wrap">
+${renderBandHeader(band)}
+        </div>
+
+        <div class="quote-builder-shell" id="quote-builder" data-reveal>
+          <div class="ledger-controls">
+${renderPricingGroupsHtml(DEFAULT_PRICING_STATE)}
+            <div class="quote-summary" aria-live="polite">
+              <span class="quote-summary-tag">Selected setup</span>
+              <strong id="quote-summary-line">${initial.line}</strong>
+              <p id="quote-summary-hint">${initial.hint}</p>
+            </div>
+          </div>
+
+          <div class="brief-box quote-form-box">
+            <form class="brief-form" id="brief-form" data-selection-context="${escapeAttr(initial.context)}">
+              <input class="brief-honeypot" id="brief-hp" name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div>
+                <label class="field-label" for="brief-org">Name &amp; Company</label>
+                <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
+              </div>
+              <div class="field-row">
+                <div>
+                  <label class="field-label" for="brief-contact">Email</label>
+                  <input class="field-control" id="brief-contact" name="contact" type="email" autocomplete="email" placeholder="you@company.com" required />
+                </div>
+                <div>
+                  <label class="field-label" for="brief-phone">Phone <span class="field-optional">(optional)</span></label>
+                  <input class="field-control" id="brief-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" aria-describedby="brief-phone-hint" />
+                  <span class="field-hint" id="brief-phone-hint">Suggested for faster communication.</span>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="brief-note">${band.noteLabel}</label>
+                <textarea class="field-control" id="brief-note" name="note" placeholder="${escapeAttr(band.notePlaceholder)}"></textarea>
+              </div>
+              <p class="brief-error" id="brief-error" role="alert"></p>
+              <button class="btn-pill btn-crimson" id="brief-submit" type="submit">${band.submitLabel}</button>
+              <p class="quote-form-whisper">We reply with a clear quote and a time to preview your workflow—no pushy sales calls.</p>
+            </form>
+
+            <div class="brief-done" id="brief-done" aria-live="polite">
+              <span class="kicker">Received</span>
+              <h3>We’ll share your quote shortly.</h3>
+              <p class="brief-done-copy" id="brief-done-copy"></p>
+              <button class="btn-pill btn-outline" id="brief-reset" type="button">Update details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  if (band.type === "financialCompare") {
+    const idAttr = band.id ? ` id="${band.id}"` : "";
+    return `    <section class="${bandClass}"${idAttr}>
+      <div class="wrap">
+${renderBandHeader(band)}
+        </div>
+
+${renderFinancialBarsHtml()}
+        <p class="fin-footnote" data-reveal>${band.footnote}</p>
+      </div>
+    </section>`;
+  }
+
+  if (band.type === "positioningLens") {
+    const first = POSITIONING_LENSES[0];
+    return `    <section class="${bandClass}">
+      <div class="wrap">
+${renderBandHeader(band)}
+        </div>
+
+        <div class="lens-stage" data-reveal>
+          <div class="lens-tabs" id="lens-tabs" role="tablist" aria-label="Comparison perspectives">
+${renderLensTabsHtml(first.id)}
+          </div>
+          <div class="lens-panel" id="lens-panel" role="tabpanel" aria-labelledby="lens-tab-${first.id}">
+${renderLensPanelHtml(first.id, false)}
+          </div>
+          <ol class="sr-only">
+${renderLensSrListHtml()}
+          </ol>
+        </div>
+      </div>
+    </section>`;
+  }
+
   if (band.type === "compare") {
-    const [col1, col2, col3] = band.headers;
+    const colCount = band.headers.length;
+    const colsClass = colCount === 3 ? "" : ` is-cols-${colCount}`;
+    const lastIdx = colCount - 1;
+
+    const headHtml = band.headers
+      .map((header, idx) => {
+        const cls = idx === lastIdx ? ' class="is-tenarm-cell"' : "";
+        return `            <span${cls}>${header}</span>`;
+      })
+      .join("\n");
+
     const rowsHtml = band.rows
-      .map(
-        ([metric, legacy, tenarm]) => `          <div class="compare-row">
-            <strong>${metric}</strong>
-            <span>${legacy}</span>
-            <span class="is-tenarm-cell">${tenarm}</span>
-          </div>`
-      )
+      .map((cells) => {
+        const cellsHtml = cells
+          .map((cell, idx) => {
+            if (idx === 0) return `            <strong>${cell}</strong>`;
+            const cls = idx === lastIdx ? ' class="is-tenarm-cell"' : "";
+            const label = escapeAttr(band.headers[idx]);
+            return `            <span${cls} data-label="${label}">${cell}</span>`;
+          })
+          .join("\n");
+        return `          <div class="compare-row${colsClass}">\n${cellsHtml}\n          </div>`;
+      })
       .join("\n");
 
     return `    <section class="${bandClass}">
@@ -453,11 +569,9 @@ ${rowsHtml}
 ${renderBandHeader(band)}
         </div>
 
-        <div class="compare-matrix" data-reveal>
-          <div class="compare-row is-head">
-            <span>${col1}</span>
-            <span>${col2}</span>
-            <span class="is-tenarm-cell">${col3}</span>
+        <div class="compare-matrix${colsClass}" data-reveal>
+          <div class="compare-row is-head${colsClass}">
+${headHtml}
           </div>
 ${rowsHtml}
         </div>
@@ -535,14 +649,19 @@ ${closing.steps
         <div class="brief-box" data-reveal>
           <form class="brief-form" id="brief-form">
             <input class="brief-honeypot" id="brief-hp" name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div>
+              <label class="field-label" for="brief-org">Name &amp; Company</label>
+              <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
+            </div>
             <div class="field-row">
               <div>
-                <label class="field-label" for="brief-org">Name &amp; Company</label>
-                <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
+                <label class="field-label" for="brief-contact">Email</label>
+                <input class="field-control" id="brief-contact" name="contact" type="email" autocomplete="email" placeholder="you@company.com" required />
               </div>
               <div>
-                <label class="field-label" for="brief-contact">Email or Phone</label>
-                <input class="field-control" id="brief-contact" name="contact" type="text" placeholder="you@company.com" required />
+                <label class="field-label" for="brief-phone">Phone <span class="field-optional">(optional)</span></label>
+                <input class="field-control" id="brief-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" aria-describedby="brief-phone-hint" />
+                <span class="field-hint" id="brief-phone-hint">Suggested for faster communication.</span>
               </div>
             </div>
             <div>

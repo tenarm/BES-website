@@ -9,6 +9,7 @@ export function initWorkflowBrief() {
   const resetBtn = document.getElementById("brief-reset");
   const orgInput = document.getElementById("brief-org");
   const contactInput = document.getElementById("brief-contact");
+  const phoneInput = document.getElementById("brief-phone");
   const noteInput = document.getElementById("brief-note");
   const hpInput = document.getElementById("brief-hp");
 
@@ -27,7 +28,10 @@ export function initWorkflowBrief() {
     const honeypot = hpInput?.value.trim();
     const org = orgInput?.value.trim() || "";
     const contact = contactInput?.value.trim() || "";
-    const note = noteInput?.value.trim() || "";
+    const phone = phoneInput?.value.trim() || "";
+    const rawNote = noteInput?.value.trim() || "";
+    const context = form.dataset.selectionContext?.trim() || "";
+    const note = [context, rawNote].filter(Boolean).join("\n");
 
     // Silently ignore automated bot submissions that fill the hidden field
     if (honeypot) {
@@ -37,7 +41,7 @@ export function initWorkflowBrief() {
     }
 
     if (!org || !contact) {
-      setError("Please share your name/company and an email or phone number.");
+      setError("Please share your name/company and email address.");
       (org ? contactInput : orgInput)?.focus();
       return;
     }
@@ -59,7 +63,8 @@ export function initWorkflowBrief() {
       const path = `${window.location.pathname || "/"}${window.location.search || ""}`;
       const payload = new URLSearchParams({
         org,
-        contact,
+        contact: phone ? `${contact} | Phone: ${phone}` : contact,
+        phone,
         note,
         source: `${host}${path}`,
       });
@@ -73,7 +78,8 @@ export function initWorkflowBrief() {
 
       if (doneCopy) {
         const notePart = note ? ` around “${note}”` : "";
-        doneCopy.textContent = `Thank you—we received your note for ${org}${notePart}. We’ll reply to ${contact} shortly.`;
+        const replyPart = phone ? `${contact} (or ${phone})` : contact;
+        doneCopy.textContent = `Thank you—we received your note for ${org}${notePart}. We’ll reply to ${replyPart} shortly.`;
       }
       form.reset();
       form.classList.add("is-hidden");

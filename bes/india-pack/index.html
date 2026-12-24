@@ -108,32 +108,29 @@
 }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preload" href="../../fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="../../styles/site.min.css?v=12c30029" />
+  <link rel="stylesheet" href="../../styles/site.min.css?v=8ca5a937" />
   <script type="importmap">
   {
     "imports": {
-      "../../src/main.js": "../../src/main.js?v=12c30029",
-      "../../src/core/nav.js": "../../src/core/nav.js?v=12c30029",
-      "../../src/core/reveal.js": "../../src/core/reveal.js?v=12c30029",
-      "../../src/sections/workflowBrief.js": "../../src/sections/workflowBrief.js?v=12c30029",
-      "../../src/sections/footer.js": "../../src/sections/footer.js?v=12c30029",
-      "../../src/config.js": "../../src/config.js?v=12c30029"
+      "../../src/main.js": "../../src/main.js?v=8ca5a937",
+      "../../src/core/nav.js": "../../src/core/nav.js?v=8ca5a937",
+      "../../src/core/reveal.js": "../../src/core/reveal.js?v=8ca5a937",
+      "../../src/sections/workflowBrief.js": "../../src/sections/workflowBrief.js?v=8ca5a937",
+      "../../src/sections/footer.js": "../../src/sections/footer.js?v=8ca5a937",
+      "../../src/config.js": "../../src/config.js?v=8ca5a937"
     }
   }
   </script>
-  <link rel="modulepreload" href="../../src/main.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/core/nav.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/core/reveal.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/sections/workflowBrief.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/sections/footer.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/config.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/main.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/core/nav.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/core/reveal.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/sections/workflowBrief.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/sections/footer.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/config.js?v=8ca5a937" />
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
@@ -149,6 +146,7 @@
       <a href="/bes/modules/" class="is-active" aria-current="page">Modules</a>
       <a href="/bes/industries/">Industries</a>
       <a href="/bes/ai/">TenArm AI</a>
+      <a href="/bes/pricing/">Pricing</a>
       <a href="/about/">About</a>
     </nav>
     <div class="topbar-actions">
@@ -164,6 +162,7 @@
       <a href="/bes/modules/" class="is-active" aria-current="page">Modules</a>
       <a href="/bes/industries/">Industries</a>
       <a href="/bes/ai/">TenArm AI</a>
+      <a href="/bes/pricing/">Pricing</a>
       <a href="/about/">About</a>
     <a href="#start" class="mobile-nav-cta">Preview Workflow</a>
   </nav>
@@ -172,7 +171,7 @@
     <section class="subhero">
       <div class="wrap subhero-grid">
         <div>
-        <div class="breadcrumb"><a href="/">TenArm</a><span>/</span><a href="/bes/modules/">Modules</a><span>/</span><span>India Pack</span></div>
+        <div class="breadcrumb"><a href="/">TenArm</a><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="/bes/modules/">Modules</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span class="breadcrumb-current" aria-current="page">India Pack</span></div>
         <h1 class="headline-serif subhero-title">Grow across states. Leave <em>Tally nights</em> behind.</h1>
         <p class="subhero-lead">Run modern sales, stock, and payroll across branches while multi-GSTIN rules, e-invoicing, TDS, and statutory deductions stay exact underneath.</p>
         <div class="cta-row">
@@ -181,7 +180,7 @@
         </div>
         </div>
         <div class="subhero-art">
-          <img src="../../assets/india-pack-art.jpg" alt="Architectural wireframe-to-3D illustration representing TenArm BES India Pack" width="1024" height="1024" decoding="async" fetchpriority="high" />
+          <img src="../../assets/india-pack-art.jpg" alt="Isometric illustration of a cream-limestone and frosted-glass split tray joined by a crimson datum bar beside an incoming steel tile, three fanned registration cards in a steel holder, and a crimson-ribbon wax-sealed ledger with a steel desk stamp" width="1024" height="1024" decoding="async" fetchpriority="high" />
         </div>
       </div>
     </section>
@@ -298,14 +297,19 @@
         <div class="brief-box" data-reveal>
           <form class="brief-form" id="brief-form">
             <input class="brief-honeypot" id="brief-hp" name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div>
+              <label class="field-label" for="brief-org">Name &amp; Company</label>
+              <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
+            </div>
             <div class="field-row">
               <div>
-                <label class="field-label" for="brief-org">Name &amp; Company</label>
-                <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
+                <label class="field-label" for="brief-contact">Email</label>
+                <input class="field-control" id="brief-contact" name="contact" type="email" autocomplete="email" placeholder="you@company.com" required />
               </div>
               <div>
-                <label class="field-label" for="brief-contact">Email or Phone</label>
-                <input class="field-control" id="brief-contact" name="contact" type="text" placeholder="you@company.com" required />
+                <label class="field-label" for="brief-phone">Phone <span class="field-optional">(optional)</span></label>
+                <input class="field-control" id="brief-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" aria-describedby="brief-phone-hint" />
+                <span class="field-hint" id="brief-phone-hint">Suggested for faster communication.</span>
               </div>
             </div>
             <div>
@@ -396,6 +400,7 @@
         <div>
           <span class="footer-col-title">Resources</span>
           <ul class="footer-links">
+            <li><a href="/bes/pricing/">Pricing</a></li>
             <li><a href="/bes/how-we-build/">How We Build</a></li>
             <li><a href="/bes/replace-spreadsheets/">Replace Spreadsheets</a></li>
             <li><a href="/bes/custom-software-vs-erp/">Custom Software vs. ERP</a></li>
@@ -415,6 +420,6 @@
     </div>
   </footer>
 
-  <script type="module" src="../../src/main.js?v=12c30029"></script>
+  <script type="module" src="../../src/main.js?v=8ca5a937"></script>
 </body>
 </html>

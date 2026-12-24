@@ -91,32 +91,29 @@
 }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preload" href="../../fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="../../styles/site.min.css?v=12c30029" />
+  <link rel="stylesheet" href="../../styles/site.min.css?v=8ca5a937" />
   <script type="importmap">
   {
     "imports": {
-      "../../src/main.js": "../../src/main.js?v=12c30029",
-      "../../src/core/nav.js": "../../src/core/nav.js?v=12c30029",
-      "../../src/core/reveal.js": "../../src/core/reveal.js?v=12c30029",
-      "../../src/sections/workflowBrief.js": "../../src/sections/workflowBrief.js?v=12c30029",
-      "../../src/sections/footer.js": "../../src/sections/footer.js?v=12c30029",
-      "../../src/config.js": "../../src/config.js?v=12c30029"
+      "../../src/main.js": "../../src/main.js?v=8ca5a937",
+      "../../src/core/nav.js": "../../src/core/nav.js?v=8ca5a937",
+      "../../src/core/reveal.js": "../../src/core/reveal.js?v=8ca5a937",
+      "../../src/sections/workflowBrief.js": "../../src/sections/workflowBrief.js?v=8ca5a937",
+      "../../src/sections/footer.js": "../../src/sections/footer.js?v=8ca5a937",
+      "../../src/config.js": "../../src/config.js?v=8ca5a937"
     }
   }
   </script>
-  <link rel="modulepreload" href="../../src/main.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/core/nav.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/core/reveal.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/sections/workflowBrief.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/sections/footer.js?v=12c30029" />
-  <link rel="modulepreload" href="../../src/config.js?v=12c30029" />
+  <link rel="modulepreload" href="../../src/main.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/core/nav.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/core/reveal.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/sections/workflowBrief.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/sections/footer.js?v=8ca5a937" />
+  <link rel="modulepreload" href="../../src/config.js?v=8ca5a937" />
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
@@ -132,6 +129,7 @@
       <a href="/bes/modules/">Modules</a>
       <a href="/bes/industries/">Industries</a>
       <a href="/bes/ai/">TenArm AI</a>
+      <a href="/bes/pricing/">Pricing</a>
       <a href="/about/">About</a>
     </nav>
     <div class="topbar-actions">
@@ -147,6 +145,7 @@
       <a href="/bes/modules/">Modules</a>
       <a href="/bes/industries/">Industries</a>
       <a href="/bes/ai/">TenArm AI</a>
+      <a href="/bes/pricing/">Pricing</a>
       <a href="/about/">About</a>
     <a href="#start" class="mobile-nav-cta">Preview Workflow</a>
   </nav>
@@ -155,12 +154,12 @@
     <section class="subhero">
       <div class="wrap subhero-grid">
         <div>
-        <div class="breadcrumb"><a href="/">TenArm</a><span>/</span><span>Custom Software vs. ERP</span></div>
+        <div class="breadcrumb"><a href="/">TenArm</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span class="breadcrumb-current" aria-current="page">Custom Software vs. ERP</span></div>
         <h1 class="headline-serif subhero-title">Not another rigid ERP. <em>Faster</em> than building from scratch.</h1>
         <p class="subhero-lead">Generic ERPs bend your best people into someone else’s templates. Scratch builds burn a year on plumbing. BES gives you exact fit on one live core.</p>
         <div class="cta-row">
           <a href="#start" class="btn-pill btn-crimson">See Your Workflow Live</a>
-          <a href="/bes/how-we-build/" class="btn-pill btn-outline">How Rollouts Work</a>
+          <a href="/bes/pricing/" class="btn-pill btn-outline">See Pricing & Model</a>
         </div>
         </div>
         <div class="subhero-art">
@@ -176,31 +175,42 @@
           <h2 class="headline-serif">Why both conventional picks cost more than their quote.</h2>
         </div>
 
-        <div class="compare-matrix" data-reveal>
-          <div class="compare-row is-head">
+        <div class="compare-matrix is-cols-4" data-reveal>
+          <div class="compare-row is-head is-cols-4">
             <span>What Matters</span>
-            <span>Off-the-Shelf ERP</span>
+            <span>Off-the-Shelf ERP (Odoo, Zoho, ERPNext)</span>
+            <span>Scratch Agency Build</span>
             <span class="is-tenarm-cell">With TenArm BES</span>
           </div>
-          <div class="compare-row">
+          <div class="compare-row is-cols-4">
             <strong>Your Competitive Edge</strong>
-            <span>Bend around generic screens—or crawl back to Excel.</span>
-            <span class="is-tenarm-cell">Software shapes around how you win buyers.</span>
+            <span data-label="Off-the-Shelf ERP (Odoo, Zoho, ERPNext)">Bend around generic screens—or crawl back to Excel.</span>
+            <span data-label="Scratch Agency Build">Exact fit, once you write an exhaustive spec.</span>
+            <span class="is-tenarm-cell" data-label="With TenArm BES">Software shapes around how you win buyers.</span>
           </div>
-          <div class="compare-row">
+          <div class="compare-row is-cols-4">
             <strong>Staff Adoption</strong>
-            <span>Floor teams dodge dense menus built for accountants.</span>
-            <span class="is-tenarm-cell">Each desk sees focused steps in everyday words.</span>
+            <span data-label="Off-the-Shelf ERP (Odoo, Zoho, ERPNext)">Floor teams dodge dense menus built for accountants.</span>
+            <span data-label="Scratch Agency Build">UI quality varies with whoever gets assigned.</span>
+            <span class="is-tenarm-cell" data-label="With TenArm BES">Each desk sees focused steps in everyday words.</span>
           </div>
-          <div class="compare-row">
+          <div class="compare-row is-cols-4">
             <strong>Decision Speed</strong>
-            <span>Reports arrive weeks after the month has closed.</span>
-            <span class="is-tenarm-cell">Live truth plus plain-word answers anytime.</span>
+            <span data-label="Off-the-Shelf ERP (Odoo, Zoho, ERPNext)">Reports arrive weeks after the month has closed.</span>
+            <span data-label="Scratch Agency Build">Reporting is usually pushed to phase two.</span>
+            <span class="is-tenarm-cell" data-label="With TenArm BES">Live truth plus plain-word answers anytime.</span>
           </div>
-          <div class="compare-row">
+          <div class="compare-row is-cols-4">
+            <strong>Upgrades &amp; Change</strong>
+            <span data-label="Off-the-Shelf ERP (Odoo, Zoho, ERPNext)">Custom patches break on major version upgrades.</span>
+            <span data-label="Scratch Agency Build">Every new rule risks regressions and dev lock-in.</span>
+            <span class="is-tenarm-cell" data-label="With TenArm BES">Custom apps stay isolated on one stable core.</span>
+          </div>
+          <div class="compare-row is-cols-4">
             <strong>Time To Relief</strong>
-            <span>Months of setup before anyone saves an hour.</span>
-            <span class="is-tenarm-cell">Test a working preview of your bottleneck before committing.</span>
+            <span data-label="Off-the-Shelf ERP (Odoo, Zoho, ERPNext)">Months of setup before anyone saves an hour.</span>
+            <span data-label="Scratch Agency Build">6 to 12 months before the first live order.</span>
+            <span class="is-tenarm-cell" data-label="With TenArm BES">Test a working preview before committing.</span>
           </div>
         </div>
       </div>
@@ -225,6 +235,22 @@
             <h3>Launch dedicated custom apps.</h3>
             <p>Build fresh workflows from zero wired straight into stock and books.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-band">
+      <div class="wrap">
+        <div class="sub-band-head is-compact" data-reveal>
+          <span class="kicker">Explore Further</span>
+          <h2 class="headline-serif">See how our delivery and pricing reflect this model.</h2>
+          <p>Transparent team bands, fixed-scope custom modules, and zero blind commitments.</p>
+          <div class="connected-links">
+            <a class="connected-link" href="/bes/pricing/">Pricing &amp; Model</a>
+            <a class="connected-link" href="/bes/how-we-build/">How We Build</a>
+            <a class="connected-link" href="/bes/replace-spreadsheets/">Replace Spreadsheets</a>
+            <a class="connected-link" href="/bes/modules/">All Modules</a>
+          </div>
         </div>
       </div>
     </section>
@@ -264,14 +290,19 @@
         <div class="brief-box" data-reveal>
           <form class="brief-form" id="brief-form">
             <input class="brief-honeypot" id="brief-hp" name="website_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div>
+              <label class="field-label" for="brief-org">Name &amp; Company</label>
+              <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
+            </div>
             <div class="field-row">
               <div>
-                <label class="field-label" for="brief-org">Name &amp; Company</label>
-                <input class="field-control" id="brief-org" name="org" type="text" placeholder="Your name · Company" required />
+                <label class="field-label" for="brief-contact">Email</label>
+                <input class="field-control" id="brief-contact" name="contact" type="email" autocomplete="email" placeholder="you@company.com" required />
               </div>
               <div>
-                <label class="field-label" for="brief-contact">Email or Phone</label>
-                <input class="field-control" id="brief-contact" name="contact" type="text" placeholder="you@company.com" required />
+                <label class="field-label" for="brief-phone">Phone <span class="field-optional">(optional)</span></label>
+                <input class="field-control" id="brief-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" aria-describedby="brief-phone-hint" />
+                <span class="field-hint" id="brief-phone-hint">Suggested for faster communication.</span>
               </div>
             </div>
             <div>
@@ -362,6 +393,7 @@
         <div>
           <span class="footer-col-title">Resources</span>
           <ul class="footer-links">
+            <li><a href="/bes/pricing/">Pricing</a></li>
             <li><a href="/bes/how-we-build/">How We Build</a></li>
             <li><a href="/bes/replace-spreadsheets/">Replace Spreadsheets</a></li>
             <li><a href="/bes/custom-software-vs-erp/">Custom Software vs. ERP</a></li>
@@ -381,6 +413,6 @@
     </div>
   </footer>
 
-  <script type="module" src="../../src/main.js?v=12c30029"></script>
+  <script type="module" src="../../src/main.js?v=8ca5a937"></script>
 </body>
 </html>

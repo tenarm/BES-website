@@ -19,6 +19,11 @@
   --crimson-soft: rgba(166, 2, 18, 0.08);
   --crimson-hover: #8d0210;
 
+  /* Value / Financial Savings Accent (Quiet Emerald on Dark) */
+  --emerald: #2e8b62;
+  --emerald-soft: rgba(46, 139, 98, 0.13);
+  --emerald-bright: #5ec293;
+
   /* Hairlines */
   --line: rgba(29, 29, 31, 0.09);
   --line-strong: rgba(29, 29, 31, 0.18);
@@ -27,7 +32,7 @@
   /* Typography */
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --mono: "JetBrains Mono", "Plus Jakarta Sans", ui-monospace, SFMono-Regular, monospace;
 
   /* Cinematic Motion */
   --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);

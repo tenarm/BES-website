@@ -12,6 +12,7 @@ import {
 } from "./sections.mjs";
 
 export const STYLESHEET_FILES = [
+  "fonts.css",
   "tokens.css",
   "base.css",
   "nav-footer.css",
@@ -22,6 +23,7 @@ export const STYLESHEET_FILES = [
   "sections/brief.css",
   "sections/footer.css",
   "sections/subpage.css",
+  "sections/pricing.css",
 ];
 
 function buildJsonLd(page, canonical) {
@@ -242,9 +244,7 @@ function renderMainContent(page, basePath) {
 
 ${renderBesHomeBands(page)}
 
-${renderFaqBand(page.faqs)}
-
-${renderClosingSection(page.closing)}`;
+${renderFaqBand(page.faqs)}${page.closing ? `\n\n${renderClosingSection(page.closing)}` : ""}`;
   }
 
   if (page.layout === "company") {
@@ -261,9 +261,7 @@ ${renderClosingSection(page.closing)}`;
 
 ${page.bands.map(renderSubBand).join("\n\n")}
 
-${renderFaqBand(page.faqs)}
-
-${renderClosingSection(page.closing)}`;
+${renderFaqBand(page.faqs)}${page.closing ? `\n\n${renderClosingSection(page.closing)}` : ""}`;
 }
 
 export function renderPage(page, { assetVersion = "" } = {}) {
@@ -290,6 +288,9 @@ export function renderPage(page, { assetVersion = "" } = {}) {
       : []),
     ...(page.layout === "product"
       ? ["src/sections/platformTriggers.js", "src/data/platformTriggers.js"]
+      : []),
+    ...(page.navKey === "pricing"
+      ? ["src/sections/pricing.js", "src/data/pricing.js"]
       : []),
   ];
 
@@ -340,12 +341,9 @@ export function renderPage(page, { assetVersion = "" } = {}) {
   ${ldJson}
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preload" href="${basePath}/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="${basePath}/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="${basePath}/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="${basePath}/styles/site.min.css${versionSuffix}" />${importMapHtml}
 ${modulePreloadsHtml}
