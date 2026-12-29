@@ -2,6 +2,7 @@ import { INDUSTRIES_HUB, INDUSTRY_PAGES } from "./industries.mjs";
 
 export const SITE_URL = "https://tenarm.com";
 export const LAST_MODIFIED = "2026-12-29";
+export const CONTACT_EMAIL = "tenarm.co@gmail.com";
 
 export const NAV_CONFIG = {
   bes: {
@@ -129,7 +130,7 @@ export const HOME_PAGE = {
   description:
     "Modern ERP software for growing businesses: CRM, sales quotes, multi-godown inventory, procurement, payroll, and GST finance—ready to use or tailored without rollout chaos.",
   keywords:
-    "ERP, ERP software, ERP system, ERP software India, ERP software Hyderabad, enterprise resource planning, business ERP software, cloud ERP, modular ERP, custom ERP, best ERP for business India, TenArm, TenArm BES, Tally alternative, Zoho alternative, Odoo alternative, SAP alternative",
+    "ERP, ERP software, ERP system, ERP software India, enterprise resource planning, business ERP software, cloud ERP, modular ERP, custom ERP, best ERP for business India, TenArm, TenArm BES, Tally alternative, Zoho alternative, Odoo alternative, SAP alternative",
   softwareAppName: "TenArm BES",
   ogImageAlt: "TenArm BES — Modern ERP software built around your business.",
   twitterDescription:
@@ -284,11 +285,11 @@ export const ABOUT_PAGE = {
   layout: "company",
   section: "company",
   navKey: "about",
-  title: "About TenArm — ERP Software & Adaptive Business Platform | Hyderabad",
+  title: "About TenArm — ERP Software & Adaptive Business Platform",
   description:
-    "Consumer tech bends around individuals every day; businesses were left with rigid tools. Based in Hyderabad, India, TenArm builds modern ERP and adaptive business software.",
+    "Consumer tech bends around individuals every day; businesses were left with rigid tools. TenArm builds modern ERP and adaptive software for real organizations.",
   keywords:
-    "About TenArm, TenArm Hyderabad, ERP software company Hyderabad, ERP India, Enterprise Resource Planning India, adaptive business software, TenArm ERP",
+    "About TenArm, ERP software India, Enterprise Resource Planning India, adaptive business software, TenArm ERP",
   breadcrumbLabel: "About",
   ogImageAlt: "TenArm — Software built for how real work lives.",
   twitterDescription:

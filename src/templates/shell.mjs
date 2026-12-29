@@ -1,5 +1,4 @@
-import { COMPANY_CONTACT } from "../content/contact.mjs";
-import { BES_FOOTER_CONFIG, COMPANY_FOOTER_CONFIG, LAST_MODIFIED, NAV_CONFIG, SITE_URL } from "../content/pages.mjs";
+import { BES_FOOTER_CONFIG, COMPANY_FOOTER_CONFIG, CONTACT_EMAIL, LAST_MODIFIED, NAV_CONFIG, SITE_URL } from "../content/pages.mjs";
 import { escapeAttr } from "./html.mjs";
 import {
   renderBesHomeBands,
@@ -38,19 +37,11 @@ function buildJsonLd(page, canonical) {
     name: "TenArm",
     alternateName: ["TenArm BES", "TenArm ERP", "TenArm ERP Software", "TenArm Business Execution System"],
     url: `${SITE_URL}/`,
-    telephone: COMPANY_CONTACT.phoneE164,
-    areaServed: ["IN", COMPANY_CONTACT.city, COMPANY_CONTACT.region],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: COMPANY_CONTACT.city,
-      addressRegion: COMPANY_CONTACT.region,
-      addressCountry: COMPANY_CONTACT.countryCode,
-    },
+    email: CONTACT_EMAIL,
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: COMPANY_CONTACT.phoneE164,
+      email: CONTACT_EMAIL,
       contactType: "sales",
-      areaServed: COMPANY_CONTACT.countryCode,
     },
     logo: {
       "@type": "ImageObject",
@@ -235,36 +226,32 @@ ${col.links.map((link) => `            <li><a href="${link.href}">${link.label}<
           <span class="footer-status"><i></i> ${config.statusText}</span>
         </div>
 
-        <div class="footer-dispatch" aria-label="Direct contact and studio location">
-          <div class="footer-dispatch-block">
-            <span class="footer-col-title">Direct Line</span>
-            <div class="footer-phone-row">
-              <a class="footer-phone-link" href="${COMPANY_CONTACT.phoneHref}">${COMPANY_CONTACT.phoneDisplay}</a>
+        <div class="footer-connect">
+          <div>
+            <span class="footer-col-title">Email</span>
+            <div class="footer-email-row">
+              <a class="footer-email-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
               <button
                 type="button"
                 class="copy-pill"
-                data-copy-phone="${COMPANY_CONTACT.phoneDisplay}"
-                aria-label="Copy phone number ${COMPANY_CONTACT.phoneDisplay}"
+                data-copy-text="${CONTACT_EMAIL}"
+                aria-label="Copy email address ${CONTACT_EMAIL}"
               >Copy</button>
             </div>
           </div>
 
-          <div class="footer-dispatch-split">
-            <div class="footer-dispatch-block">
-              <span class="footer-col-title">Office · <span class="studio-clock" data-hyderabad-clock>${COMPANY_CONTACT.timeZoneLabel}</span></span>
-              <p class="footer-office-city">${COMPANY_CONTACT.officeDisplay}</p>
-              <span class="footer-office-coords">${COMPANY_CONTACT.coordinates}</span>
-            </div>
-
-            <div class="footer-dispatch-block">
-              <span class="footer-col-title">Socials</span>
-              <a class="footer-linkedin-badge" href="${config.linkedinUrl}" target="_blank" rel="noopener noreferrer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                </svg>
-                LinkedIn <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+          <div class="footer-socials">
+            <span class="footer-col-title">Socials</span>
+            <ul class="footer-links">
+              <li>
+                <a class="footer-linkedin-badge" href="${config.linkedinUrl}" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                  LinkedIn <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </div>

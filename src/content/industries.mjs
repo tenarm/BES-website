@@ -11,7 +11,7 @@ const INDUSTRY_SPECS = [
     description:
       "Real estate software for builders and developers: live unit availability, milestone demand schedules, broker payouts, contractor RA bills, and project cash.",
     keywords:
-      "real estate ERP India, construction billing software, builder CRM inventory, unit allocation milestone demand software, Hyderabad real estate software",
+      "real estate ERP India, construction billing software, builder CRM inventory, unit allocation milestone demand software, property management ERP",
     h1: "No double-booked flats. No <em>cash</em> blind spots.",
     lead: "Site sales see open units live, milestone demands go out on time, and contractor RA bills track straight against inflows.",
     flowKicker: "What Changes Across Projects",

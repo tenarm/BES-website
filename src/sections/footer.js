@@ -1,17 +1,3 @@
-function formatHyderabadTime() {
-  try {
-    const time = new Intl.DateTimeFormat("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    }).format(new Date());
-    return `${time.toUpperCase()} IST`;
-  } catch {
-    return "IST (UTC+5:30)";
-  }
-}
-
 function copyText(text) {
   if (navigator.clipboard?.writeText) {
     return navigator.clipboard.writeText(text);
@@ -36,16 +22,18 @@ function copyText(text) {
   });
 }
 
-function initPhoneCopy() {
+function initCopyButtons(footer) {
+  if (!footer) return;
   const timers = new WeakMap();
-  document.addEventListener("click", async (e) => {
-    const btn = e.target.closest("[data-copy-phone]");
+
+  footer.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-copy-text]");
     if (!btn) return;
-    const phone = btn.dataset.copyPhone;
-    if (!phone) return;
+    const text = btn.dataset.copyText;
+    if (!text) return;
 
     try {
-      await copyText(phone);
+      await copyText(text);
       const prevTimer = timers.get(btn);
       if (prevTimer) clearTimeout(prevTimer);
 
@@ -62,30 +50,6 @@ function initPhoneCopy() {
   });
 }
 
-function initHyderabadClock() {
-  const clocks = document.querySelectorAll("[data-hyderabad-clock]");
-  if (!clocks.length) return;
-
-  const update = () => {
-    if (document.hidden) return;
-    const label = formatHyderabadTime();
-    clocks.forEach((el) => {
-      el.textContent = label;
-    });
-  };
-
-  update();
-  const msToNextMinute = 60_000 - (Date.now() % 60_000) + 100;
-  setTimeout(() => {
-    update();
-    setInterval(update, 60_000);
-  }, msToNextMinute);
-
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) update();
-  });
-}
-
 export function initFooter() {
   const footer = document.getElementById("site-footer");
   const glow = document.getElementById("footer-glow");
@@ -94,8 +58,7 @@ export function initFooter() {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  initPhoneCopy();
-  initHyderabadClock();
+  initCopyButtons(footer);
 
   if (!footer || !glow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -125,7 +88,7 @@ export function initFooter() {
   };
 
   footer.addEventListener("pointerenter", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType === "touch") return;
     isInside = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -133,7 +96,7 @@ export function initFooter() {
   });
 
   footer.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType === "touch") return;
     isInside = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -141,7 +104,7 @@ export function initFooter() {
   });
 
   footer.addEventListener("pointerleave", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType === "touch") return;
     isInside = false;
     if (rafId) {
       cancelAnimationFrame(rafId);
