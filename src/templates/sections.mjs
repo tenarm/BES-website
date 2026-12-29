@@ -20,31 +20,7 @@ import {
   renderLensTabsHtml,
   renderPricingGroupsHtml,
 } from "../data/pricing.js";
-import { COMPANY_CONTACT } from "../content/contact.mjs";
 import { escapeAttr } from "./html.mjs";
-
-function renderDirectStudioLine({ compact = false } = {}) {
-  const cls = compact ? "direct-line is-compact" : "direct-line";
-  return `          <div class="${cls}">
-            <div class="direct-line-item">
-              <span class="direct-line-tag">Direct Line</span>
-              <div class="direct-line-phone-row">
-                <a class="direct-line-phone" href="${COMPANY_CONTACT.phoneHref}">${COMPANY_CONTACT.phoneDisplay}</a>
-                <button
-                  type="button"
-                  class="copy-pill is-light"
-                  data-copy-phone="${COMPANY_CONTACT.phoneDisplay}"
-                  aria-label="Copy phone number ${COMPANY_CONTACT.phoneDisplay}"
-                >Copy</button>
-              </div>
-            </div>
-
-            <div class="direct-line-item">
-              <span class="direct-line-tag">Office</span>
-              <span class="direct-line-office">${COMPANY_CONTACT.officeDisplay}</span>
-            </div>
-          </div>`;
-}
 
 function renderBandHeader(band, { compact = false } = {}) {
   const compactClass = compact ? " is-compact" : "";
@@ -486,7 +462,6 @@ ${renderPricingGroupsHtml(DEFAULT_PRICING_STATE)}
               <strong id="quote-summary-line">${initial.line}</strong>
               <p id="quote-summary-hint">${initial.hint}</p>
             </div>
-${renderDirectStudioLine({ compact: true })}
           </div>
 
           <div class="brief-box quote-form-box">
@@ -669,7 +644,6 @@ ${closing.steps
           <span class="kicker">${closing.kicker}</span>
           <h2 class="headline-serif closing-title">${closing.heading}</h2>
           <p class="closing-copy">${closing.copy}</p>${stepsHtml}
-${renderDirectStudioLine()}
         </div>
 
         <div class="brief-box" data-reveal>

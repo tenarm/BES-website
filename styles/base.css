@@ -156,23 +156,6 @@ section[id] {
   background: rgba(166, 2, 18, 0.24);
 }
 
-.copy-pill.is-light {
-  border-color: var(--line-strong);
-  background: var(--surface);
-  color: var(--ink-2);
-}
-
-.copy-pill.is-light:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-.copy-pill.is-light.is-copied {
-  color: var(--crimson);
-  border-color: var(--crimson);
-  background: var(--crimson-soft);
-}
-
 .copy-pill:focus-visible {
   outline: 2px solid var(--crimson);
   outline-offset: 2px;
