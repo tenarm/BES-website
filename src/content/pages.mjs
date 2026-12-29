@@ -1,7 +1,7 @@
 import { INDUSTRIES_HUB, INDUSTRY_PAGES } from "./industries.mjs";
 
 export const SITE_URL = "https://tenarm.com";
-export const LAST_MODIFIED = "2026-12-24";
+export const LAST_MODIFIED = "2026-12-29";
 
 export const NAV_CONFIG = {
   bes: {
@@ -125,20 +125,22 @@ export const HOME_PAGE = {
   slug: "",
   layout: "product",
   section: "bes",
-  title: "TenArm BES — Run A Faster Company. Stop Chasing Every Desk.",
+  title: "TenArm BES — ERP Software Built Around Your Business",
   description:
-    "Quotes inside margin, honest warehouse stock, and books balanced as work happens. Start with one bottleneck and test a live preview before committing.",
+    "Modern ERP software for growing businesses: CRM, sales quotes, multi-godown inventory, procurement, payroll, and GST finance—ready to use or tailored without rollout chaos.",
+  keywords:
+    "ERP, ERP software, ERP system, ERP software India, ERP software Hyderabad, enterprise resource planning, business ERP software, cloud ERP, modular ERP, custom ERP, best ERP for business India, TenArm, TenArm BES, Tally alternative, Zoho alternative, Odoo alternative, SAP alternative",
   softwareAppName: "TenArm BES",
-  ogImageAlt: "TenArm BES — Run a faster company without ERP chaos.",
+  ogImageAlt: "TenArm BES — Modern ERP software built around your business.",
   twitterDescription:
-    "Quote in minutes, lock live stock, end WhatsApp approvals, and close books without ERP chaos.",
+    "Modern ERP software: CRM, quotes inside margin, honest warehouse stock, GST billing, and live books without ERP chaos.",
   changefreq: "weekly",
   priority: "1.0",
   hero: {
     kind: "bes-home",
     kicker: "TenArm Business Execution System",
     lines: ["Run a faster company.", "Stop chasing <em>every</em> desk."],
-    sub: "Quotes hold your margin. Stock never double-sells. Books balance as work happens—without a six-month ERP rollout.",
+    sub: "All-in-one ERP where quotes hold your margin, stock never double-sells, and books balance as work happens—without a six-month rollout.",
     primaryCta: { href: "#start", label: "See Your Workflow Live" },
     secondaryCta: { href: "#outcomes", label: "What Changes Day One" },
   },
@@ -229,8 +231,8 @@ export const HOME_PAGE = {
       ],
       [
         "/bes/custom-software-vs-erp/",
-        "Not Another ERP",
-        "Exact fit without rigid off-the-shelf boxes or year-long agency builds.",
+        "Modern vs. Legacy ERP",
+        "All the power of an ERP without rigid off-the-shelf boxes or year-long builds.",
         "Compare Options →",
       ],
       [
@@ -242,6 +244,10 @@ export const HOME_PAGE = {
     ],
   },
   faqs: [
+    [
+      "Is TenArm BES a full ERP system?",
+      "Yes. TenArm BES is a modern, modular ERP (Enterprise Resource Planning) system uniting CRM, sales quoting, procurement, multi-godown inventory, HR & payroll, and GST accounting in one core—ready to run out of the box or tailored around your company’s rules.",
+    ],
     [
       "Why won’t staff drift back to Excel like our last ERP?",
       "Every desk gets plain screens in your company’s own words—no 20-tab accounting menus—starting with one workflow they immediately prefer.",
@@ -278,9 +284,11 @@ export const ABOUT_PAGE = {
   layout: "company",
   section: "company",
   navKey: "about",
-  title: "About TenArm — Vision, Mission & 10 Principles",
+  title: "About TenArm — ERP Software & Adaptive Business Platform | Hyderabad",
   description:
-    "Consumer tech bends around individuals every day. Businesses were left with rigid tools. TenArm builds adaptive software that grows with real organizations.",
+    "Consumer tech bends around individuals every day; businesses were left with rigid tools. Based in Hyderabad, India, TenArm builds modern ERP and adaptive business software.",
+  keywords:
+    "About TenArm, TenArm Hyderabad, ERP software company Hyderabad, ERP India, Enterprise Resource Planning India, adaptive business software, TenArm ERP",
   breadcrumbLabel: "About",
   ogImageAlt: "TenArm — Software built for how real work lives.",
   twitterDescription:
@@ -380,9 +388,11 @@ const MODULE_SPECS = [
     name: "TenArm AI",
     artAlt:
       "Isometric diorama of a crimson-rimmed inspection lens hovering over a query bubble, bar chart, blank ledger sheets, and a warehouse rack flagging one low-stock slot",
-    title: "TenArm AI — Instant Answers & Private Risk Alerts",
+    title: "TenArm AI — Operational Intelligence, Low-Stock & Over-Quote ERP Alerts",
     description:
       "Ask TenArm AI plain questions across live operations. Catch over-committed quotes, low stock, and late suppliers early—with zero data egress on alerts.",
+    keywords:
+      "TenArm AI, business AI assistant, ERP AI India, low stock reorder alerts, over-quote stock guard, supplier delay analytics",
     h1: "Ask a question. Catch a <em>risk</em> before it costs you.",
     lead: "Skip five report tabs when you just need a number. Beneath the surface, TenArm AI watches quotes, stock, and suppliers—so surprises reach you early.",
     flowKicker: "What TenArm AI Does",
@@ -422,9 +432,11 @@ const MODULE_SPECS = [
     name: "CRM",
     artAlt:
       "Isometric illustration of a brushed-steel tray holding cream contact cards, a three-stage limestone and glass pipeline rail with a crimson token advancing to a wax-sealed card, and a round dial with a crimson follow-up pin",
-    title: "TenArm BES CRM — Stop Losing Warm Buyers To Forgotten Follow-Ups",
+    title: "TenArm CRM Software — Lead Tracking, Follow-Ups & Faster Quotes",
     description:
-      "Every enquiry owned, full buyer history before every call, and quotes raised in seconds—without bogging down field reps.",
+      "Stop losing warm buyers to forgotten follow-ups. Custom CRM software where every enquiry is owned, buyer history loads fast, and quotes raise in seconds.",
+    keywords:
+      "TenArm CRM, CRM software India, custom CRM software, sales follow-up tracking, B2B dealer CRM, CRM integrated with inventory and billing",
     h1: "Stop losing warm buyers to a <em>forgotten</em> follow-up.",
     lead: "Every enquiry gets an owner. Every call opens with full buyer context. Winning deals turn straight into quotes—with zero CRM busywork.",
     flowKicker: "What Changes For Sales",
@@ -463,9 +475,11 @@ const MODULE_SPECS = [
     name: "Sales",
     artAlt:
       "Isometric illustration of an approved quote clipboard with a crimson seal, calculator and price tag, strapped outbound pallet boxes, and an ascending bar chart with a crimson arrow",
-    title: "TenArm BES Sales — Close Before Competitors Leave Excel",
+    title: "TenArm Sales & Quoting Software — Close Faster With Protected Margins",
     description:
-      "Quote in minutes with automated dealer slabs, credit caps, and live stock locking—protecting every rupee of margin.",
+      "Sales order and B2B quoting software that enforces dealer slabs, credit limits, and live stock locking—closing deals while competitors leave Excel.",
+    keywords:
+      "TenArm Sales, sales order software India, B2B quoting software, dealer scheme billing ERP, credit limit enforcement software, margin protection sales",
     h1: "Close while competitors are still <em>checking</em> Excel.",
     lead: "Dealer schemes, volume tiers, credit caps, and live stock apply right on screen—so reps quote fast and margins never leak.",
     flowKicker: "What Changes When Orders Move",
@@ -504,9 +518,11 @@ const MODULE_SPECS = [
     name: "Procurement",
     artAlt:
       "Isometric illustration of three aligned brushed-steel clipboards bound by a crimson ribbon and checkmark seal beside a strapped kraft crate, frosted-glass inspection cube, caliper, and crimson-tied spec roll",
-    title: "TenArm BES Procurement — Pay Only For What Reaches Your Gate",
+    title: "TenArm Procurement & Purchase Order Software — Three-Way Match Control",
     description:
-      "End emergency buying and blind vendor payouts with fast approvals, gate verification, and three-way bill matching.",
+      "Purchase order and procurement software that stops blind vendor payouts with fast approvals, dock receiving checks, and three-way bill matching.",
+    keywords:
+      "TenArm Procurement, purchase order software India, procurement ERP, three way matching software, vendor bill approval workflow, goods receipt software",
     h1: "Never pay for 100 units when <em>80</em> reached the gate.",
     lead: "Approve purchases with past rate history in view, verify deliveries at the dock in three taps, and release payments only when order, receipt, and bill agree.",
     flowKicker: "What Changes In Purchasing",
@@ -545,9 +561,11 @@ const MODULE_SPECS = [
     name: "Inventory",
     artAlt:
       "Isometric illustration of a brushed-steel three-tier warehouse rack holding kraft boxes and frosted-glass reserved cubes with one crimson-framed bay, stacked cream-and-steel batch canisters, and a pallet crate linked by a dashed crimson transfer arrow",
-    title: "TenArm BES Inventory — End Phantom Stock Across Godowns",
+    title: "TenArm Inventory & Warehouse Software — Multi-Godown Stock Control",
     description:
-      "See free vs. reserved stock across every branch in your real trade units—zero double-selling, zero mystery transfers.",
+      "Inventory management software built to end phantom stock. Track free vs. reserved stock, branch transfers, batches, and real trade units across godowns.",
+    keywords:
+      "TenArm Inventory, inventory management software India, multi warehouse godown stock, end phantom stock, batch expiry FIFO inventory, reserve stock software",
     h1: "Never promise stock that was <em>already</em> sold.",
     lead: "See what is free to sell, locked for orders, or moving between branches—in the exact physical units your floor handles daily.",
     flowKicker: "What Changes In Your Godowns",
@@ -586,9 +604,11 @@ const MODULE_SPECS = [
     name: "Finance",
     artAlt:
       "Isometric illustration of an open cream ledger book with a crimson ribbon, a level brushed-steel balance scale with a crimson beam, coin stacks, and a rising glass bar chart",
-    title: "TenArm BES Finance — Real Profit Before Month-End",
+    title: "TenArm Finance & Accounting Software — Live Branch Profit & Ledgers",
     description:
-      "Stop keying daily vouchers at 7 PM. Invoices, collections, vendor bills, and books balance automatically as teams work.",
+      "Business accounting software without 7 PM voucher keying. Invoices, receivables, payables, and branch P&L balance automatically as teams work.",
+    keywords:
+      "TenArm Finance, accounting software India, live branch profit ERP, accounts receivable payable software, automated double entry accounting",
     h1: "Know what you <em>actually</em> made—before the month ends.",
     lead: "No waiting till the 15th for reconciled sheets. Invoices, collections, vendor bills, and live branch profit update automatically from daily work.",
     flowKicker: "What Changes For Finance",
@@ -627,9 +647,11 @@ const MODULE_SPECS = [
     name: "HR & Payroll",
     artAlt:
       "Isometric illustration of three employee ID badges in a steel tray, a shift calendar board with crimson pegs, and stacked payroll envelopes tied with a crimson ribbon seal",
-    title: "TenArm BES HR & Payroll — 3-Day Payroll In 10 Minutes",
+    title: "TenArm HR & Payroll Software India — Shifts, Attendance, PF & ESI",
     description:
-      "Connect shifts, attendance, leave approvals, and advances straight to accurate monthly pay runs and Finance.",
+      "HR and payroll software connecting shifts, biometric attendance, leave approvals, and advances straight to clean monthly salary runs and Finance.",
+    keywords:
+      "TenArm HR Payroll, HR and payroll software India, shift overtime payroll software, PF ESI PT TDS payroll ERP, automated monthly salary run",
     h1: "Turn three-day payroll into a <em>ten-minute</em> review.",
     lead: "Shifts, overtime, leaves, and advances flow straight from daily attendance—ending the 30th-of-the-month Excel sprint.",
     flowKicker: "What Changes For HR",
@@ -667,9 +689,11 @@ const MODULE_SPECS = [
     name: "India Pack",
     artAlt:
       "Isometric illustration of a cream-limestone and frosted-glass split tray joined by a crimson datum bar beside an incoming steel tile, three fanned registration cards in a steel holder, and a crimson-ribbon wax-sealed ledger with a steel desk stamp",
-    title: "TenArm BES India Pack — Grow Across States. Drop Tally Nights.",
+    title: "TenArm India Pack — GST Billing, E-Invoicing & Tally Alternative ERP",
     description:
-      "Multi-GSTIN billing, CGST/SGST/IGST splits, e-invoice & e-way readiness, TDS, and PF/ESI/PT payroll built right into daily work.",
+      "Ready to upgrade beyond Tally nights? Multi-GSTIN billing, CGST/SGST/IGST splits, e-invoice & e-way readiness, TDS, and PF/ESI payroll built into daily work.",
+    keywords:
+      "TenArm India Pack, Tally alternative ERP, multi GSTIN software India, e-invoice e-way bill ERP, GST TDS PF ESI compliance software",
     h1: "Grow across states. Leave <em>Tally nights</em> behind.",
     lead: "Run modern sales, stock, and payroll across branches while multi-GSTIN rules, e-invoicing, TDS, and statutory deductions stay exact underneath.",
     flowKicker: "What Changes For Indian Teams",
@@ -713,6 +737,7 @@ function createModulePage(spec) {
     navKey: spec.slug === "ai" ? "ai" : "modules",
     title: spec.title,
     description: spec.description,
+    ...(spec.keywords ? { keywords: spec.keywords } : {}),
     softwareAppName: spec.slug === "ai" ? "TenArm AI" : `TenArm BES ${spec.name}`,
     breadcrumbLabel: spec.name,
     parentCrumb: ["/bes/modules/", "Modules"],
@@ -774,10 +799,12 @@ export const SUBPAGES = [
     layout: "subpage",
     section: "bes",
     navKey: "modules",
-    title: "TenArm BES Modules — Ready Where Standard Fits, Custom Where You Win",
+    title: "ERP Modules — CRM, Sales, Inventory, Finance, Payroll & AI | TenArm",
     description:
-      "Start with one capability—TenArm AI, CRM, Sales, Procurement, Inventory, Finance, HR & Payroll, or India Pack—and reshape the rest around you.",
-    softwareAppName: "TenArm BES Modular Business Software",
+      "Complete ERP modules ready out of the box or tailored for your business: CRM, Sales, Procurement, Inventory, Finance, HR & Payroll, India Pack GST, and TenArm AI.",
+    keywords:
+      "ERP modules, ERP software modules India, modular ERP, CRM, sales software, procurement, inventory management, finance accounting, HR payroll, India Pack GST",
+    softwareAppName: "TenArm BES Modular ERP",
     breadcrumbLabel: "Modules",
     changefreq: "weekly",
     priority: "0.95",
@@ -841,9 +868,11 @@ export const SUBPAGES = [
     slug: "bes/how-we-build",
     layout: "subpage",
     section: "bes",
-    title: "How TenArm BES Rolls Out — Working Preview In Days",
+    title: "How TenArm Builds Custom ERP Software — Working Preview In Days",
     description:
-      "Test a live working preview shaped around your rules in days—never wait six months on blind setup.",
+      "Test a live custom ERP working preview shaped around your rules in days—never wait six months on blind software rollouts or 80-page specs.",
+    keywords:
+      "custom ERP implementation, ERP rollout in days, business software prototype, low risk ERP switch India",
     breadcrumbLabel: "How We Build",
     changefreq: "monthly",
     priority: "0.85",
@@ -902,9 +931,11 @@ export const SUBPAGES = [
     slug: "bes/replace-spreadsheets",
     layout: "subpage",
     section: "bes",
-    title: "Replace Excel & WhatsApp Approvals Without Losing Speed | TenArm BES",
+    title: "Replace Excel, Google Sheets & WhatsApp Approvals | TenArm BES ERP",
     description:
-      "Keep Excel’s flexibility. Drop version chaos, WhatsApp approvals, and nightly voucher re-typing.",
+      "Outgrew spreadsheets, Google Sheets, and WhatsApp approvals? Move off Excel version chaos into fast custom ERP software without losing your rules.",
+    keywords:
+      "replace Excel with web app, outgrew spreadsheets ERP, move business off Excel, WhatsApp approval workflow software, Google Sheets ERP alternative",
     breadcrumbLabel: "Replace Spreadsheets",
     changefreq: "monthly",
     priority: "0.85",
@@ -958,6 +989,7 @@ export const SUBPAGES = [
       ["Do we have to ditch every spreadsheet on day one?", "No. Start with the single sheet costing you the most errors or hours, then expand."],
       ["Will non-technical staff prefer it over Excel?", "Yes—screens mirror their exact terms and beat scrolling formulas or locked files."],
       ["Can it handle custom formulas and unit conversions?", "Yes. We model your exact commercial math and test it live before you switch."],
+      ["What if our whole company currently runs on Excel and WhatsApp groups?", "That is the exact bottleneck BES replaces—preserving the speed and custom rules you need in Excel while removing broken formulas, buried chat approvals, and nightly re-keying."],
     ],
   },
   {
@@ -965,9 +997,11 @@ export const SUBPAGES = [
     layout: "subpage",
     section: "bes",
     navKey: "pricing",
-    title: "TenArm BES Pricing — Built For You, Priced For Your Size",
+    title: "ERP Pricing India — TenArm BES Cost vs. TallyPrime, Zoho, Odoo & ERPNext",
     description:
-      "Tell us your team size, branches/GSTINs, and fit to get a clear, tailored quote. Compare honest 3-year software costs against TallyPrime, Zoho One, Odoo, and agency builds.",
+      "Tell us your team size, branches/GSTINs, and fit for clear ERP pricing. Compare honest 3-year software costs against TallyPrime, Zoho One, Odoo, ERPNext, and agency builds.",
+    keywords:
+      "ERP pricing India, ERP software cost, TallyPrime vs Zoho One vs Odoo vs ERPNext cost, custom ERP pricing, no per user license fee ERP",
     softwareAppName: "TenArm BES Pricing",
     breadcrumbLabel: "Pricing",
     changefreq: "monthly",
@@ -1047,9 +1081,11 @@ export const SUBPAGES = [
     slug: "bes/custom-software-vs-erp",
     layout: "subpage",
     section: "bes",
-    title: "TenArm BES vs. Off-the-Shelf ERP & Scratch Builds",
+    title: "TenArm ERP vs. Legacy ERP (Odoo, Zoho, SAP, Tally) & Scratch Builds",
     description:
-      "Stop choosing between forcing teams into generic ERP suites or wasting a year rebuilding plumbing from scratch.",
+      "Comparing ERP software or an alternative to Odoo, Zoho One, SAP Business One, ERPNext, or Tally? See how TenArm BES avoids rigid ERP menus and brittle upgrades.",
+    keywords:
+      "ERP comparison India, custom software vs ERP, Odoo alternative India, Zoho One alternative, SAP Business One alternative, ERPNext alternative, Tally upgrade ERP, best ERP software India",
     breadcrumbLabel: "Custom Software vs. ERP",
     changefreq: "monthly",
     priority: "0.85",
@@ -1114,6 +1150,7 @@ export const SUBPAGES = [
       ["Why do typical ERP customizations break during upgrades?", "Traditional ERPs patch inside shared core screens. BES keeps custom apps isolated on one stable core."],
       ["Can BES replace just one problem area first?", "Yes. Fix quoting, stock, or branch approvals without disturbing the rest of your stack."],
       ["Why is BES faster than agency scratch builds?", "Permissions, approvals, and double-entry accounting are already solved underneath."],
+      ["When should a growing company switch from Tally, Odoo, Zoho, or SAP to a custom-fit platform?", "When staff start running side spreadsheets or WhatsApp approvals to work around your current tool, switching one workflow onto BES gives you exact operational fit without six-month ERP disruption."],
     ],
   },
   INDUSTRIES_HUB,

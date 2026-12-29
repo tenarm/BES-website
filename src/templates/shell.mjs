@@ -1,3 +1,4 @@
+import { COMPANY_CONTACT } from "../content/contact.mjs";
 import { BES_FOOTER_CONFIG, COMPANY_FOOTER_CONFIG, LAST_MODIFIED, NAV_CONFIG, SITE_URL } from "../content/pages.mjs";
 import { escapeAttr } from "./html.mjs";
 import {
@@ -27,11 +28,30 @@ export const STYLESHEET_FILES = [
 ];
 
 function buildJsonLd(page, canonical) {
+  const orgId = `${SITE_URL}/#organization`;
+  const softwareFeatureList =
+    "CRM, Sales & Quoting, Procurement & Three-Way Matching, Multi-Warehouse Inventory, Finance & General Ledger Accounting, HR & Payroll, GST & India Pack Compliance, AI Operational Alerts";
+
   const organization = {
     "@type": "Organization",
-    "@id": `${SITE_URL}/#organization`,
+    "@id": orgId,
     name: "TenArm",
+    alternateName: ["TenArm BES", "TenArm ERP", "TenArm ERP Software", "TenArm Business Execution System"],
     url: `${SITE_URL}/`,
+    telephone: COMPANY_CONTACT.phoneE164,
+    areaServed: ["IN", COMPANY_CONTACT.city, COMPANY_CONTACT.region],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: COMPANY_CONTACT.city,
+      addressRegion: COMPANY_CONTACT.region,
+      addressCountry: COMPANY_CONTACT.countryCode,
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: COMPANY_CONTACT.phoneE164,
+      contactType: "sales",
+      areaServed: COMPANY_CONTACT.countryCode,
+    },
     logo: {
       "@type": "ImageObject",
       url: `${SITE_URL}/brand/og-image.png`,
@@ -51,17 +71,22 @@ function buildJsonLd(page, canonical) {
           "@id": `${SITE_URL}/#website`,
           url: `${SITE_URL}/`,
           name: "TenArm",
+          alternateName: "TenArm ERP & Business Software",
           description: page.description,
-          publisher: { "@id": `${SITE_URL}/#organization` },
+          publisher: { "@id": orgId },
         },
         {
           "@type": "SoftwareApplication",
           name: page.softwareAppName,
+          alternateName: "TenArm ERP",
           applicationCategory: "BusinessApplication",
+          applicationSubCategory: "ERP Software (Enterprise Resource Planning)",
+          featureList: softwareFeatureList,
           operatingSystem: "Web",
           url: canonical,
           description: page.description,
-          publisher: { "@id": `${SITE_URL}/#organization` },
+          ...(page.keywords ? { keywords: page.keywords } : {}),
+          publisher: { "@id": orgId },
         },
         {
           "@type": "FAQPage",
@@ -98,6 +123,7 @@ function buildJsonLd(page, canonical) {
   });
 
   const graph = [
+    ...(page.layout === "company" ? [organization] : []),
     {
       "@type": page.layout === "company" ? "AboutPage" : "WebPage",
       "@id": `${canonical}#webpage`,
@@ -128,10 +154,12 @@ function buildJsonLd(page, canonical) {
       "@type": "SoftwareApplication",
       name: page.softwareAppName,
       applicationCategory: "BusinessApplication",
+      applicationSubCategory: "ERP Software (Enterprise Resource Planning)",
       operatingSystem: "Web",
       url: canonical,
       description: page.description,
-      publisher: { "@id": `${SITE_URL}/#organization` },
+      ...(page.keywords ? { keywords: page.keywords } : {}),
+      publisher: { "@id": orgId },
     });
   }
 
@@ -207,18 +235,37 @@ ${col.links.map((link) => `            <li><a href="${link.href}">${link.label}<
           <span class="footer-status"><i></i> ${config.statusText}</span>
         </div>
 
-        <div class="footer-socials">
-          <span class="footer-col-title">Socials</span>
-          <ul class="footer-links">
-            <li>
+        <div class="footer-dispatch" aria-label="Direct contact and studio location">
+          <div class="footer-dispatch-block">
+            <span class="footer-col-title">Direct Line</span>
+            <div class="footer-phone-row">
+              <a class="footer-phone-link" href="${COMPANY_CONTACT.phoneHref}">${COMPANY_CONTACT.phoneDisplay}</a>
+              <button
+                type="button"
+                class="copy-pill"
+                data-copy-phone="${COMPANY_CONTACT.phoneDisplay}"
+                aria-label="Copy phone number ${COMPANY_CONTACT.phoneDisplay}"
+              >Copy</button>
+            </div>
+          </div>
+
+          <div class="footer-dispatch-split">
+            <div class="footer-dispatch-block">
+              <span class="footer-col-title">Office · <span class="studio-clock" data-hyderabad-clock>${COMPANY_CONTACT.timeZoneLabel}</span></span>
+              <p class="footer-office-city">${COMPANY_CONTACT.officeDisplay}</p>
+              <span class="footer-office-coords">${COMPANY_CONTACT.coordinates}</span>
+            </div>
+
+            <div class="footer-dispatch-block">
+              <span class="footer-col-title">Socials</span>
               <a class="footer-linkedin-badge" href="${config.linkedinUrl}" target="_blank" rel="noopener noreferrer">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                 </svg>
                 LinkedIn <span aria-hidden="true">↗</span>
               </a>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -271,6 +318,9 @@ export function renderPage(page, { assetVersion = "" } = {}) {
   const canonical = page.slug ? `${SITE_URL}/${page.slug}/` : `${SITE_URL}/`;
 
   const ldJson = JSON.stringify(buildJsonLd(page, canonical), null, 2).replace(/</g, "\\u003c");
+  const keywordsTag = page.keywords
+    ? `\n  <meta name="keywords" content="${escapeAttr(page.keywords)}" />`
+    : "";
   const ogAltTag = page.ogImageAlt
     ? `\n  <meta property="og:image:alt" content="${escapeAttr(page.ogImageAlt)}" />`
     : "";
@@ -316,7 +366,7 @@ export function renderPage(page, { assetVersion = "" } = {}) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeAttr(page.title)}</title>
-  <meta name="description" content="${escapeAttr(page.description)}" />
+  <meta name="description" content="${escapeAttr(page.description)}" />${keywordsTag}
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#A60212" />
   <link rel="canonical" href="${canonical}" />
@@ -324,6 +374,7 @@ export function renderPage(page, { assetVersion = "" } = {}) {
   <link rel="apple-touch-icon" href="${basePath}/brand/og-image.png" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="TenArm" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:title" content="${escapeAttr(page.title)}" />

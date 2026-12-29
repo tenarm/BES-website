@@ -7,9 +7,11 @@ const INDUSTRY_SPECS = [
       alt: "Architectural isometric illustration of a multi-tower residential and plot masterplan rising from blueprints around a deep crimson core spine",
     },
     badge: "Real Estate & Construction",
-    title: "Real Estate Software — Zero Double-Bookings & Clear Project Cash",
+    title: "Real Estate ERP & Property Software — Zero Double-Bookings & Project Cash",
     description:
-      "Give site sales live unit availability, trigger milestone demand notes on time, settle brokerage, and watch contractor spend vs. project inflows.",
+      "Real estate software for builders and developers: live unit availability, milestone demand schedules, broker payouts, contractor RA bills, and project cash.",
+    keywords:
+      "real estate ERP India, construction billing software, builder CRM inventory, unit allocation milestone demand software, Hyderabad real estate software",
     h1: "No double-booked flats. No <em>cash</em> blind spots.",
     lead: "Site sales see open units live, milestone demands go out on time, and contractor RA bills track straight against inflows.",
     flowKicker: "What Changes Across Projects",
@@ -53,9 +55,11 @@ const INDUSTRY_SPECS = [
       alt: "Architectural isometric illustration of a medical pavilion and clinic wings rising from blueprints around a deep crimson core corridor",
     },
     badge: "Medical, Hospitals & Clinics",
-    title: "Hospital, Clinic & Pharmacy Software — Faster Care, Zero Expired Stock",
+    title: "Hospital, Clinic & Pharmacy ERP Software — Faster Care, Zero Expired Stock",
     description:
-      "Clear reception queues faster, track pharmacy batches and expiry, sync labs with wards, and build patient bills families trust.",
+      "Healthcare management software for hospitals, clinics, and pharmacies: faster OPD reception, pharmacy batch-expiry tracking, lab sync, and patient billing.",
+    keywords:
+      "hospital management ERP India, clinic software, pharmacy batch expiry inventory software, healthcare billing ERP, diagnostic clinic software",
     h1: "Shorter queues. Zero <em>expired</em> stock surprises.",
     lead: "Plain screens that return minutes to nurses, front desks, and pharmacists—while batches, labs, and clinic billing stay exact.",
     flowKicker: "What Changes Inside Care Teams",
@@ -99,9 +103,11 @@ const INDUSTRY_SPECS = [
       alt: "Architectural isometric illustration of modular factory production bays and assembly chambers linked by a deep crimson drive rail",
     },
     badge: "Manufacturing & Factories",
-    title: "Manufacturing Software — Honest Dates & True Batch Margin",
+    title: "Manufacturing & Shop-Floor ERP Software — BOM, Job-Work & Batch Margin",
     description:
-      "Check raw material readiness before quoting dates, track vendor job-work, log plant output in seconds, and know unit margin after scrap.",
+      "Manufacturing ERP for factories: check raw stock against BOMs before quoting dates, track outside vendor job-work, log WIP fast, and compute true batch margin.",
+    keywords:
+      "manufacturing ERP India, shop floor software, bill of materials BOM software, outward job work tracking, batch costing production software",
     h1: "Promise realistic dates. Know <em>true</em> batch margin.",
     lead: "Check raw stock against BOMs before quoting delivery, follow outward job-work, and see real unit profit after scrap.",
     flowKicker: "What Changes On The Plant Floor",
@@ -145,9 +151,11 @@ const INDUSTRY_SPECS = [
       alt: "Architectural isometric sculpture of layered frosted-glass studio terraces connected by deep crimson structural conduits",
     },
     badge: "IT Industry & Services",
-    title: "IT & Services Software — Stop Silent Scope Creep & Margin Leaks",
+    title: "IT & Services Project & Billing ERP Software — Stop Margin Leaks",
     description:
-      "Align proposals, staffing utilization, milestones, timesheets, retainers, and recurring billing so every client stays profitable.",
+      "PSA and ERP software for IT firms, agencies, and service companies: align SOW proposals, utilization, timesheets, retainers, and recurring billing live.",
+    keywords:
+      "IT services ERP India, project billing retainer software, agency utilization timesheet software, SLA AMC contract management software",
     h1: "Catch scope creep before a client turns <em>unprofitable</em>.",
     lead: "Unite proposals, team allocation, timesheets, retainers, and milestone billing—spotting margin drift weeks before quarter-end.",
     flowKicker: "What Changes Across Delivery",
@@ -191,9 +199,11 @@ const INDUSTRY_SPECS = [
       alt: "Architectural isometric composition uniting a distribution godown warehouse and glass retail showroom across a deep crimson supply bridge",
     },
     badge: "Retail, Showrooms & Wholesale",
-    title: "Retail & Wholesale Software — Fast Counters & Protected Credit",
+    title: "Retail POS & Wholesale Distribution ERP Software — Live Godown & Credit",
     description:
-      "Serve retail queues fast, automate wholesale trade schemes, enforce dealer credit caps, and share live multi-godown stock.",
+      "Retail and wholesale software for showrooms and distributors: fast store billing, automated dealer trade schemes, credit limit holds, and live multi-godown stock.",
+    keywords:
+      "retail wholesale ERP India, distributor billing scheme software, multi godown stock POS, wholesale dealer credit limit control software",
     h1: "Fast store counters. Protected <em>dealer</em> credit.",
     lead: "High-speed retail POS, automated distributor schemes, credit enforcement, and live multi-branch stock on one base—no desktop billing patched to Excel.",
     flowKicker: "What Changes Across Branches",
@@ -237,9 +247,11 @@ const INDUSTRY_SPECS = [
       alt: "Architectural isometric culinary pavilion showing central kitchen prep islands and glass dining atrium linked by a crimson service rail",
     },
     badge: "Food, Restaurants & FMCG",
-    title: "Food & Restaurant Software — Catch Wastage & Rate Hikes Early",
+    title: "Food, Restaurant & Central Kitchen ERP Software — Catch Wastage Early",
     description:
-      "Unify morning outlet indents, central kitchen recipes, perishable expiry, supplier rate spikes, and daily outlet settlements.",
+      "Food and central kitchen software for restaurant chains and cloud kitchens: outlet indents, kitchen batch yields, perishable FIFO expiry, and daily outlet food cost.",
+    keywords:
+      "restaurant central kitchen ERP, food manufacturing ERP India, outlet indent wastage software, perishable FIFO expiry inventory",
     h1: "Catch wastage and rate hikes before <em>margins</em> vanish.",
     lead: "Connect morning outlet indents, central kitchen batch yields, perishable expiry, and daily settlements—seeing true food cost per outlet every day.",
     flowKicker: "What Changes In Kitchens & Outlets",
@@ -283,9 +295,11 @@ const INDUSTRY_SPECS = [
       alt: "Architectural isometric garment studio uniting fabric roll racks, pattern cutting tables, and wardrobe bays via deep crimson trusses",
     },
     badge: "Clothes, Garments & Textiles",
-    title: "Apparel Software — 40-Size Matrices, Dye-Lots & Karigar Control",
+    title: "Garment, Textile & Apparel ERP Software — Size Matrices & Karigar Control",
     description:
-      "Book 40-size wholesale grids in one sweep, track fabric dye-lots and karigar stitching, and rebalance showroom sizes while the season is hot.",
+      "Apparel and textile ERP software: book 40-size wholesale matrices in one sweep, track fabric dye-lots and karigar stitching, and rebalance showroom sizes.",
+    keywords:
+      "apparel ERP software India, garment size color matrix billing, textile karigar job work software, fabric dye lot inventory",
     h1: "Move seasons faster without losing <em>sizes</em> or dye-lots.",
     lead: "Track cloth rolls by dye-lot, monitor fabric issued to karigars, book 40-size wholesale matrices in one sweep, and rebalance broken showroom sizes early.",
     flowKicker: "What Changes Across Collections",
@@ -329,9 +343,11 @@ const INDUSTRY_SPECS = [
       alt: "Architectural isometric illustration of a modern multi-wing campus courtyard linked by a deep crimson bridge and colonnade",
     },
     badge: "Schools, Colleges & Institutes",
-    title: "School & College Software — Zero Fee Queues & Live Trust Clarity",
+    title: "School, College & Campus ERP Software — Fast Fees & Live Trust Books",
     description:
-      "Clear admission fee queues in seconds, automate concessions, sync campus stores and faculty payroll, and give trustees real-time visibility.",
+      "Education ERP for schools, colleges, and trusts: clear fee queues in seconds, automate concessions, sync campus stores and faculty payroll, and track trust cash live.",
+    keywords:
+      "school ERP software India, college fee management software, education trust accounting payroll, campus management system",
     h1: "End fee queues. Give trustees <em>live</em> campus clarity.",
     lead: "Let office desks handle installments, concessions, and receipts in seconds—while campus stores, faculty payroll, and multi-campus trust books stay synced.",
     flowKicker: "What Changes Across Campuses",
@@ -377,6 +393,7 @@ function createIndustryPage(spec) {
     navKey: "industries",
     title: spec.title,
     description: spec.description,
+    ...(spec.keywords ? { keywords: spec.keywords } : {}),
     softwareAppName: `TenArm BES — ${spec.name} Software`,
     breadcrumbLabel: spec.name,
     parentCrumb: ["/bes/industries/", "Industries"],
@@ -433,9 +450,11 @@ export const INDUSTRIES_HUB = {
   layout: "subpage",
   section: "bes",
   navKey: "industries",
-  title: "Industries Built On TenArm BES — Real Estate, Factories, Retail & More",
+  title: "Industry ERP Software — Real Estate, Factories, Healthcare & Retail | TenArm",
   description:
-    "Generic software breaks where your sector makes money. See how TenArm BES solves real bottlenecks across eight major industries.",
+    "Ready and custom ERP built for how your sector operates: Real Estate, Medical, Manufacturing, IT Services, Retail & Wholesale, Food, Apparel, and Education.",
+  keywords:
+    "ERP software by industry, industry ERP India, real estate ERP, hospital ERP, manufacturing ERP, IT services ERP, retail wholesale ERP, food kitchen ERP, apparel ERP, school ERP",
   softwareAppName: "TenArm BES Industry Software Platform",
   breadcrumbLabel: "Across Industries",
   changefreq: "weekly",
